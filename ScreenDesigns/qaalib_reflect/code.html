@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qaalib — Reflect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#17130f',
+        'surface-dim': '#17130f',
+        'surface-bright': '#3d3834',
+        'surface-container-lowest': '#110d0a',
+        'surface-container-low': '#1f1b17',
+        'surface-container': '#231f1b',
+        'surface-container-high': '#2e2925',
+        'surface-container-highest': '#393430',
+        'on-surface': '#eae1db',
+        'on-surface-variant': '#d4c4b7',
+        'inverse-surface': '#eae1db',
+        'inverse-on-surface': '#342f2c',
+        'outline': '#9c8e82',
+        'outline-variant': '#50453b',
+        'surface-tint': '#f0bd8b',
+        'primary': '#f2be8c',
+        'on-primary': '#482904',
+        'primary-container': '#d4a373',
+        'on-primary-container': '#5b3912',
+        'inverse-primary': '#7d562d',
+        'secondary': '#bccbb1',
+        'on-secondary': '#273422',
+        'secondary-container': '#3d4b37',
+        'on-secondary-container': '#aabaa0',
+        'tertiary': '#b0ccdb',
+        'on-tertiary': '#18343f',
+        'tertiary-container': '#95b1bf',
+        'on-tertiary-container': '#294450',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+        'error-container': '#93000a',
+        'on-error-container': '#ffdad6',
+        'primary-fixed': '#ffdcbd',
+        'primary-fixed-dim': '#f0bd8b',
+        'on-primary-fixed': '#2c1600',
+        'on-primary-fixed-variant': '#623f18',
+        'secondary-fixed': '#d8e7cc',
+        'secondary-fixed-dim': '#bccbb1',
+        'on-secondary-fixed': '#121f0e',
+        'on-secondary-fixed-variant': '#3d4b37',
+        'tertiary-fixed': '#cae7f6',
+        'tertiary-fixed-dim': '#aecbda',
+        'on-tertiary-fixed': '#001f2a',
+        'on-tertiary-fixed-variant': '#2f4a57',
+        'background': '#17130f',
+        'on-background': '#eae1db',
+        'surface-variant': '#393430',
+      },
+      borderRadius: {
+        'sm': '0.125rem',
+        'DEFAULT': '0.25rem',
+        'md': '0.375rem',
+        'lg': '0.5rem',
+        'xl': '0.75rem',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '8px',
+        'container-padding': '24px',
+        'gutter': '16px',
+        'notebook-line-height': '32px',
+      },
+      fontFamily: {
+        'display': ['"Literata"', 'sans-serif'],
+        'headline': ['"Literata"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'note': ['"Caveat"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'note-sm': ['20px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Literata:ital,wght@0,600;0,700;1,400&amp;family=Source+Sans+3:wght@400;600&amp;family=Caveat:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .shadow-tactile {
+      box-shadow: 0 32px 32px rgba(0, 0, 0, 0.15), 0 6px 6px rgba(0, 0, 0, 0.30);
+    }
+    .rotate-postit {
+      transform: rotate(-1.5deg);
+    }
+    .post-it-top {
+      border-top: 3px solid #d4a373;
+    }
+    .note-22 {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 400;
+    }
+    .arabic-26 {
+      font-family: "Amiri", serif;
+      font-size: 26px;
+      line-height: 44px;
+      font-weight: 400;
+    }
+    .verse-20 {
+      font-size: 20px;
+      line-height: 28px;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .ruled-list > li {
+      border-bottom: 1px solid rgba(234, 225, 219, 0.05);
+    }
+    .ruled-list > li:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col px-6 pt-10 pb-28 gap-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header>
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">Reflect</h1>
+    </header>
+
+    <main class="flex flex-col gap-8">
+
+      <!-- Pinned Intention Post-it (-1.5 deg) -->
+      <aside id="pinned-intention" class="rotate-postit rounded-xl bg-surface-container post-it-top p-5 shadow-tactile flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">TODAY&#39;S INTENTION</span>
+          <button id="dismiss-intention" type="button" aria-label="Dismiss today&#39;s intention" class="inline-flex items-center justify-center w-7 h-7 -mr-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <p data-design-text-token="note-sm" class="font-note note-22 text-on-surface text-pretty">
+          To pray Fajr on time and be patient with my family.
+        </p>
+      </aside>
+
+      <!-- Daily Verse Card (32px padding) -->
+      <section aria-label="Daily verse and reflection">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container p-8 shadow-tactile flex flex-col gap-5">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-tertiary">AYAH · PATIENCE</span>
+
+          <p dir="rtl" lang="ar" class="arabic-26 text-on-surface text-right">
+            إِنَّ مَعَ الْعُسْرِ يُسْرًا
+          </p>
+
+          <p data-design-text-token="headline-md" class="font-headline verse-20 text-on-surface text-pretty">
+            “Indeed, with hardship comes ease.”
+          </p>
+
+          <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">ASH-SHARH 94:6</span>
+
+          <div class="border-t border-outline-variant pt-5 flex flex-col gap-1.5">
+            <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">REFLECTION</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Ease is not something that merely follows hardship; it is woven alongside it in the very same moment.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- THE UMMAH TODAY Section -->
+      <section aria-labelledby="ummah-heading" class="flex flex-col gap-2">
+        <h2 id="ummah-heading" data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">THE UMMAH TODAY</h2>
+
+        <ul class="ruled-list flex flex-col">
+          <!-- Fajr -->
+          <li class="min-h-[56px] py-2.5 flex flex-col justify-center gap-2">
+            <div class="flex items-center justify-between gap-4">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Fajr · 1,284 prayed</span>
+            </div>
+            <div class="w-full h-1 rounded-sm bg-surface-container-highest overflow-hidden">
+              <span class="block h-1 rounded-sm bg-secondary" style="width: 92%;"></span>
+            </div>
+          </li>
+
+          <!-- Dhuhr -->
+          <li class="min-h-[56px] py-2.5 flex flex-col justify-center gap-2">
+            <div class="flex items-center justify-between gap-4">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Dhuhr · 962 prayed</span>
+            </div>
+            <div class="w-full h-1 rounded-sm bg-surface-container-highest overflow-hidden">
+              <span class="block h-1 rounded-sm bg-secondary" style="width: 68%;"></span>
+            </div>
+          </li>
+
+          <!-- Asr -->
+          <li class="min-h-[48px] py-2 flex items-center justify-between gap-4">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Asr</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">after 15:42</span>
+          </li>
+
+          <!-- Maghrib -->
+          <li class="min-h-[48px] py-2 flex items-center justify-between gap-4">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Maghrib</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">after 17:58</span>
+          </li>
+
+          <!-- Isha -->
+          <li class="min-h-[48px] py-2 flex items-center justify-between gap-4">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Isha</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">after 19:17</span>
+          </li>
+
+          <!-- Active challenges -->
+          <li class="min-h-[48px] py-2 flex items-center justify-between gap-4">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Active challenges · 312</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Floating Bottom Navigation Bar (Reflect active) -->
+  <nav aria-label="Primary navigation" class="fixed bottom-4 left-4 right-4 max-w-md mx-auto min-h-[64px] rounded-xl bg-surface-container-high shadow-tactile px-2 py-1.5 z-50">
+    <ul class="grid grid-cols-4 items-center gap-1">
+      <li>
+        <a href="#today" class="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps">Today</span>
+        </a>
+      </li>
+      <li>
+        <a href="#reflect" aria-current="page" class="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-xl bg-surface-container-highest text-primary-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps">Reflect</span>
+        </a>
+      </li>
+      <li>
+        <a href="#ummah" class="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps">Ummah</span>
+        </a>
+      </li>
+      <li>
+        <a href="#ask" class="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps">Ask</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <script>
+    (function () {
+      const dismissBtn = document.getElementById('dismiss-intention');
+      const postIt = document.getElementById('pinned-intention');
+      if (dismissBtn && postIt) {
+        dismissBtn.addEventListener('click', function () {
+          postIt.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

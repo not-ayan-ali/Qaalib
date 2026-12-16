@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qaalib — Suggest a Challenge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#17130f',
+        'surface-dim': '#17130f',
+        'surface-bright': '#3d3834',
+        'surface-container-lowest': '#110d0a',
+        'surface-container-low': '#1f1b17',
+        'surface-container': '#231f1b',
+        'surface-container-high': '#2e2925',
+        'surface-container-highest': '#393430',
+        'on-surface': '#eae1db',
+        'on-surface-variant': '#d4c4b7',
+        'inverse-surface': '#eae1db',
+        'inverse-on-surface': '#342f2c',
+        'outline': '#9c8e82',
+        'outline-variant': '#50453b',
+        'surface-tint': '#f0bd8b',
+        'primary': '#f2be8c',
+        'on-primary': '#482904',
+        'primary-container': '#d4a373',
+        'on-primary-container': '#5b3912',
+        'inverse-primary': '#7d562d',
+        'secondary': '#bccbb1',
+        'on-secondary': '#273422',
+        'secondary-container': '#3d4b37',
+        'on-secondary-container': '#aabaa0',
+        'tertiary': '#b0ccdb',
+        'on-tertiary': '#18343f',
+        'tertiary-container': '#95b1bf',
+        'on-tertiary-container': '#294450',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+        'error-container': '#93000a',
+        'on-error-container': '#ffdad6',
+        'primary-fixed': '#ffdcbd',
+        'primary-fixed-dim': '#f0bd8b',
+        'on-primary-fixed': '#2c1600',
+        'on-primary-fixed-variant': '#623f18',
+        'secondary-fixed': '#d8e7cc',
+        'secondary-fixed-dim': '#bccbb1',
+        'on-secondary-fixed': '#121f0e',
+        'on-secondary-fixed-variant': '#3d4b37',
+        'tertiary-fixed': '#cae7f6',
+        'tertiary-fixed-dim': '#aecbda',
+        'on-tertiary-fixed': '#001f2a',
+        'on-tertiary-fixed-variant': '#2f4a57',
+        'background': '#17130f',
+        'on-background': '#eae1db',
+        'surface-variant': '#393430',
+      },
+      borderRadius: {
+        'sm': '0.125rem',
+        'DEFAULT': '0.25rem',
+        'md': '0.375rem',
+        'lg': '0.5rem',
+        'xl': '0.75rem',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '8px',
+        'container-padding': '24px',
+        'gutter': '16px',
+        'notebook-line-height': '32px',
+      },
+      fontFamily: {
+        'display': ['"Literata"', 'sans-serif'],
+        'headline': ['"Literata"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'note': ['"Caveat"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'note-sm': ['20px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Caveat:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    .shadow-tactile {
+      box-shadow: 0 -24px 32px rgba(0, 0, 0, 0.25), 0 -4px 8px rgba(0, 0, 0, 0.30);
+    }
+    .title-20 {
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 600;
+    }
+    input[type="range"].ochre-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].ochre-slider::-webkit-slider-runnable-track {
+      height: 2px;
+      background: transparent;
+    }
+    input[type="range"].ochre-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #d4a373;
+      margin-top: -7px;
+      border: none;
+    }
+    input[type="range"].ochre-slider::-moz-range-track {
+      height: 2px;
+      background: transparent;
+    }
+    input[type="range"].ochre-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #d4a373;
+      border: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-surface overflow-hidden flex flex-col justify-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Background: Ummah Screen (Dimmed) -->
+    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 px-6 pt-10 pb-28 flex flex-col gap-7">
+      <div class="flex items-center justify-between gap-4">
+        <span class="font-display text-display-lg-mobile text-on-surface">Ummah</span>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="font-label text-label-caps uppercase text-on-surface-variant">CHALLENGES</span>
+        <div class="flex gap-4 overflow-hidden">
+          <div class="w-60 shrink-0 rounded-lg bg-surface-container p-5 flex flex-col gap-3">
+            <span class="font-label text-label-caps uppercase text-tertiary">QURAN</span>
+            <span class="font-headline title-20 text-on-surface">Memorise Juz Amma</span>
+            <span class="font-body text-body-md text-on-surface-variant">30 days · 1,204 joined</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 60% Black Scrim -->
+    <div aria-hidden="true" class="fixed inset-0 max-w-md mx-auto bg-black/60 z-20"></div>
+
+    <!-- Bottom Sheet -->
+    <section role="dialog" aria-modal="true" aria-labelledby="suggest-title" class="relative z-30 w-full rounded-t-xl bg-surface-container-high shadow-tactile px-6 pt-3 pb-8 flex flex-col gap-5">
+      <!-- Grab Handle -->
+      <div class="flex justify-center pt-1 pb-1" aria-hidden="true">
+        <div class="w-10 h-1 rounded-full bg-outline/50"></div>
+      </div>
+
+      <!-- Header -->
+      <header>
+        <h1 id="suggest-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+          Suggest a challenge
+        </h1>
+      </header>
+
+      <form class="flex flex-col gap-5">
+
+        <!-- Underlined TITLE -->
+        <div class="flex flex-col gap-1">
+          <label for="challenge-title" data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">
+            TITLE
+          </label>
+          <input id="challenge-title" type="text" placeholder="e.g. Read Surah Al-Kahf every Friday" class="w-full bg-transparent border-0 border-b border-outline-variant px-0 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary-container focus:ring-0 focus:outline-none">
+        </div>
+
+        <!-- Underlined DESCRIPTION (3 lines visible) -->
+        <div class="flex flex-col gap-1">
+          <label for="challenge-description" data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">
+            DESCRIPTION
+          </label>
+          <textarea id="challenge-description" rows="3" placeholder="Share the daily rhythm and what makes this practice meaningful." class="w-full bg-transparent border-0 border-b border-outline-variant px-0 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 resize-none focus:border-primary-container focus:ring-0 focus:outline-none"></textarea>
+        </div>
+
+        <!-- TYPE: Three Outlined Chips -->
+        <div class="flex flex-col gap-2.5">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">
+            TYPE
+          </span>
+          <div class="flex flex-wrap items-center gap-2.5" role="radiogroup" aria-label="Challenge type">
+            <button type="button" role="radio" aria-checked="false" data-type-chip="Hadith" class="min-h-8 px-4 py-1.5 rounded border border-outline-variant bg-transparent text-on-surface-variant font-label text-body-md hover:border-outline hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="body-md">Hadith</span>
+            </button>
+            <button type="button" role="radio" aria-checked="true" data-type-chip="Quran" class="min-h-8 px-4 py-1.5 rounded border border-tertiary-container bg-tertiary-container text-on-tertiary-container font-label text-body-md transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="body-md">Quran</span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-type-chip="Custom" class="min-h-8 px-4 py-1.5 rounded border border-outline-variant bg-transparent text-on-surface-variant font-label text-body-md hover:border-outline hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="body-md">Custom</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- DURATION: Literata 24px + Slim Horizontal Slider -->
+        <div class="flex flex-col gap-2">
+          <label for="duration-slider" data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">
+            DURATION
+          </label>
+          <span id="duration-value" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">
+            30 days
+          </span>
+          <div class="relative flex items-center h-6">
+            <div class="w-full h-0.5 bg-outline-variant rounded-full overflow-hidden">
+              <div id="slider-fill" class="h-full bg-primary-container" style="width: 27.7%;"></div>
+            </div>
+            <input id="duration-slider" type="range" min="7" max="90" value="30" aria-label="Challenge duration in days" class="ochre-slider absolute inset-0 w-full h-full m-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          </div>
+        </div>
+
+        <!-- Secondary Note + Primary Submit Button -->
+        <div class="flex flex-col gap-3 pt-1">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Suggestions are reviewed before going live.
+          </p>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-5 py-3 rounded bg-primary-container text-on-primary inline-flex items-center justify-center font-label text-body-md transition-colors duration-150 hover:bg-primary active:bg-primary-fixed-dim focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="body-md">Submit for review</span>
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = Array.from(document.querySelectorAll('[data-type-chip]'));
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) {
+            const selected = c === chip;
+            c.setAttribute('aria-checked', selected ? 'true' : 'false');
+            c.classList.toggle('border-tertiary-container', selected);
+            c.classList.toggle('bg-tertiary-container', selected);
+            c.classList.toggle('text-on-tertiary-container', selected);
+            c.classList.toggle('border-outline-variant', !selected);
+            c.classList.toggle('bg-transparent', !selected);
+            c.classList.toggle('text-on-surface-variant', !selected);
+          });
+        });
+      });
+
+      const slider = document.getElementById('duration-slider');
+      const durationValue = document.getElementById('duration-value');
+      const sliderFill = document.getElementById('slider-fill');
+
+      function updateSlider() {
+        if (!slider || !durationValue || !sliderFill) return;
+        const val = Number(slider.value);
+        const min = Number(slider.min);
+        const max = Number(slider.max);
+        const pct = ((val - min) / (max - min)) * 100;
+        durationValue.textContent = val + ' days';
+        sliderFill.style.width = pct + '%';
+      }
+
+      if (slider) {
+        updateSlider();
+        slider.addEventListener('input', updateSlider);
+      }
+    })();
+  </script>
+
+
+</body></html>

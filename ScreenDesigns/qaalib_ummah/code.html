@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qaalib — Ummah</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#17130f',
+        'surface-dim': '#17130f',
+        'surface-bright': '#3d3834',
+        'surface-container-lowest': '#110d0a',
+        'surface-container-low': '#1f1b17',
+        'surface-container': '#231f1b',
+        'surface-container-high': '#2e2925',
+        'surface-container-highest': '#393430',
+        'on-surface': '#eae1db',
+        'on-surface-variant': '#d4c4b7',
+        'inverse-surface': '#eae1db',
+        'inverse-on-surface': '#342f2c',
+        'outline': '#9c8e82',
+        'outline-variant': '#50453b',
+        'surface-tint': '#f0bd8b',
+        'primary': '#f2be8c',
+        'on-primary': '#482904',
+        'primary-container': '#d4a373',
+        'on-primary-container': '#5b3912',
+        'inverse-primary': '#7d562d',
+        'secondary': '#bccbb1',
+        'on-secondary': '#273422',
+        'secondary-container': '#3d4b37',
+        'on-secondary-container': '#aabaa0',
+        'tertiary': '#b0ccdb',
+        'on-tertiary': '#18343f',
+        'tertiary-container': '#95b1bf',
+        'on-tertiary-container': '#294450',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+        'error-container': '#93000a',
+        'on-error-container': '#ffdad6',
+        'primary-fixed': '#ffdcbd',
+        'primary-fixed-dim': '#f0bd8b',
+        'on-primary-fixed': '#2c1600',
+        'on-primary-fixed-variant': '#623f18',
+        'secondary-fixed': '#d8e7cc',
+        'secondary-fixed-dim': '#bccbb1',
+        'on-secondary-fixed': '#121f0e',
+        'on-secondary-fixed-variant': '#3d4b37',
+        'tertiary-fixed': '#cae7f6',
+        'tertiary-fixed-dim': '#aecbda',
+        'on-tertiary-fixed': '#001f2a',
+        'on-tertiary-fixed-variant': '#2f4a57',
+        'background': '#17130f',
+        'on-background': '#eae1db',
+        'surface-variant': '#393430',
+      },
+      borderRadius: {
+        'sm': '0.125rem',
+        'DEFAULT': '0.25rem',
+        'md': '0.375rem',
+        'lg': '0.5rem',
+        'xl': '0.75rem',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '8px',
+        'container-padding': '24px',
+        'gutter': '16px',
+        'notebook-line-height': '32px',
+      },
+      fontFamily: {
+        'display': ['"Literata"', 'sans-serif'],
+        'headline': ['"Literata"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'note': ['"Caveat"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'note-sm': ['20px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Caveat:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    .shadow-tactile {
+      box-shadow: 0 32px 32px rgba(0, 0, 0, 0.15), 0 6px 6px rgba(0, 0, 0, 0.30);
+    }
+    .title-20 {
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 600;
+    }
+    .note-18 {
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 400;
+    }
+    .author-15 {
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 600;
+    }
+    .reminder-bar {
+      box-shadow: inset 3px 0 0 0 #d4a373;
+    }
+    .ruled-list > li {
+      border-bottom: 1px solid rgba(234, 225, 219, 0.05);
+    }
+    .ruled-list > li:last-child {
+      border-bottom: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col px-6 pt-10 pb-28 gap-7" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-4">
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">Ummah</h1>
+      <div class="flex items-center gap-1 shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Write a reflection" class="inline-flex items-center justify-center w-10 h-10 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Filter feed" class="inline-flex items-center justify-center w-10 h-10 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-7">
+
+      <!-- CHALLENGES Horizontal Scroll Row -->
+      <section aria-labelledby="challenges-heading" class="flex flex-col gap-3">
+        <h2 id="challenges-heading" data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">CHALLENGES</h2>
+
+        <div class="flex gap-4 overflow-x-auto no-scrollbar -mx-6 px-6 pb-2">
+          <!-- Card 1: Memorise Juz Amma -->
+          <article data-component-id="card-challenge" data-component-type="card" data-component-variant="elevated" class="w-60 shrink-0 rounded-lg bg-surface-container p-5 shadow-tactile flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-tertiary">QURAN</span>
+              <h3 data-design-text-token="headline-md" class="font-headline title-20 text-on-surface">Memorise Juz Amma</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">30 days · 1,204 joined</p>
+            </div>
+            <div>
+              <button type="button" data-join-btn="true" aria-pressed="false" class="min-h-8 px-3.5 py-1 rounded border border-outline bg-transparent text-on-surface font-label text-body-md hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="body-md">Join</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: 40 Days, 40 Hadith (Joined in sage) -->
+          <article data-component-id="card-challenge" data-component-type="card" data-component-variant="elevated" class="w-60 shrink-0 rounded-lg bg-surface-container p-5 shadow-tactile flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-tertiary">HADITH</span>
+              <h3 data-design-text-token="headline-md" class="font-headline title-20 text-on-surface">40 Days, 40 Hadith</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">40 days · 312 joined</p>
+            </div>
+            <div>
+              <button type="button" data-join-btn="true" aria-pressed="true" class="min-h-8 px-3.5 py-1 rounded bg-secondary-container text-secondary font-label text-body-md transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+                <span data-design-text-token="body-md">Joined</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Morning & Evening Dhikr -->
+          <article data-component-id="card-challenge" data-component-type="card" data-component-variant="elevated" class="w-60 shrink-0 rounded-lg bg-surface-container p-5 shadow-tactile flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-tertiary">DHIKR</span>
+              <h3 data-design-text-token="headline-md" class="font-headline title-20 text-on-surface">Morning &amp; Evening</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">14 days · 845 joined</p>
+            </div>
+            <div>
+              <button type="button" data-join-btn="true" aria-pressed="false" class="min-h-8 px-3.5 py-1 rounded border border-outline bg-transparent text-on-surface font-label text-body-md hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="body-md">Join</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Quiet Reminder Strip -->
+      <aside aria-label="Community reminder" class="reminder-bar pl-4 py-1 flex flex-col gap-1">
+        <p data-design-text-token="note-sm" class="font-note note-18 text-on-surface text-pretty">
+          “Whoever conceals a Muslim, Allah will conceal him.”
+        </p>
+        <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">BUKHARI</span>
+      </aside>
+
+      <!-- Feed of Posts (No Card Boxes, Ruled Line Separators) -->
+      <section aria-label="Community posts">
+        <ul class="ruled-list flex flex-col">
+
+          <!-- Post 1 (Pinned) -->
+          <li class="py-6 flex flex-col gap-3">
+            <div class="flex items-center gap-1.5 text-primary-container">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 17v5"></path>
+                <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+              </svg>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase">PINNED</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant inline-flex items-center justify-center font-label text-label-caps shrink-0">TM</span>
+              <div class="flex items-baseline gap-2">
+                <span class="font-body author-15 text-on-surface">Tariq Mansoor</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">2h</span>
+              </div>
+            </div>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+              Kept Fajr at the masjid for twelve mornings straight. Leaving the phone in another room before sleep changed everything.
+            </p>
+
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-5">
+                <button type="button" data-like-btn="true" aria-pressed="false" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                  <span data-like-count="true" data-design-text-token="body-md" class="font-body text-body-md tabular-nums">24</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">6</span>
+                </button>
+              </div>
+              <button type="button" aria-label="More options" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="5" cy="12" r="1"></circle>
+                  <circle cx="12" cy="12" r="1"></circle>
+                  <circle cx="19" cy="12" r="1"></circle>
+                </svg>
+              </button>
+            </div>
+          </li>
+
+          <!-- Post 2 -->
+          <li class="py-6 flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant inline-flex items-center justify-center font-label text-label-caps shrink-0">AY</span>
+              <div class="flex items-baseline gap-2">
+                <span class="font-body author-15 text-on-surface">Amina Yusuf</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">4h</span>
+              </div>
+            </div>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+              Started Surah An-Naba today for the Juz Amma challenge. Reading two lines after every prayer makes memorisation feel unhurried.
+            </p>
+
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-5">
+                <button type="button" data-like-btn="true" aria-pressed="false" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                  <span data-like-count="true" data-design-text-token="body-md" class="font-body text-body-md tabular-nums">18</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">3</span>
+                </button>
+              </div>
+              <button type="button" aria-label="More options" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="5" cy="12" r="1"></circle>
+                  <circle cx="12" cy="12" r="1"></circle>
+                  <circle cx="19" cy="12" r="1"></circle>
+                </svg>
+              </button>
+            </div>
+          </li>
+
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Floating Bottom Navigation Bar (Ummah active) -->
+  <nav aria-label="Primary navigation" class="fixed bottom-4 left-4 right-4 max-w-md mx-auto min-h-[64px] rounded-xl bg-surface-container-high shadow-tactile px-2 py-1.5 z-50">
+    <ul class="grid grid-cols-4 items-center gap-1">
+      <li>
+        <a href="#today" class="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps">Today</span>
+        </a>
+      </li>
+      <li>
+        <a href="#reflect" class="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps">Reflect</span>
+        </a>
+      </li>
+      <li>
+        <a href="#ummah" aria-current="page" class="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-xl bg-surface-container-highest text-primary-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps">Ummah</span>
+        </a>
+      </li>
+      <li>
+        <a href="#ask" class="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps">Ask</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <script>
+    (function () {
+      const joinBtns = Array.from(document.querySelectorAll('[data-join-btn="true"]'));
+      joinBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isJoined = btn.getAttribute('aria-pressed') === 'true';
+          const nextJoined = !isJoined;
+          btn.setAttribute('aria-pressed', String(nextJoined));
+          if (nextJoined) {
+            btn.className = 'min-h-8 px-3.5 py-1 rounded bg-secondary-container text-secondary font-label text-body-md transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary';
+            btn.querySelector('span').textContent = 'Joined';
+          } else {
+            btn.className = 'min-h-8 px-3.5 py-1 rounded border border-outline bg-transparent text-on-surface font-label text-body-md hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
+            btn.querySelector('span').textContent = 'Join';
+          }
+        });
+      });
+
+      const likeBtns = Array.from(document.querySelectorAll('[data-like-btn="true"]'));
+      likeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isLiked = btn.getAttribute('aria-pressed') === 'true';
+          const nextLiked = !isLiked;
+          btn.setAttribute('aria-pressed', String(nextLiked));
+          const countEl = btn.querySelector('[data-like-count="true"]');
+          const current = parseInt(countEl.textContent, 10) || 0;
+          countEl.textContent = String(nextLiked ? current + 1 : current - 1);
+          btn.classList.toggle('text-primary-container', nextLiked);
+          btn.classList.toggle('text-on-surface-variant', !nextLiked);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

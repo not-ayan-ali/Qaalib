@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qaalib — Qibla</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#17130f',
+        'surface-dim': '#17130f',
+        'surface-bright': '#3d3834',
+        'surface-container-lowest': '#110d0a',
+        'surface-container-low': '#1f1b17',
+        'surface-container': '#231f1b',
+        'surface-container-high': '#2e2925',
+        'surface-container-highest': '#393430',
+        'on-surface': '#eae1db',
+        'on-surface-variant': '#d4c4b7',
+        'inverse-surface': '#eae1db',
+        'inverse-on-surface': '#342f2c',
+        'outline': '#9c8e82',
+        'outline-variant': '#50453b',
+        'surface-tint': '#f0bd8b',
+        'primary': '#f2be8c',
+        'on-primary': '#482904',
+        'primary-container': '#d4a373',
+        'on-primary-container': '#5b3912',
+        'inverse-primary': '#7d562d',
+        'secondary': '#bccbb1',
+        'on-secondary': '#273422',
+        'secondary-container': '#3d4b37',
+        'on-secondary-container': '#aabaa0',
+        'tertiary': '#b0ccdb',
+        'on-tertiary': '#18343f',
+        'tertiary-container': '#95b1bf',
+        'on-tertiary-container': '#294450',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+        'error-container': '#93000a',
+        'on-error-container': '#ffdad6',
+        'primary-fixed': '#ffdcbd',
+        'primary-fixed-dim': '#f0bd8b',
+        'on-primary-fixed': '#2c1600',
+        'on-primary-fixed-variant': '#623f18',
+        'secondary-fixed': '#d8e7cc',
+        'secondary-fixed-dim': '#bccbb1',
+        'on-secondary-fixed': '#121f0e',
+        'on-secondary-fixed-variant': '#3d4b37',
+        'tertiary-fixed': '#cae7f6',
+        'tertiary-fixed-dim': '#aecbda',
+        'on-tertiary-fixed': '#001f2a',
+        'on-tertiary-fixed-variant': '#2f4a57',
+        'background': '#17130f',
+        'on-background': '#eae1db',
+        'surface-variant': '#393430',
+      },
+      borderRadius: {
+        'sm': '0.125rem',
+        'DEFAULT': '0.25rem',
+        'md': '0.375rem',
+        'lg': '0.5rem',
+        'xl': '0.75rem',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '8px',
+        'container-padding': '24px',
+        'gutter': '16px',
+        'notebook-line-height': '32px',
+      },
+      fontFamily: {
+        'display': ['"Literata"', 'sans-serif'],
+        'headline': ['"Literata"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'note': ['"Caveat"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'note-sm': ['20px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <main class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between px-6 pt-12 pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="flex flex-col items-center text-center gap-1.5">
+      <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">QIBLA</span>
+      <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-primary-container tabular-nums">292°</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Turn until the marker aligns</p>
+    </header>
+
+    <!-- Centre Precision Drafting Compass (300px) -->
+    <section aria-label="Qibla compass aligned at 292 degrees" class="flex items-center justify-center py-4">
+      <svg width="300" height="300" viewBox="0 0 300 300" class="w-[300px] h-[300px]" role="img" aria-label="Compass needle aligned with 292 degrees Qibla direction">
+        <!-- Fixed Ochre Heading Triangle at Top -->
+        <polygon points="150,12 145,3 155,3" fill="#d4a373"></polygon>
+
+        <!-- Rotating Compass Rose (rotated -292 deg so 292 deg is at top) -->
+        <g transform="rotate(-292 150 150)">
+          <!-- Thin 1px #9C8E82 Outer Circle -->
+          <circle cx="150" cy="150" r="134" fill="none" stroke="#9c8e82" stroke-width="1"></circle>
+
+          <!-- 72 Tick Marks (populated by script) -->
+          <g id="compass-ticks"></g>
+
+          <!-- Cardinal Labels N E S W (counter-rotated to remain upright) -->
+          <g transform="translate(150, 38) rotate(292)">
+            <text x="0" y="4" text-anchor="middle" fill="#d4c4b7" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" letter-spacing="0.05em">N</text>
+          </g>
+          <g transform="translate(262, 150) rotate(292)">
+            <text x="0" y="4" text-anchor="middle" fill="#d4c4b7" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" letter-spacing="0.05em">E</text>
+          </g>
+          <g transform="translate(150, 262) rotate(292)">
+            <text x="0" y="4" text-anchor="middle" fill="#d4c4b7" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" letter-spacing="0.05em">S</text>
+          </g>
+          <g transform="translate(38, 150) rotate(292)">
+            <text x="0" y="4" text-anchor="middle" fill="#d4c4b7" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" letter-spacing="0.05em">W</text>
+          </g>
+        </g>
+
+        <!-- Slender Ochre Qibla Needle (Aligned at 0 deg / Top) -->
+        <g stroke="#d4a373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Needle Shaft -->
+          <line x1="150" y1="198" x2="150" y2="54"></line>
+          <!-- Tiny Monoline Kaaba-Cube Glyph at Tip -->
+          <rect x="144" y="38" width="12" height="12" rx="1"></rect>
+          <line x1="144" y1="42" x2="156" y2="42"></line>
+          <!-- Center Pivot -->
+          <circle cx="150" cy="150" r="4" fill="#17130f" stroke="#d4a373" stroke-width="1.5"></circle>
+        </g>
+      </svg>
+    </section>
+
+    <!-- Bottom Status & Calibration -->
+    <footer class="flex flex-col items-center text-center gap-4">
+      <span data-design-text-token="label-caps" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-secondary font-label text-label-caps uppercase">ALIGNED</span>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xs text-pretty">
+        Calibrate by moving your phone in a figure-eight
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const ticksGroup = document.getElementById('compass-ticks');
+      if (!ticksGroup) return;
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const cx = 150;
+      const cy = 150;
+      const outerR = 134;
+
+      for (let i = 0; i < 72; i++) {
+        const deg = i * 5;
+        const isMajor = deg % 30 === 0;
+        const len = isMajor ? 10 : 5;
+        const innerR = outerR - len;
+        const rad = (deg - 90) * (Math.PI / 180);
+
+        const x1 = cx + Math.cos(rad) * innerR;
+        const y1 = cy + Math.sin(rad) * innerR;
+        const x2 = cx + Math.cos(rad) * outerR;
+        const y2 = cy + Math.sin(rad) * outerR;
+
+        const line = document.createElementNS(svgNS, 'line');
+        line.setAttribute('x1', x1.toFixed(2));
+        line.setAttribute('y1', y1.toFixed(2));
+        line.setAttribute('x2', x2.toFixed(2));
+        line.setAttribute('y2', y2.toFixed(2));
+        line.setAttribute('stroke', isMajor ? '#9c8e82' : '#50453b');
+        line.setAttribute('stroke-width', '1');
+        ticksGroup.appendChild(line);
+      }
+    })();
+  </script>
+
+
+</body></html>

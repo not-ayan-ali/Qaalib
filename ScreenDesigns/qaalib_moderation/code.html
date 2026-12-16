@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qaalib — Moderation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#17130f',
+        'surface-dim': '#17130f',
+        'surface-bright': '#3d3834',
+        'surface-container-lowest': '#110d0a',
+        'surface-container-low': '#1f1b17',
+        'surface-container': '#231f1b',
+        'surface-container-high': '#2e2925',
+        'surface-container-highest': '#393430',
+        'on-surface': '#eae1db',
+        'on-surface-variant': '#d4c4b7',
+        'inverse-surface': '#eae1db',
+        'inverse-on-surface': '#342f2c',
+        'outline': '#9c8e82',
+        'outline-variant': '#50453b',
+        'surface-tint': '#f0bd8b',
+        'primary': '#f2be8c',
+        'on-primary': '#482904',
+        'primary-container': '#d4a373',
+        'on-primary-container': '#5b3912',
+        'inverse-primary': '#7d562d',
+        'secondary': '#bccbb1',
+        'on-secondary': '#273422',
+        'secondary-container': '#3d4b37',
+        'on-secondary-container': '#aabaa0',
+        'tertiary': '#b0ccdb',
+        'on-tertiary': '#18343f',
+        'tertiary-container': '#95b1bf',
+        'on-tertiary-container': '#294450',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+        'error-container': '#93000a',
+        'on-error-container': '#ffdad6',
+        'primary-fixed': '#ffdcbd',
+        'primary-fixed-dim': '#f0bd8b',
+        'on-primary-fixed': '#2c1600',
+        'on-primary-fixed-variant': '#623f18',
+        'secondary-fixed': '#d8e7cc',
+        'secondary-fixed-dim': '#bccbb1',
+        'on-secondary-fixed': '#121f0e',
+        'on-secondary-fixed-variant': '#3d4b37',
+        'tertiary-fixed': '#cae7f6',
+        'tertiary-fixed-dim': '#aecbda',
+        'on-tertiary-fixed': '#001f2a',
+        'on-tertiary-fixed-variant': '#2f4a57',
+        'background': '#17130f',
+        'on-background': '#eae1db',
+        'surface-variant': '#393430',
+      },
+      borderRadius: {
+        'sm': '0.125rem',
+        'DEFAULT': '0.25rem',
+        'md': '0.375rem',
+        'lg': '0.5rem',
+        'xl': '0.75rem',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '8px',
+        'container-padding': '24px',
+        'gutter': '16px',
+        'notebook-line-height': '32px',
+      },
+      fontFamily: {
+        'display': ['"Literata"', 'sans-serif'],
+        'headline': ['"Literata"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'note': ['"Caveat"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'note-sm': ['20px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&amp;family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;family=Caveat:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    .quote-bar {
+      box-shadow: inset 2px 0 0 0 #d4a373;
+    }
+    .ruled-list > li {
+      border-bottom: 1px solid rgba(234, 225, 219, 0.05);
+    }
+    .ruled-list > li:last-child {
+      border-bottom: none;
+    }
+    .tab-bar {
+      border-bottom: 1px solid rgba(234, 225, 219, 0.08);
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col px-6 pt-6 pb-12 gap-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-3">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to menu" class="inline-flex items-center justify-center w-10 h-10 -ml-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">
+        Moderation
+      </h1>
+    </header>
+
+    <!-- Underline Segmented Control -->
+    <div role="tablist" aria-label="Moderation queues" class="tab-bar flex items-center gap-6">
+      <button id="tab-reports" type="button" role="tab" aria-selected="true" aria-controls="panel-reports" class="pb-3 border-b-2 border-primary-container text-on-surface font-label text-body-md tabular-nums transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="body-md">Reports 4</span>
+      </button>
+      <button id="tab-suggestions" type="button" role="tab" aria-selected="false" aria-controls="panel-suggestions" class="pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-body-md tabular-nums transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="body-md">Suggestions 2</span>
+      </button>
+    </div>
+
+    <main class="flex flex-col">
+
+      <!-- Reports Panel -->
+      <section id="panel-reports" role="tabpanel" aria-labelledby="tab-reports">
+        <ul class="ruled-list flex flex-col">
+
+          <!-- Report 1: PENDING -->
+          <li class="py-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="label-caps" class="inline-flex items-center px-2 py-0.5 rounded border border-primary-container text-primary-container font-label text-label-caps uppercase">
+                PENDING
+              </span>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-variant tabular-nums">
+                Bilal S. · 18m ago
+              </span>
+            </div>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Disrespectful tone toward another member
+            </p>
+
+            <blockquote class="quote-bar pl-3.5 py-0.5">
+              <p data-design-text-token="body-md" class="font-body text-body-md italic text-on-surface-variant text-pretty">
+                “Anyone who struggles with waking for Fajr simply isn&#39;t trying hard enough.”
+              </p>
+            </blockquote>
+
+            <div class="flex items-center justify-end gap-3 pt-1">
+              <button type="button" class="min-h-8 px-3 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-body-md transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="body-md">Dismiss</span>
+              </button>
+              <button type="button" class="min-h-8 px-3.5 py-1 rounded border border-error bg-transparent text-error hover:bg-error-container/20 font-label text-body-md transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-error">
+                <span data-design-text-token="body-md">Delete post</span>
+              </button>
+            </div>
+          </li>
+
+          <!-- Report 2: PENDING -->
+          <li class="py-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="label-caps" class="inline-flex items-center px-2 py-0.5 rounded border border-primary-container text-primary-container font-label text-label-caps uppercase">
+                PENDING
+              </span>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-variant tabular-nums">
+                Tariq N. · 1h ago
+              </span>
+            </div>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Off-topic promotional link in reply
+            </p>
+
+            <blockquote class="quote-bar pl-3.5 py-0.5">
+              <p data-design-text-token="body-md" class="font-body text-body-md italic text-on-surface-variant text-pretty">
+                “Check out my store for discounted prayer mats and tasbih beads…”
+              </p>
+            </blockquote>
+
+            <div class="flex items-center justify-end gap-3 pt-1">
+              <button type="button" class="min-h-8 px-3 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-body-md transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="body-md">Dismiss</span>
+              </button>
+              <button type="button" class="min-h-8 px-3.5 py-1 rounded border border-error bg-transparent text-error hover:bg-error-container/20 font-label text-body-md transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-error">
+                <span data-design-text-token="body-md">Delete post</span>
+              </button>
+            </div>
+          </li>
+
+          <!-- Report 3: RESOLVED -->
+          <li class="py-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="label-caps" class="inline-flex items-center px-2 py-0.5 rounded bg-secondary-container text-secondary font-label text-label-caps uppercase">
+                RESOLVED
+              </span>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-variant tabular-nums">
+                Hana M. · Yesterday
+              </span>
+            </div>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Duplicate post repeated across feed
+            </p>
+
+            <blockquote class="quote-bar pl-3.5 py-0.5">
+              <p data-design-text-token="body-md" class="font-body text-body-md italic text-on-surface-variant text-pretty">
+                “Join our Friday Surah Al-Kahf circle starting after Asr.”
+              </p>
+            </blockquote>
+          </li>
+
+          <!-- Report 4: DISMISSED -->
+          <li class="py-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="label-caps" class="inline-flex items-center px-2 py-0.5 rounded border border-outline text-on-surface-variant font-label text-label-caps uppercase">
+                DISMISSED
+              </span>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-variant tabular-nums">
+                Yusuf K. · 2d ago
+              </span>
+            </div>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Uncited fiqh ruling
+            </p>
+
+            <blockquote class="quote-bar pl-3.5 py-0.5">
+              <p data-design-text-token="body-md" class="font-body text-body-md italic text-on-surface-variant text-pretty">
+                “I read that wiping over thick cotton socks is valid during travel.”
+              </p>
+            </blockquote>
+          </li>
+
+        </ul>
+      </section>
+
+      <!-- Suggestions Panel (Hidden on load) -->
+      <section id="panel-suggestions" role="tabpanel" aria-labelledby="tab-suggestions" hidden>
+        <ul class="ruled-list flex flex-col">
+          <li class="py-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="label-caps" class="inline-flex items-center px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label text-label-caps uppercase">
+                QURAN
+              </span>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-variant tabular-nums">
+                30 days · 2h ago
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Read Surah Al-Mulk before sleep
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              A gentle nightly habit to end the day with Quran.
+            </p>
+          </li>
+          <li class="py-5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="label-caps" class="inline-flex items-center px-2 py-0.5 rounded border border-outline-variant text-on-surface-variant font-label text-label-caps uppercase">
+                CUSTOM
+              </span>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-variant tabular-nums">
+                14 days · Yesterday
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Two weeks of morning &amp; evening adhkar
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Short daily remembrance after Fajr and Asr.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabReports = document.getElementById('tab-reports');
+      const tabSuggestions = document.getElementById('tab-suggestions');
+      const panelReports = document.getElementById('panel-reports');
+      const panelSuggestions = document.getElementById('panel-suggestions');
+
+      function selectTab(activeTab) {
+        const isReports = activeTab === tabReports;
+        tabReports.setAttribute('aria-selected', String(isReports));
+        tabSuggestions.setAttribute('aria-selected', String(!isReports));
+
+        tabReports.classList.toggle('border-primary-container', isReports);
+        tabReports.classList.toggle('text-on-surface', isReports);
+        tabReports.classList.toggle('border-transparent', !isReports);
+        tabReports.classList.toggle('text-on-surface-variant', !isReports);
+
+        tabSuggestions.classList.toggle('border-primary-container', !isReports);
+        tabSuggestions.classList.toggle('text-on-surface', !isReports);
+        tabSuggestions.classList.toggle('border-transparent', isReports);
+        tabSuggestions.classList.toggle('text-on-surface-variant', isReports);
+
+        panelReports.hidden = !isReports;
+        panelSuggestions.hidden = isReports;
+      }
+
+      if (tabReports && tabSuggestions) {
+        tabReports.addEventListener('click', function () { selectTab(tabReports); });
+        tabSuggestions.addEventListener('click', function () { selectTab(tabSuggestions); });
+      }
+    })();
+  </script>
+
+
+</body></html>

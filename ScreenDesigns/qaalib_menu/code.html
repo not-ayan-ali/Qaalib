@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qaalib — Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#17130f',
+        'surface-dim': '#17130f',
+        'surface-bright': '#3d3834',
+        'surface-container-lowest': '#110d0a',
+        'surface-container-low': '#1f1b17',
+        'surface-container': '#231f1b',
+        'surface-container-high': '#2e2925',
+        'surface-container-highest': '#393430',
+        'on-surface': '#eae1db',
+        'on-surface-variant': '#d4c4b7',
+        'inverse-surface': '#eae1db',
+        'inverse-on-surface': '#342f2c',
+        'outline': '#9c8e82',
+        'outline-variant': '#50453b',
+        'surface-tint': '#f0bd8b',
+        'primary': '#f2be8c',
+        'on-primary': '#482904',
+        'primary-container': '#d4a373',
+        'on-primary-container': '#5b3912',
+        'inverse-primary': '#7d562d',
+        'secondary': '#bccbb1',
+        'on-secondary': '#273422',
+        'secondary-container': '#3d4b37',
+        'on-secondary-container': '#aabaa0',
+        'tertiary': '#b0ccdb',
+        'on-tertiary': '#18343f',
+        'tertiary-container': '#95b1bf',
+        'on-tertiary-container': '#294450',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+        'error-container': '#93000a',
+        'on-error-container': '#ffdad6',
+        'primary-fixed': '#ffdcbd',
+        'primary-fixed-dim': '#f0bd8b',
+        'on-primary-fixed': '#2c1600',
+        'on-primary-fixed-variant': '#623f18',
+        'secondary-fixed': '#d8e7cc',
+        'secondary-fixed-dim': '#bccbb1',
+        'on-secondary-fixed': '#121f0e',
+        'on-secondary-fixed-variant': '#3d4b37',
+        'tertiary-fixed': '#cae7f6',
+        'tertiary-fixed-dim': '#aecbda',
+        'on-tertiary-fixed': '#001f2a',
+        'on-tertiary-fixed-variant': '#2f4a57',
+        'background': '#17130f',
+        'on-background': '#eae1db',
+        'surface-variant': '#393430',
+      },
+      borderRadius: {
+        'sm': '0.125rem',
+        'DEFAULT': '0.25rem',
+        'md': '0.375rem',
+        'lg': '0.5rem',
+        'xl': '0.75rem',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '8px',
+        'container-padding': '24px',
+        'gutter': '16px',
+        'notebook-line-height': '32px',
+      },
+      fontFamily: {
+        'display': ['"Literata"', 'sans-serif'],
+        'headline': ['"Literata"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'note': ['"Caveat"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'note-sm': ['20px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Caveat:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    .shadow-drawer-right {
+      box-shadow: -24px 0 32px rgba(0, 0, 0, 0.25), -6px 0 8px rgba(0, 0, 0, 0.30);
+    }
+    .nav-22 {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 600;
+    }
+    .nav-row {
+      min-height: 56px;
+    }
+    .author-15 {
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 600;
+    }
+    .active-bar {
+      box-shadow: inset 3px 0 0 0 #d4a373;
+    }
+    .ruled-list > li {
+      border-bottom: 1px solid rgba(234, 225, 219, 0.05);
+    }
+    .ruled-list > li:last-child {
+      border-bottom: none;
+    }
+    .ruled-top {
+      border-top: 1px solid rgba(234, 225, 219, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-surface overflow-hidden flex justify-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Background: Dimmed Today Screen -->
+    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 px-6 pt-8 pb-28 flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <span class="font-note text-note-sm text-primary-container">Tuesday</span>
+        <span class="font-display text-display-lg-mobile text-on-surface">16 December</span>
+        <span class="font-label text-label-caps uppercase text-on-surface-variant">25 JUMADA AL-THANI 1448 AH</span>
+      </div>
+      <div class="rounded-lg bg-surface-container p-6 flex flex-col gap-1">
+        <span class="font-label text-label-caps uppercase text-on-surface-variant">NEXT PRAYER</span>
+        <span class="font-headline text-headline-md text-on-surface">Asr</span>
+        <span class="font-headline text-display-lg-mobile text-primary-container">15:42</span>
+      </div>
+    </div>
+
+    <!-- 60% Black Scrim -->
+    <div aria-hidden="true" class="fixed inset-0 max-w-md mx-auto bg-black/60 z-20"></div>
+
+    <!-- Right-Side Drawer (#1F1B17, 85% width) -->
+    <aside role="dialog" aria-modal="true" aria-label="Navigation menu" class="relative z-30 w-[85%] min-h-[884px] bg-surface-container-low shadow-drawer-right px-6 pt-8 pb-6 flex flex-col gap-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <!-- Top Header: Small Avatar, Name, Thin × -->
+      <header class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface inline-flex items-center justify-center font-headline text-body-lg shrink-0">
+            A
+          </span>
+          <span class="font-body author-15 text-on-surface">Ayyan</span>
+        </div>
+
+        <button type="button" aria-label="Close menu" class="inline-flex items-center justify-center w-10 h-10 -mr-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Main Navigation List (Literata 22px, 56px rows on ruled lines) -->
+      <nav aria-label="Main sections" class="flex flex-col gap-6">
+        <ul class="ruled-list flex flex-col">
+          <!-- Today (Active with 3px ochre bar) -->
+          <li class="active-bar">
+            <a href="#today" aria-current="page" class="nav-row pl-3.5 flex items-center gap-3.5 text-primary-container">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <span class="font-headline nav-22">Today</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#prayer-times" class="nav-row flex items-center gap-3.5 text-on-surface hover:text-primary-container transition-colors duration-150">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant shrink-0" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span class="font-headline nav-22">Prayer times</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#qibla" class="nav-row flex items-center gap-3.5 text-on-surface hover:text-primary-container transition-colors duration-150">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant shrink-0" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+              <span class="font-headline nav-22">Qibla</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#qada" class="nav-row flex items-center gap-3.5 text-on-surface hover:text-primary-container transition-colors duration-150">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant shrink-0" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+              <span class="font-headline nav-22">Qada</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#stats" class="nav-row flex items-center gap-3.5 text-on-surface hover:text-primary-container transition-colors duration-150">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant shrink-0" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span class="font-headline nav-22">Stats</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#journal" class="nav-row flex items-center gap-3.5 text-on-surface hover:text-primary-container transition-colors duration-150">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant shrink-0" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+              <span class="font-headline nav-22">Journal</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#reflect" class="nav-row flex items-center gap-3.5 text-on-surface hover:text-primary-container transition-colors duration-150">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant shrink-0" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              <span class="font-headline nav-22">Reflect</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#ummah" class="nav-row flex items-center gap-3.5 text-on-surface hover:text-primary-container transition-colors duration-150">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant shrink-0" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span class="font-headline nav-22">Ummah</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#ask" class="nav-row flex items-center gap-3.5 text-on-surface hover:text-primary-container transition-colors duration-150">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant shrink-0" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span class="font-headline nav-22">Ask</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Secondary Utility Section (Source Sans 3 16px) -->
+        <ul class="flex flex-col gap-1 pt-2">
+          <li>
+            <a href="#settings" class="min-h-[40px] flex items-center text-on-surface-variant hover:text-on-surface transition-colors duration-150">
+              <span data-design-text-token="body-md" class="font-body text-body-md">Settings</span>
+            </a>
+          </li>
+          <li>
+            <a href="#moderation" class="min-h-[40px] flex items-center justify-between text-on-surface-variant hover:text-on-surface transition-colors duration-150">
+              <span data-design-text-token="body-md" class="font-body text-body-md">Moderation</span>
+              <span data-design-text-token="label-caps" class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary-container font-label text-label-caps tabular-nums">4</span>
+            </a>
+          </li>
+          <li>
+            <a href="#feedback" class="min-h-[40px] flex items-center text-on-surface-variant hover:text-on-surface transition-colors duration-150">
+              <span data-design-text-token="body-md" class="font-body text-body-md">Send feedback</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Bottom Compact Adhan Control Row -->
+      <footer class="mt-auto pt-4 ruled-top flex items-center justify-between gap-3">
+        <span id="lbl-drawer-adhan" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Adhan</span>
+        <div class="flex items-center gap-3">
+          <button id="adhan-toggle" type="button" role="switch" aria-checked="true" aria-labelledby="lbl-drawer-adhan" class="relative inline-flex items-center w-11 h-6 rounded-full bg-primary-container transition-colors duration-150 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="inline-block w-4 h-4 rounded-full bg-on-primary transform translate-x-6 transition-transform duration-150"></span>
+          </button>
+
+          <button type="button" class="min-h-8 px-3 py-1 rounded border border-outline bg-transparent text-on-surface font-label text-body-md hover:bg-surface-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="body-md">Test</span>
+          </button>
+        </div>
+      </footer>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      const sw = document.getElementById('adhan-toggle');
+      if (sw) {
+        sw.addEventListener('click', function () {
+          const isOn = sw.getAttribute('aria-checked') === 'true';
+          const next = !isOn;
+          sw.setAttribute('aria-checked', String(next));
+          const thumb = sw.querySelector('span');
+          sw.classList.toggle('bg-primary-container', next);
+          sw.classList.toggle('bg-surface-container-highest', !next);
+          if (thumb) {
+            thumb.classList.toggle('translate-x-6', next);
+            thumb.classList.toggle('translate-x-1', !next);
+            thumb.classList.toggle('bg-on-primary', next);
+            thumb.classList.toggle('bg-outline', !next);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

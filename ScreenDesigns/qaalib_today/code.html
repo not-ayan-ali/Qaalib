@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qaalib — Today</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#17130f',
+        'surface-dim': '#17130f',
+        'surface-bright': '#3d3834',
+        'surface-container-lowest': '#110d0a',
+        'surface-container-low': '#1f1b17',
+        'surface-container': '#231f1b',
+        'surface-container-high': '#2e2925',
+        'surface-container-highest': '#393430',
+        'on-surface': '#eae1db',
+        'on-surface-variant': '#d4c4b7',
+        'inverse-surface': '#eae1db',
+        'inverse-on-surface': '#342f2c',
+        'outline': '#9c8e82',
+        'outline-variant': '#50453b',
+        'surface-tint': '#f0bd8b',
+        'primary': '#f2be8c',
+        'on-primary': '#482904',
+        'primary-container': '#d4a373',
+        'on-primary-container': '#5b3912',
+        'inverse-primary': '#7d562d',
+        'secondary': '#bccbb1',
+        'on-secondary': '#273422',
+        'secondary-container': '#3d4b37',
+        'on-secondary-container': '#aabaa0',
+        'tertiary': '#b0ccdb',
+        'on-tertiary': '#18343f',
+        'tertiary-container': '#95b1bf',
+        'on-tertiary-container': '#294450',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+        'error-container': '#93000a',
+        'on-error-container': '#ffdad6',
+        'primary-fixed': '#ffdcbd',
+        'primary-fixed-dim': '#f0bd8b',
+        'on-primary-fixed': '#2c1600',
+        'on-primary-fixed-variant': '#623f18',
+        'secondary-fixed': '#d8e7cc',
+        'secondary-fixed-dim': '#bccbb1',
+        'on-secondary-fixed': '#121f0e',
+        'on-secondary-fixed-variant': '#3d4b37',
+        'tertiary-fixed': '#cae7f6',
+        'tertiary-fixed-dim': '#aecbda',
+        'on-tertiary-fixed': '#001f2a',
+        'on-tertiary-fixed-variant': '#2f4a57',
+        'background': '#17130f',
+        'on-background': '#eae1db',
+        'surface-variant': '#393430',
+      },
+      borderRadius: {
+        'sm': '0.125rem',
+        'DEFAULT': '0.25rem',
+        'md': '0.375rem',
+        'lg': '0.5rem',
+        'xl': '0.75rem',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '8px',
+        'container-padding': '24px',
+        'gutter': '16px',
+        'notebook-line-height': '32px',
+      },
+      fontFamily: {
+        'display': ['"Literata"', 'sans-serif'],
+        'headline': ['"Literata"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'note': ['"Caveat"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'note-sm': ['20px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Caveat:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .shadow-tactile {
+      box-shadow: 0 32px 32px rgba(0, 0, 0, 0.15), 0 6px 6px rgba(0, 0, 0, 0.30);
+    }
+    .ruled-list > li {
+      border-bottom: 1px solid rgba(234, 225, 219, 0.05);
+    }
+    .ruled-list > li:last-child {
+      border-bottom: none;
+    }
+    .active-salah-bar {
+      box-shadow: inset 3px 0 0 0 #d4a373;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col px-6 pt-8 pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-1 pb-6">
+      <div class="flex items-center justify-between gap-4">
+        <span data-design-text-token="note-sm" class="font-note text-note-sm text-primary-container">Tuesday</span>
+        <div class="flex items-center gap-1 shrink-0">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open calendar" class="inline-flex items-center justify-center w-10 h-10 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <path d="M16 2v4M8 2v4M3 10h18"></path>
+            </svg>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-10 h-10 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 min-w-0">
+        <button type="button" aria-label="Previous day" class="inline-flex items-center justify-center w-7 h-7 -ml-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-150 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface whitespace-nowrap">16 December</h1>
+        <button type="button" aria-label="Next day" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-150 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+      <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant pt-1">25 JUMADA AL-THANI 1448 AH</span>
+    </header>
+
+    <main class="flex flex-col gap-8">
+
+      <!-- Next Prayer Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container p-6 shadow-tactile flex items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">NEXT PRAYER</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Asr</h2>
+          <div class="flex items-baseline gap-3 pt-1">
+            <span data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-primary-container tabular-nums">15:42</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">in 1h 12m</span>
+          </div>
+        </div>
+
+        <!-- Circular Progress Ring (3/7) -->
+        <div class="relative flex items-center justify-center w-16 h-16 shrink-0" aria-label="3 of 7 completed today">
+          <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="none" class="text-surface-container-highest" stroke="currentColor" stroke-width="2"></circle>
+            <circle id="daily-progress-ring" cx="32" cy="32" r="28" fill="none" class="text-primary-container transition-all duration-300" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="100.53"></circle>
+          </svg>
+          <span id="daily-progress-text" data-design-text-token="body-lg" class="absolute font-headline text-body-lg text-on-surface tabular-nums">3/7</span>
+        </div>
+      </article>
+
+      <!-- SALAH Section -->
+      <section aria-labelledby="salah-heading" class="flex flex-col gap-2">
+        <h2 id="salah-heading" data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">SALAH</h2>
+
+        <ul data-component-id="list-salah" data-component-type="list" data-component-variant="interactive" class="ruled-list flex flex-col">
+          <!-- Fajr (Done) -->
+          <li class="min-h-[64px] flex items-center justify-between gap-3 px-2">
+            <button type="button" data-habit-row="true" aria-pressed="true" class="flex items-center gap-3 flex-1 min-h-[44px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+              <span data-checkbox="true" class="inline-flex items-center justify-center w-5 h-5 rounded-sm bg-secondary text-on-secondary shrink-0 transition-colors duration-150">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 13l4 4L19 7"></path>
+                </svg>
+              </span>
+              <span data-label="true" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant line-through">Fajr</span>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase bg-secondary-container text-secondary px-2 py-0.5 rounded-full shrink-0">12 day streak</span>
+            </button>
+            <div class="flex items-center gap-2 shrink-0 text-on-surface-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">06:18</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+          </li>
+
+          <!-- Dhuhr (Done) -->
+          <li class="min-h-[64px] flex items-center justify-between gap-3 px-2">
+            <button type="button" data-habit-row="true" aria-pressed="true" class="flex items-center gap-3 flex-1 min-h-[44px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+              <span data-checkbox="true" class="inline-flex items-center justify-center w-5 h-5 rounded-sm bg-secondary text-on-secondary shrink-0 transition-colors duration-150">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 13l4 4L19 7"></path>
+                </svg>
+              </span>
+              <span data-label="true" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant line-through">Dhuhr</span>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase bg-secondary-container text-secondary px-2 py-0.5 rounded-full shrink-0">12 day streak</span>
+            </button>
+            <div class="flex items-center gap-2 shrink-0 text-on-surface-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">12:24</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+          </li>
+
+          <!-- Asr (Current / Active) -->
+          <li class="min-h-[64px] flex items-center justify-between gap-3 pl-3 pr-2 active-salah-bar">
+            <button type="button" data-habit-row="true" aria-pressed="false" class="flex items-center gap-3 flex-1 min-h-[44px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+              <span data-checkbox="true" class="inline-flex items-center justify-center w-5 h-5 rounded-sm border border-primary-container shrink-0 transition-colors duration-150"></span>
+              <span data-label="true" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Asr</span>
+            </button>
+            <div class="flex items-center gap-2 shrink-0 text-on-surface-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums text-primary-container">15:42</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary-container" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+          </li>
+
+          <!-- Maghrib -->
+          <li class="min-h-[64px] flex items-center justify-between gap-3 px-2">
+            <button type="button" data-habit-row="true" aria-pressed="false" class="flex items-center gap-3 flex-1 min-h-[44px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+              <span data-checkbox="true" class="inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline shrink-0 transition-colors duration-150"></span>
+              <span data-label="true" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Maghrib</span>
+            </button>
+            <div class="flex items-center gap-2 shrink-0 text-on-surface-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">18:10</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+          </li>
+
+          <!-- Isha -->
+          <li class="min-h-[64px] flex items-center justify-between gap-3 px-2">
+            <button type="button" data-habit-row="true" aria-pressed="false" class="flex items-center gap-3 flex-1 min-h-[44px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+              <span data-checkbox="true" class="inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline shrink-0 transition-colors duration-150"></span>
+              <span data-label="true" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Isha</span>
+            </button>
+            <div class="flex items-center gap-2 shrink-0 text-on-surface-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">19:34</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- DAILY PRACTICE Section -->
+      <section aria-labelledby="practice-heading" class="flex flex-col gap-2">
+        <h2 id="practice-heading" data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">DAILY PRACTICE</h2>
+
+        <ul data-component-id="list-practice" data-component-type="list" data-component-variant="interactive" class="ruled-list flex flex-col">
+          <!-- Quran reading (Done to match 3/7 total) -->
+          <li class="min-h-[64px] flex items-center justify-between gap-3 px-2">
+            <button type="button" data-habit-row="true" aria-pressed="true" class="flex items-center gap-3 flex-1 min-h-[44px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+              <span data-checkbox="true" class="inline-flex items-center justify-center w-5 h-5 rounded-sm bg-secondary text-on-secondary shrink-0 transition-colors duration-150">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 13l4 4L19 7"></path>
+                </svg>
+              </span>
+              <span data-label="true" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant line-through">Quran reading</span>
+            </button>
+            <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase bg-on-tertiary-fixed-variant text-tertiary px-2.5 py-0.5 rounded shrink-0">RECITATION</span>
+          </li>
+
+          <!-- Morning dhikr -->
+          <li class="min-h-[64px] flex items-center justify-between gap-3 px-2">
+            <button type="button" data-habit-row="true" aria-pressed="false" class="flex items-center gap-3 flex-1 min-h-[44px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+              <span data-checkbox="true" class="inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline shrink-0 transition-colors duration-150"></span>
+              <span data-label="true" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Morning dhikr</span>
+            </button>
+            <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase bg-on-tertiary-fixed-variant text-tertiary px-2.5 py-0.5 rounded shrink-0">DHIKR</span>
+          </li>
+        </ul>
+
+        <div class="pt-2">
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center min-h-[44px] px-2 py-2 rounded text-tertiary font-label text-body-md hover:bg-surface-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tertiary">
+            <span data-design-text-token="body-md">+ Add a habit</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Floating Bottom Navigation Bar -->
+  <nav aria-label="Primary navigation" class="fixed bottom-4 left-4 right-4 max-w-md mx-auto min-h-[64px] rounded-xl bg-surface-container-high shadow-tactile px-2 py-1.5 z-50">
+    <ul class="grid grid-cols-4 items-center gap-1">
+      <li>
+        <a href="#today" aria-current="page" class="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-xl bg-surface-container-highest text-primary-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps">Today</span>
+        </a>
+      </li>
+      <li>
+        <a href="#reflect" class="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps">Reflect</span>
+        </a>
+      </li>
+      <li>
+        <a href="#ummah" class="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps">Ummah</span>
+        </a>
+      </li>
+      <li>
+        <a href="#ask" class="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps">Ask</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <script>
+    (function () {
+      const checkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
+      const ring = document.getElementById('daily-progress-ring');
+      const ringText = document.getElementById('daily-progress-text');
+      const circumference = 175.93;
+      const rows = Array.from(document.querySelectorAll('[data-habit-row="true"]'));
+
+      function updateProgress() {
+        const doneCount = rows.filter(function (btn) {
+          return btn.getAttribute('aria-pressed') === 'true';
+        }).length;
+        const total = rows.length;
+        const offset = circumference * (1 - doneCount / total);
+        ring.setAttribute('stroke-dashoffset', offset.toFixed(2));
+        ringText.textContent = doneCount + '/' + total;
+      }
+
+      rows.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isDone = btn.getAttribute('aria-pressed') === 'true';
+          const nextDone = !isDone;
+          btn.setAttribute('aria-pressed', String(nextDone));
+          const box = btn.querySelector('[data-checkbox="true"]');
+          const label = btn.querySelector('[data-label="true"]');
+
+          if (nextDone) {
+            box.className = 'inline-flex items-center justify-center w-5 h-5 rounded-sm bg-secondary text-on-secondary shrink-0 transition-colors duration-150';
+            box.innerHTML = checkSvg;
+            label.classList.remove('text-on-surface', 'font-semibold');
+            label.classList.add('text-on-surface-variant', 'line-through');
+          } else {
+            box.className = 'inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline shrink-0 transition-colors duration-150';
+            box.innerHTML = '';
+            label.classList.remove('text-on-surface-variant', 'line-through');
+            label.classList.add('text-on-surface');
+          }
+          updateProgress();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

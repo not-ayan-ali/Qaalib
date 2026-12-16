@@ -1,0 +1,91 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+
+/* Scholarly Tactile tokens (DESIGN.md), named like the Stitch exports so their classes port as-is. */
+@theme {
+  --color-surface: #17130f;
+  --color-surface-dim: #17130f;
+  --color-surface-bright: #3d3834;
+  --color-surface-container-lowest: #110d0a;
+  --color-surface-container-low: #1f1b17;
+  --color-surface-container: #231f1b;
+  --color-surface-container-high: #2e2925;
+  --color-surface-container-highest: #393430;
+  --color-on-surface: #eae1db;
+  --color-on-surface-variant: #d4c4b7;
+  --color-inverse-surface: #eae1db;
+  --color-inverse-on-surface: #342f2c;
+  --color-outline: #9c8e82;
+  --color-outline-variant: #50453b;
+  --color-surface-tint: #f0bd8b;
+  --color-primary: #f2be8c;
+  --color-on-primary: #482904;
+  --color-primary-container: #d4a373;
+  --color-on-primary-container: #5b3912;
+  --color-inverse-primary: #7d562d;
+  --color-secondary: #bccbb1;
+  --color-on-secondary: #273422;
+  --color-secondary-container: #3d4b37;
+  --color-on-secondary-container: #aabaa0;
+  --color-tertiary: #b0ccdb;
+  --color-on-tertiary: #18343f;
+  --color-tertiary-container: #95b1bf;
+  --color-on-tertiary-container: #294450;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-primary-fixed: #ffdcbd;
+  --color-primary-fixed-dim: #f0bd8b;
+  --color-on-primary-fixed: #2c1600;
+  --color-on-primary-fixed-variant: #623f18;
+  --color-secondary-fixed: #d8e7cc;
+  --color-secondary-fixed-dim: #bccbb1;
+  --color-on-secondary-fixed: #121f0e;
+  --color-on-secondary-fixed-variant: #3d4b37;
+  --color-tertiary-fixed: #cae7f6;
+  --color-tertiary-fixed-dim: #aecbda;
+  --color-on-tertiary-fixed: #001f2a;
+  --color-on-tertiary-fixed-variant: #2f4a57;
+  --color-background: #17130f;
+  --color-on-background: #eae1db;
+  --color-surface-variant: #393430;
+
+  --radius-sm: 0.125rem;
+
+  --spacing-base: 8px;
+  --spacing-container-padding: 24px;
+  --spacing-gutter: 16px;
+  --spacing-notebook-line-height: 32px;
+
+  /* One family per weight: Android cannot pick a weight from a single custom family. */
+  --font-display: "Literata_700Bold";
+  --font-headline: "Literata_600SemiBold";
+  --font-headline-italic: "Literata_400Regular_Italic";
+  --font-body: "SourceSans3_400Regular";
+  --font-body-italic: "SourceSans3_400Regular_Italic";
+  --font-label: "SourceSans3_600SemiBold";
+  --font-note: "Caveat_400Regular";
+  --font-arabic: "Amiri_400Regular";
+  --font-arabic-bold: "Amiri_700Bold";
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg-mobile: 34px;
+  --text-display-lg-mobile--line-height: 40px;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-note-sm: 20px;
+  --text-note-sm--line-height: 20px;
+  --text-label-caps: 12px;
+  --text-label-caps--line-height: 16px;
+  --text-label-caps--letter-spacing: 0.05em;
+}

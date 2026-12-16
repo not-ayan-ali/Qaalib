@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qaalib — Journal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#17130f',
+        'surface-dim': '#17130f',
+        'surface-bright': '#3d3834',
+        'surface-container-lowest': '#110d0a',
+        'surface-container-low': '#1f1b17',
+        'surface-container': '#231f1b',
+        'surface-container-high': '#2e2925',
+        'surface-container-highest': '#393430',
+        'on-surface': '#eae1db',
+        'on-surface-variant': '#d4c4b7',
+        'inverse-surface': '#eae1db',
+        'inverse-on-surface': '#342f2c',
+        'outline': '#9c8e82',
+        'outline-variant': '#50453b',
+        'surface-tint': '#f0bd8b',
+        'primary': '#f2be8c',
+        'on-primary': '#482904',
+        'primary-container': '#d4a373',
+        'on-primary-container': '#5b3912',
+        'inverse-primary': '#7d562d',
+        'secondary': '#bccbb1',
+        'on-secondary': '#273422',
+        'secondary-container': '#3d4b37',
+        'on-secondary-container': '#aabaa0',
+        'tertiary': '#b0ccdb',
+        'on-tertiary': '#18343f',
+        'tertiary-container': '#95b1bf',
+        'on-tertiary-container': '#294450',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+        'error-container': '#93000a',
+        'on-error-container': '#ffdad6',
+        'primary-fixed': '#ffdcbd',
+        'primary-fixed-dim': '#f0bd8b',
+        'on-primary-fixed': '#2c1600',
+        'on-primary-fixed-variant': '#623f18',
+        'secondary-fixed': '#d8e7cc',
+        'secondary-fixed-dim': '#bccbb1',
+        'on-secondary-fixed': '#121f0e',
+        'on-secondary-fixed-variant': '#3d4b37',
+        'tertiary-fixed': '#cae7f6',
+        'tertiary-fixed-dim': '#aecbda',
+        'on-tertiary-fixed': '#001f2a',
+        'on-tertiary-fixed-variant': '#2f4a57',
+        'background': '#17130f',
+        'on-background': '#eae1db',
+        'surface-variant': '#393430',
+      },
+      borderRadius: {
+        'sm': '0.125rem',
+        'DEFAULT': '0.25rem',
+        'md': '0.375rem',
+        'lg': '0.5rem',
+        'xl': '0.75rem',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '8px',
+        'container-padding': '24px',
+        'gutter': '16px',
+        'notebook-line-height': '32px',
+      },
+      fontFamily: {
+        'display': ['"Literata"', 'sans-serif'],
+        'headline': ['"Literata"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'note': ['"Caveat"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'note-sm': ['20px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Caveat:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    .title-28 {
+      font-size: 28px;
+      line-height: 36px;
+      font-weight: 600;
+    }
+    .ruled-line {
+      border-bottom: 1px solid rgba(234, 225, 219, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <main class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between px-6 pt-6 pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-8">
+      <!-- Header -->
+      <header class="flex flex-col gap-3">
+        <div>
+          <button type="button" aria-label="Go back" class="inline-flex items-center justify-center w-11 h-11 -ml-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="M12 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-md" class="font-headline title-28 text-on-surface">Journal</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Tuesday, 16 December</p>
+        </div>
+      </header>
+
+      <!-- Three-Column Notebook Table on 32px Ruled Lines -->
+      <section aria-label="Daily habit journal" class="relative">
+        <!-- 32px Ruled-Notebook Background Lines -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col overflow-hidden">
+          <div class="h-8 shrink-0 ruled-line"></div>
+          <div class="h-8 shrink-0 ruled-line"></div>
+          <div class="h-8 shrink-0 ruled-line"></div>
+          <div class="h-8 shrink-0 ruled-line"></div>
+          <div class="h-8 shrink-0 ruled-line"></div>
+          <div class="h-8 shrink-0 ruled-line"></div>
+          <div class="h-8 shrink-0 ruled-line"></div>
+          <div class="h-8 shrink-0 ruled-line"></div>
+          <div class="h-8 shrink-0 ruled-line"></div>
+          <div class="h-8 shrink-0 ruled-line"></div>
+          <div class="h-8 shrink-0 ruled-line"></div>
+        </div>
+
+        <table class="relative z-10 w-full border-collapse table-fixed">
+          <thead>
+            <tr class="h-8">
+              <th scope="col" class="w-20 pr-3 text-left align-middle border-r border-outline-variant">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">HABIT</span>
+              </th>
+              <th scope="col" class="px-3 text-left align-middle border-r border-outline-variant">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">NOTE</span>
+              </th>
+              <th scope="col" class="w-14 pl-3 text-center align-middle">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">DONE</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Row 1: Fajr -->
+            <tr class="h-16">
+              <td class="pr-3 align-middle border-r border-outline-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Fajr</span>
+              </td>
+              <td class="px-3 align-middle border-r border-outline-variant">
+                <input type="text" aria-label="Note for Fajr" value="prayed at the masjid" class="w-full bg-transparent border-0 p-0 font-note text-note-sm text-on-surface placeholder:text-on-surface/40 focus:ring-0 focus:outline-none">
+              </td>
+              <td class="pl-3 align-middle text-center">
+                <button type="button" data-journal-check="true" aria-pressed="true" aria-label="Mark Fajr done" class="inline-flex items-center justify-center w-9 h-9 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span data-checkbox="true" class="inline-flex items-center justify-center w-5 h-5 rounded-sm bg-secondary text-on-secondary transition-colors duration-150">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </span>
+                </button>
+              </td>
+            </tr>
+
+            <!-- Row 2: Dhuhr -->
+            <tr class="h-16">
+              <td class="pr-3 align-middle border-r border-outline-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Dhuhr</span>
+              </td>
+              <td class="px-3 align-middle border-r border-outline-variant">
+                <input type="text" aria-label="Note for Dhuhr" value="late, at work" class="w-full bg-transparent border-0 p-0 font-note text-note-sm text-on-surface placeholder:text-on-surface/40 focus:ring-0 focus:outline-none">
+              </td>
+              <td class="pl-3 align-middle text-center">
+                <button type="button" data-journal-check="true" aria-pressed="true" aria-label="Mark Dhuhr done" class="inline-flex items-center justify-center w-9 h-9 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span data-checkbox="true" class="inline-flex items-center justify-center w-5 h-5 rounded-sm bg-secondary text-on-secondary transition-colors duration-150">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </span>
+                </button>
+              </td>
+            </tr>
+
+            <!-- Row 3: Asr -->
+            <tr class="h-16">
+              <td class="pr-3 align-middle border-r border-outline-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Asr</span>
+              </td>
+              <td class="px-3 align-middle border-r border-outline-variant">
+                <input type="text" aria-label="Note for Asr" placeholder="Add note…" class="w-full bg-transparent border-0 p-0 font-note text-note-sm text-on-surface placeholder:text-on-surface/40 focus:ring-0 focus:outline-none">
+              </td>
+              <td class="pl-3 align-middle text-center">
+                <button type="button" data-journal-check="true" aria-pressed="false" aria-label="Mark Asr done" class="inline-flex items-center justify-center w-9 h-9 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span data-checkbox="true" class="inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline transition-colors duration-150"></span>
+                </button>
+              </td>
+            </tr>
+
+            <!-- Row 4: Quran -->
+            <tr class="h-16">
+              <td class="pr-3 align-middle border-r border-outline-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Quran</span>
+              </td>
+              <td class="px-3 align-middle border-r border-outline-variant">
+                <input type="text" aria-label="Note for Quran" value="Al-Kahf 1–20" class="w-full bg-transparent border-0 p-0 font-note text-note-sm text-on-surface placeholder:text-on-surface/40 focus:ring-0 focus:outline-none">
+              </td>
+              <td class="pl-3 align-middle text-center">
+                <button type="button" data-journal-check="true" aria-pressed="true" aria-label="Mark Quran done" class="inline-flex items-center justify-center w-9 h-9 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span data-checkbox="true" class="inline-flex items-center justify-center w-5 h-5 rounded-sm bg-secondary text-on-secondary transition-colors duration-150">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </span>
+                </button>
+              </td>
+            </tr>
+
+            <!-- Row 5: Dhikr -->
+            <tr class="h-16">
+              <td class="pr-3 align-middle border-r border-outline-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Dhikr</span>
+              </td>
+              <td class="px-3 align-middle border-r border-outline-variant">
+                <input type="text" aria-label="Note for Dhikr" class="w-full bg-transparent border-0 p-0 font-note text-note-sm text-on-surface placeholder:text-on-surface/40 focus:ring-0 focus:outline-none">
+              </td>
+              <td class="pl-3 align-middle text-center">
+                <button type="button" data-journal-check="true" aria-pressed="false" aria-label="Mark Dhikr done" class="inline-flex items-center justify-center w-9 h-9 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span data-checkbox="true" class="inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline transition-colors duration-150"></span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="pt-8 text-center">
+      <p data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">NOTES SYNC AUTOMATICALLY</p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const checkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
+      const checks = Array.from(document.querySelectorAll('[data-journal-check="true"]'));
+
+      checks.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isPressed = btn.getAttribute('aria-pressed') === 'true';
+          const nextPressed = !isPressed;
+          btn.setAttribute('aria-pressed', String(nextPressed));
+          const box = btn.querySelector('[data-checkbox="true"]');
+
+          if (nextPressed) {
+            box.className = 'inline-flex items-center justify-center w-5 h-5 rounded-sm bg-secondary text-on-secondary transition-colors duration-150';
+            box.innerHTML = checkSvg;
+          } else {
+            box.className = 'inline-flex items-center justify-center w-5 h-5 rounded-sm border border-outline transition-colors duration-150';
+            box.innerHTML = '';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qaalib — You</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#17130f',
+        'surface-dim': '#17130f',
+        'surface-bright': '#3d3834',
+        'surface-container-lowest': '#110d0a',
+        'surface-container-low': '#1f1b17',
+        'surface-container': '#231f1b',
+        'surface-container-high': '#2e2925',
+        'surface-container-highest': '#393430',
+        'on-surface': '#eae1db',
+        'on-surface-variant': '#d4c4b7',
+        'inverse-surface': '#eae1db',
+        'inverse-on-surface': '#342f2c',
+        'outline': '#9c8e82',
+        'outline-variant': '#50453b',
+        'surface-tint': '#f0bd8b',
+        'primary': '#f2be8c',
+        'on-primary': '#482904',
+        'primary-container': '#d4a373',
+        'on-primary-container': '#5b3912',
+        'inverse-primary': '#7d562d',
+        'secondary': '#bccbb1',
+        'on-secondary': '#273422',
+        'secondary-container': '#3d4b37',
+        'on-secondary-container': '#aabaa0',
+        'tertiary': '#b0ccdb',
+        'on-tertiary': '#18343f',
+        'tertiary-container': '#95b1bf',
+        'on-tertiary-container': '#294450',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+        'error-container': '#93000a',
+        'on-error-container': '#ffdad6',
+        'primary-fixed': '#ffdcbd',
+        'primary-fixed-dim': '#f0bd8b',
+        'on-primary-fixed': '#2c1600',
+        'on-primary-fixed-variant': '#623f18',
+        'secondary-fixed': '#d8e7cc',
+        'secondary-fixed-dim': '#bccbb1',
+        'on-secondary-fixed': '#121f0e',
+        'on-secondary-fixed-variant': '#3d4b37',
+        'tertiary-fixed': '#cae7f6',
+        'tertiary-fixed-dim': '#aecbda',
+        'on-tertiary-fixed': '#001f2a',
+        'on-tertiary-fixed-variant': '#2f4a57',
+        'background': '#17130f',
+        'on-background': '#eae1db',
+        'surface-variant': '#393430',
+      },
+      borderRadius: {
+        'sm': '0.125rem',
+        'DEFAULT': '0.25rem',
+        'md': '0.375rem',
+        'lg': '0.5rem',
+        'xl': '0.75rem',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '8px',
+        'container-padding': '24px',
+        'gutter': '16px',
+        'notebook-line-height': '32px',
+      },
+      fontFamily: {
+        'display': ['"Literata"', 'sans-serif'],
+        'headline': ['"Literata"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'note': ['"Caveat"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'note-sm': ['20px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Caveat:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    .avatar-72 {
+      width: 72px;
+      height: 72px;
+    }
+    .name-28 {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 700;
+    }
+    .note-18 {
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+    .setting-row {
+      min-height: 56px;
+    }
+    .ruled-list > li {
+      border-bottom: 1px solid rgba(234, 225, 219, 0.05);
+    }
+    .ruled-list > li:first-child {
+      border-top: 1px solid rgba(234, 225, 219, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col px-6 pt-6 pb-12 gap-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back" class="inline-flex items-center justify-center w-10 h-10 -ml-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Profile Header -->
+    <section aria-label="Profile" class="flex items-center gap-4">
+      <div class="relative shrink-0">
+        <div class="avatar-72 rounded-full bg-surface-container-high border border-outline-variant/60 flex items-center justify-center">
+          <span class="font-headline name-28 text-on-surface">A</span>
+        </div>
+        <button type="button" aria-label="Change profile photo" class="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-surface-container-highest border border-outline-variant text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-0.5">
+        <h1 class="font-headline name-28 text-on-surface">Ayyan</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Member since 2026
+        </p>
+      </div>
+    </section>
+
+    <!-- Settings Sections -->
+    <main class="flex flex-col gap-7">
+
+      <!-- PRAYER -->
+      <section aria-labelledby="sec-prayer" class="flex flex-col gap-2">
+        <h2 id="sec-prayer" data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">
+          PRAYER
+        </h2>
+        <ul class="ruled-list flex flex-col">
+          <li class="setting-row flex items-center justify-between gap-4 py-2">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Adhan sound</span>
+            <button type="button" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors duration-150">
+              <span data-design-text-token="body-md" class="font-body text-body-md">Makkah</span>
+              <span aria-hidden="true" class="text-on-surface-variant">›</span>
+            </button>
+          </li>
+
+          <li class="setting-row flex items-center justify-between gap-4 py-2">
+            <span id="lbl-play-adhan" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Play Adhan at prayer time</span>
+            <button type="button" role="switch" aria-checked="true" aria-labelledby="lbl-play-adhan" data-toggle-switch="true" class="relative inline-flex items-center w-11 h-6 rounded-full bg-primary-container transition-colors duration-150 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="inline-block w-4 h-4 rounded-full bg-on-primary transform translate-x-6 transition-transform duration-150"></span>
+            </button>
+          </li>
+
+          <li class="setting-row flex items-center justify-between gap-4 py-2">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Calculation method</span>
+            <button type="button" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors duration-150 text-right">
+              <span data-design-text-token="body-md" class="font-body text-body-md">Muslim World League</span>
+              <span aria-hidden="true" class="text-on-surface-variant">›</span>
+            </button>
+          </li>
+
+          <li class="setting-row flex items-center justify-between gap-4 py-2">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Location</span>
+            <div class="inline-flex items-center gap-1.5">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Karachi ·</span>
+              <button type="button" data-design-text-token="body-md" class="font-body text-body-md text-tertiary hover:underline">Sync</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- REMINDERS -->
+      <section aria-labelledby="sec-reminders" class="flex flex-col gap-2">
+        <h2 id="sec-reminders" data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">
+          REMINDERS
+        </h2>
+        <ul class="ruled-list flex flex-col">
+          <li class="setting-row flex items-center justify-between gap-4 py-2">
+            <span id="lbl-prayer-notif" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Prayer notifications</span>
+            <button type="button" role="switch" aria-checked="true" aria-labelledby="lbl-prayer-notif" data-toggle-switch="true" class="relative inline-flex items-center w-11 h-6 rounded-full bg-primary-container transition-colors duration-150 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="inline-block w-4 h-4 rounded-full bg-on-primary transform translate-x-6 transition-transform duration-150"></span>
+            </button>
+          </li>
+
+          <li class="setting-row flex items-center justify-between gap-4 py-2">
+            <span id="lbl-qada-rem" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Qada reminder at 10:00</span>
+            <button type="button" role="switch" aria-checked="true" aria-labelledby="lbl-qada-rem" data-toggle-switch="true" class="relative inline-flex items-center w-11 h-6 rounded-full bg-primary-container transition-colors duration-150 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="inline-block w-4 h-4 rounded-full bg-on-primary transform translate-x-6 transition-transform duration-150"></span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- APP -->
+      <section aria-labelledby="sec-app" class="flex flex-col gap-2">
+        <h2 id="sec-app" data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">
+          APP
+        </h2>
+        <ul class="ruled-list flex flex-col">
+          <li class="setting-row flex items-center justify-between gap-4 py-2">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Language</span>
+            <button type="button" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors duration-150">
+              <span data-design-text-token="body-md" class="font-body text-body-md">English</span>
+              <span aria-hidden="true" class="text-on-surface-variant">›</span>
+            </button>
+          </li>
+
+          <li class="setting-row flex items-center justify-between gap-4 py-2">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Hijri date adjustment</span>
+            <button type="button" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors duration-150">
+              <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">0 days</span>
+              <span aria-hidden="true" class="text-on-surface-variant">›</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ACCOUNT -->
+      <section aria-labelledby="sec-account" class="flex flex-col gap-2">
+        <h2 id="sec-account" data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">
+          ACCOUNT
+        </h2>
+        <ul class="ruled-list flex flex-col">
+          <li class="setting-row flex items-center justify-between gap-4 py-2">
+            <button type="button" class="w-full flex items-center justify-between text-left text-on-surface hover:text-primary-container transition-colors duration-150">
+              <span data-design-text-token="body-md" class="font-body text-body-md">Edit profile</span>
+              <span aria-hidden="true" class="text-on-surface-variant">›</span>
+            </button>
+          </li>
+
+          <li class="setting-row flex items-center justify-between gap-4 py-2">
+            <button type="button" class="w-full text-left text-error hover:underline">
+              <span data-design-text-token="body-md" class="font-body text-body-md">Sign out</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="pt-4 flex flex-col items-center text-center gap-2">
+      <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">
+        QAALIB 2.0
+      </span>
+      <p class="font-note note-18 text-on-surface-variant text-pretty">
+        Verily, in the remembrance of Allah do hearts find rest. 13:28
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const switches = Array.from(document.querySelectorAll('[data-toggle-switch="true"]'));
+      switches.forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          const isOn = sw.getAttribute('aria-checked') === 'true';
+          const next = !isOn;
+          sw.setAttribute('aria-checked', String(next));
+          const thumb = sw.querySelector('span');
+          sw.classList.toggle('bg-primary-container', next);
+          sw.classList.toggle('bg-surface-container-highest', !next);
+          if (thumb) {
+            thumb.classList.toggle('translate-x-6', next);
+            thumb.classList.toggle('translate-x-1', !next);
+            thumb.classList.toggle('bg-on-primary', next);
+            thumb.classList.toggle('bg-outline', !next);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

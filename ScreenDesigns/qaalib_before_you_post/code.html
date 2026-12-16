@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qaalib — Before You Post</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#17130f',
+        'surface-dim': '#17130f',
+        'surface-bright': '#3d3834',
+        'surface-container-lowest': '#110d0a',
+        'surface-container-low': '#1f1b17',
+        'surface-container': '#231f1b',
+        'surface-container-high': '#2e2925',
+        'surface-container-highest': '#393430',
+        'on-surface': '#eae1db',
+        'on-surface-variant': '#d4c4b7',
+        'inverse-surface': '#eae1db',
+        'inverse-on-surface': '#342f2c',
+        'outline': '#9c8e82',
+        'outline-variant': '#50453b',
+        'surface-tint': '#f0bd8b',
+        'primary': '#f2be8c',
+        'on-primary': '#482904',
+        'primary-container': '#d4a373',
+        'on-primary-container': '#5b3912',
+        'inverse-primary': '#7d562d',
+        'secondary': '#bccbb1',
+        'on-secondary': '#273422',
+        'secondary-container': '#3d4b37',
+        'on-secondary-container': '#aabaa0',
+        'tertiary': '#b0ccdb',
+        'on-tertiary': '#18343f',
+        'tertiary-container': '#95b1bf',
+        'on-tertiary-container': '#294450',
+        'error': '#ffb4ab',
+        'on-error': '#690005',
+        'error-container': '#93000a',
+        'on-error-container': '#ffdad6',
+        'primary-fixed': '#ffdcbd',
+        'primary-fixed-dim': '#f0bd8b',
+        'on-primary-fixed': '#2c1600',
+        'on-primary-fixed-variant': '#623f18',
+        'secondary-fixed': '#d8e7cc',
+        'secondary-fixed-dim': '#bccbb1',
+        'on-secondary-fixed': '#121f0e',
+        'on-secondary-fixed-variant': '#3d4b37',
+        'tertiary-fixed': '#cae7f6',
+        'tertiary-fixed-dim': '#aecbda',
+        'on-tertiary-fixed': '#001f2a',
+        'on-tertiary-fixed-variant': '#2f4a57',
+        'background': '#17130f',
+        'on-background': '#eae1db',
+        'surface-variant': '#393430',
+      },
+      borderRadius: {
+        'sm': '0.125rem',
+        'DEFAULT': '0.25rem',
+        'md': '0.375rem',
+        'lg': '0.5rem',
+        'xl': '0.75rem',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '8px',
+        'container-padding': '24px',
+        'gutter': '16px',
+        'notebook-line-height': '32px',
+      },
+      fontFamily: {
+        'display': ['"Literata"', 'sans-serif'],
+        'headline': ['"Literata"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'note': ['"Caveat"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'note-sm': ['20px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Caveat:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    .shadow-tactile {
+      box-shadow: 0 -24px 32px rgba(0, 0, 0, 0.25), 0 -4px 8px rgba(0, 0, 0, 0.30);
+    }
+    .numeral-28 {
+      font-size: 28px;
+      line-height: 32px;
+      font-weight: 700;
+    }
+    .point-title {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 600;
+    }
+    .title-20 {
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 600;
+    }
+    .ruled-list > li {
+      border-bottom: 1px solid rgba(234, 225, 219, 0.05);
+    }
+    .ruled-list > li:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-surface overflow-hidden flex flex-col justify-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Background: Ummah Screen (Dimmed) -->
+    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 px-6 pt-10 pb-28 flex flex-col gap-7">
+      <div class="flex items-center justify-between gap-4">
+        <span class="font-display text-display-lg-mobile text-on-surface">Ummah</span>
+        <div class="flex items-center gap-3 text-on-surface-variant">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <span class="font-label text-label-caps uppercase text-on-surface-variant">CHALLENGES</span>
+        <div class="flex gap-4 overflow-hidden">
+          <div class="w-60 shrink-0 rounded-lg bg-surface-container p-5 flex flex-col gap-3">
+            <span class="font-label text-label-caps uppercase text-tertiary">QURAN</span>
+            <span class="font-headline title-20 text-on-surface">Memorise Juz Amma</span>
+            <span class="font-body text-body-md text-on-surface-variant">30 days · 1,204 joined</span>
+          </div>
+          <div class="w-60 shrink-0 rounded-lg bg-surface-container p-5 flex flex-col gap-3">
+            <span class="font-label text-label-caps uppercase text-tertiary">HADITH</span>
+            <span class="font-headline title-20 text-on-surface">40 Days, 40 Hadith</span>
+            <span class="font-body text-body-md text-on-surface-variant">40 days · 312 joined</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 60% Black Scrim -->
+    <div aria-hidden="true" class="fixed inset-0 max-w-md mx-auto bg-black/60 z-20"></div>
+
+    <!-- Bottom Sheet -->
+    <section role="dialog" aria-modal="true" aria-labelledby="adab-title" class="relative z-30 w-full rounded-t-xl bg-surface-container-high shadow-tactile px-6 pt-3 pb-8 flex flex-col gap-6">
+      <!-- Grab Handle -->
+      <div class="flex justify-center pt-1 pb-1" aria-hidden="true">
+        <div class="w-10 h-1 rounded-full bg-outline/50"></div>
+      </div>
+
+      <!-- Header -->
+      <header class="flex flex-col gap-1">
+        <h1 id="adab-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+          Before you post
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Our adab in this space
+        </p>
+      </header>
+
+      <!-- Four Numbered Points -->
+      <ol class="ruled-list flex flex-col">
+        <li class="py-3.5 flex items-start gap-5">
+          <span class="font-headline numeral-28 text-primary-container tabular-nums shrink-0 w-6 pt-0.5" aria-hidden="true">1</span>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-body point-title text-on-surface">Respectful interaction</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Speak to others with warmth, patience, and good assumption.
+            </p>
+          </div>
+        </li>
+
+        <li class="py-3.5 flex items-start gap-5">
+          <span class="font-headline numeral-28 text-primary-container tabular-nums shrink-0 w-6 pt-0.5" aria-hidden="true">2</span>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-body point-title text-on-surface">Modesty and etiquette</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Keep language, tone, and shared reflections dignified.
+            </p>
+          </div>
+        </li>
+
+        <li class="py-3.5 flex items-start gap-5">
+          <span class="font-headline numeral-28 text-primary-container tabular-nums shrink-0 w-6 pt-0.5" aria-hidden="true">3</span>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-body point-title text-on-surface">Constructive engagement</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Encourage one another in worship and steady growth.
+            </p>
+          </div>
+        </li>
+
+        <li class="py-3.5 flex items-start gap-5">
+          <span class="font-headline numeral-28 text-primary-container tabular-nums shrink-0 w-6 pt-0.5" aria-hidden="true">4</span>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-body point-title text-on-surface">No harassment</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Never mock, shame, or target anyone in the community.
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Checkbox + Primary CTA -->
+      <footer class="flex flex-col gap-4 pt-1">
+        <label class="min-h-[44px] flex items-center gap-3 cursor-pointer select-none">
+          <input id="dont-show-checkbox" type="checkbox" class="sr-only peer">
+          <span aria-hidden="true" class="w-5 h-5 rounded border border-outline bg-transparent flex items-center justify-center shrink-0 transition-colors duration-150 peer-checked:bg-primary-container peer-checked:border-primary-container peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary text-on-primary">
+            <svg id="check-icon" class="w-3.5 h-3.5 opacity-0 transition-opacity duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Don&#39;t show this again</span>
+        </label>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-5 py-3 rounded bg-primary-container text-on-primary inline-flex items-center justify-center font-label text-body-md transition-colors duration-150 hover:bg-primary active:bg-primary-fixed-dim focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="body-md">I understand</span>
+        </button>
+      </footer>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const checkbox = document.getElementById('dont-show-checkbox');
+      const checkIcon = document.getElementById('check-icon');
+      if (checkbox && checkIcon) {
+        checkbox.addEventListener('change', function () {
+          checkIcon.classList.toggle('opacity-0', !checkbox.checked);
+          checkIcon.classList.toggle('opacity-100', checkbox.checked);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

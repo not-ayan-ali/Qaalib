@@ -1,0 +1,268 @@
+# Product Requirements Document (PRD): Qaalib â€” Your Own Companion
+
+**Product Name:** Qaalib (`com.qaalib.app`)  
+**Tagline:** *Qaalib â€” Your Own Companion*  
+**Platform:** Responsive Web Application (React + Vite) & Native Android Wrapper (Capacitor JS)  
+**Backend & Persistence:** Firebase (Authentication, Cloud Firestore, Cloud Storage) + LocalStorage Fallback  
+**AI & External APIs:** Google Gemini (`@google/genai`), Aladhan Prayer Times API, Browser Web Speech & Audio APIs  
+
+---
+
+## 1. Executive Summary
+
+**Qaalib** is a minimalist, dark-themed Islamic companion and spiritual habit-tracking application designed to help Muslims maintain daily religious consistencyâ€”especially the five obligatory prayers (*Salah*), Quran reading, and *Dhikr*â€”while tracking missed prayers (*Qada*), accessing localized Islamic utilities (*Qibla*, *Hijri calendar*, *Fasting times*), consulting a grounded Islamic Knowledge Assistant, and participating in a moderated community (*Ummah*).
+
+---
+
+## 2. Target Platforms, Architecture & Tech Stack
+
+### 2.1 Frontend & UI
+- **Framework:** React 19 with TypeScript and Vite 6.
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) with a custom dark "Cosmic Slate" palette (`#09090b` canvas, `zinc-900/50` glassmorphism cards, `emerald-500` primary accent, and `amber`/`blue`/`purple` semantic highlights).
+- **Typography:** `Inter` (UI body), `Outfit` (headings/display), `Cormorant Garamond` (markdown headings).
+- **Animations:** `motion/react` (`AnimatePresence`, spring physics, layout animations, staggered reveals).
+- **Charts:** `recharts` (`ResponsiveContainer`, `BarChart`, `Cell`, custom dark tooltips).
+- **Icons:** `lucide-react`.
+- **Markdown Rendering:** `react-markdown` with custom `.markdown-body` styling for code blocks, blockquotes, lists, and wrapped links.
+
+### 2.2 Backend & Data Persistence
+- **Firebase Auth:** Google Sign-In (`signInWithPopup` with `GoogleAuthProvider`).
+- **Cloud Firestore:** Configured with `experimentalForceLongPolling: true` for reliable real-time connectivity in sandboxed webviews/iframes, plus a startup `getDocFromServer` connection test.
+- **Firebase Storage:** Used for user profile avatar uploads (with compressed Base64 Firestore fallback).
+- **LocalStorage:** Persists user preferences (`noor_adhan_enabled`, `noor_notifications_enabled`, `noor_hide_community_guidelines`, `noor_language`), reminder deduplication flags (`notified_*`), and guest-mode fallback state (`noor_habits`, `noor_niyyah`, `noor_niyyah_date`).
+
+### 2.3 Native Android Packaging (Capacitor)
+- **Capacitor Core & Android (`@capacitor/core`, `@capacitor/android`, `@capacitor/cli` v8.3.4):** Configured in `capacitor.config.ts` (`appId: 'com.qaalib.app'`, `appName: 'Qaalib'`, `webDir: 'dist'`).
+- **NPM Mobile Scripts:** `mobile:build` (`npm run build && npx cap sync`), `mobile:sync`, `mobile:open`.
+- **Android Manifest Permissions:**
+  - `INTERNET`
+  - `ACCESS_COARSE_LOCATION` & `ACCESS_FINE_LOCATION`
+  - `RECORD_AUDIO`
+  - `POST_NOTIFICATIONS`
+- **Iframe Frame Permissions (`metadata.json`):** `geolocation`, `microphone`.
+
+---
+
+## 3. Navigation, App Shell & Global UX
+
+### 3.1 Views & Routing
+State-driven SPA router supporting 10 distinct views:
+1. `daily` â€” Daily Habit & Prayer Tracker (Default Home)
+2. `habit-details` â€” Spreadsheet-style Habit Notes & Status Table
+3. `stats` â€” Analytics, Streaks & Weekly Chart
+4. `qada` â€” Missed Prayers Ledger
+5. `islamic-dashboard` â€” Qibla Compass, Hijri Date & Fasting Schedule
+6. `motivation` â€” Daily Niyyah, Quran/Hadith Inspiration & Ummah Activity
+7. `community` â€” Ummah Feed, Challenges & Reporting
+8. `assistant` â€” AI Islamic Knowledge Assistant
+9. `profile` â€” User Profile & Avatar Editor
+10. `admin` â€” Admin Moderation & Challenge Approval Dashboard (Admin-only)
+
+### 3.2 App Shell Components
+- **Top Header:**
+  - Displays dynamic view title (`Qaalib`, `Ummah`, `Motivation`, `Stats`, `Assistant`).
+  - **Tap-to-Sync Shortcut:** Clicking the main header title triggers `syncPrayerTimes()`.
+  - Subtitle displaying context (`Qaalib - Your Own Companion`, `Islamic Knowledge Assistant`, etc.).
+  - Quick Logout button (`LogOut` icon) and Slide-out Menu trigger (`List` icon).
+- **Floating Bottom Navigation Bar:**
+  - Fixed pill navigation with 4 primary tabs: `Daily`, `Motivation`, `Ummah`, `Assistant`.
+- **Slide-out Right Sidebar Drawer:**
+  - Navigation links to `Daily`, `Stats`, `Motivation`, `Qada`, `Islamic Dashboard`, `Ummah`, and `Assistant`.
+  - **Adhan Controls:** `Enable/Disable Adhan` toggle with active/muted speaker icon, and `Test Adhan` / `Stop Adhan` button showing a `"Requires Initialization"` indicator until unlocked.
+  - **Inline Audio Diagnostic Box:** Displays `lastAudioError` / current source attempt in monospace text directly inside the sidebar for debugging.
+  - **Sync Button:** Manually triggers geolocation prayer time synchronization.
+  - **Admin Link:** Conditionally rendered when `userRole === 'admin'`.
+  - **Profile Link:** Opens the user profile editor.
+- **Footer Quote:** Subtle static Quranic reminder (*"Verily, in the remembrance of Allah do hearts find rest." â€” Surah Ar-Ra'd 13:28*) that brightens on hover.
+- **Toast Notification System:** Bottom-right floating animated toast stack supporting `info`, `success`, and `error` styles with 5-second auto-dismissal.
+- **Global Error Boundary (`ErrorBoundary.tsx`):** Catches React runtime and serialized Firestore JSON errors, displays technical details for Firestore permission/operation failures, and provides a one-click `Reload Application` button.
+
+---
+
+## 4. Detailed Feature Specifications
+
+### 4.1 Authentication & Role Management
+- **Login Gate:** Unauthenticated users see a centered glassmorphism welcome card with Google Sign-In (`Continue with Google`) and localized title/subtitle.
+- **Auto-Provisioning:** On first login, creates `/users/{uid}` with `uid`, `displayName`, `photoURL`, 7 default habits, zeroed `qadaCounts`, `lastQadaCheckDate` set to today, and `role` (`'admin'` for `ayyan0477@gmail.com`, `'user'` otherwise).
+- **Auth Readiness Guard:** Waits for `onAuthStateChanged` (`isAuthReady`) before rendering UI to prevent flicker.
+
+### 4.2 Daily Habit & Prayer Tracker (`daily`)
+- **Date Navigation:** Previous/Next day buttons (`changeDate`) displaying localized weekday/month/day formatting and an emerald `"Today"` (`Ø§Ù„ÙŠÙˆÙ…` in AR/UR) badge when viewing the current date.
+- **Animated SVG Progress Ring:** Circular progress indicator dynamically animating `strokeDashoffset` based on `completedOnDate / totalHabits * 100`.
+- **Quick Links Section:**
+  - 2-column grid for **Stats** and **Qada Prayers**.
+  - Full-width quick-launch buttons for **Islamic Assistant** and **Habit Details**.
+- **Active Challenges Card List:**
+  - Displays all joined challenges (`user_challenges`) with progress bar, `completed / duration` day counter, and active streak indicator (`getChallengeStreak`).
+  - **Daily Check-In:** Marks today's date in `completedDates` and sets `isCompleted: true` once `completedDates.length >= challengeDuration`.
+  - **Streak Restore:** If a user misses yesterday and breaks their streak (`isStreakBroken`), displays a `"Restore"` button (`handleRestoreChallengeStreak`) that retroactively logs yesterday's date and flags `streakRestored: true`.
+  - **Completion State:** Renders an amber award icon and `"Challenge Completed!"` banner once finished.
+- **Default Seeded Habits (7):**
+  1. `fajr` â€” Fajr Prayer (`salah`, default `05:00`)
+  2. `dhuhr` â€” Dhuhr Prayer (`salah`, default `13:00`)
+  3. `asr` â€” Asr Prayer (`salah`, default `16:30`)
+  4. `maghrib` â€” Maghrib Prayer (`salah`, default `19:00`)
+  5. `isha` â€” Isha Prayer (`salah`, default `20:30`)
+  6. `quran` â€” Quran Reading (`quran`, default `06:00`)
+  7. `dhikr` â€” Daily Dhikr (`dhikr`, default `07:00`)
+- **Habit Item Features & Micro-Interactions:**
+  - **Completion Toggle:** Clicking checkbox toggles `selectedDate` in `completedDates`, applies strikethrough styling, andâ€”for today's 5 daily prayersâ€”atomically increments/decrements `global_stats/{today}.{prayerId}` in Firestore.
+  - **Per-Habit Streak Badge:** Calculates consecutive days completed up to today or yesterday (`calculateHabitStreak`) and renders a gold lightning pill badge when `streak > 0`.
+  - **Category Label:** Color-coded uppercase category tag (`salah`: emerald, `quran`: amber, `dhikr`: blue, `custom`: zinc).
+  - **Inline Reminder Time Picker:** When a habit's reminder is enabled, renders an interactive `<input type="time">` inline so users can edit reminder times without opening a modal.
+  - **Bell Toggle & Hover Delete:** Per-row bell button (`toggleReminder`) and hover-revealed trash icon (`deleteHabit`).
+- **Add Custom Habit Modal:**
+  - Input for habit name.
+  - Toggle switch for enabling/disabling reminders.
+  - Animated conditional time picker (`newHabitReminderTime`, default `09:00`).
+
+### 4.3 Habit Details Spreadsheet View (`habit-details`)
+- **Access:** Opened via the `"Habit Details"` quick-link button on the Daily tab.
+- **Spreadsheet Table UI:** Responsive horizontally scrollable table with 3 columns:
+  1. **Habit:** Displays the habit name.
+  2. **Notes (Middle Column):** Borderless inline `<input type="text">` (`placeholder="Add note..."`) bound to `habit.notes[selectedDate]`. Saves changes per habit and per date (`updateHabitNote`) and syncs immediately to Firestore.
+  3. **Status (Last Column):** Centered interactive checkbox synced bidirectionally with `toggleHabit(habit.id)`.
+- **Date Context Footer:** Displays `"Detailed tracking for [Formatted Date]"` matching the currently selected date on the Daily tab.
+
+### 4.4 Prayer Times Sync, Notifications & Adhan Audio Engine
+- **Geolocation Prayer Sync (`syncPrayerTimes`):**
+  - Runs automatically on login and manually via Header title / Sidebar `Sync`.
+  - Uses `navigator.geolocation.getCurrentPosition` and queries `https://api.aladhan.com/v1/timings?latitude=...&longitude=...&method=2`.
+  - Updates `reminderTime` for all 5 Salah habits and enables `reminderEnabled: true` for each.
+- **Background Reminder Scheduler:**
+  - Runs every 30 seconds (`setInterval`) checking if any uncompleted habit's `reminderTime` matches `HH:mm`.
+  - Deduplicates triggers per habit per minute using `localStorage` (`notified_{habitId}_{today}`).
+  - Triggers in-app Toast + Browser `Notification` (when granted and `notificationsEnabled` is true).
+- **Notification Permission Manager (`requestNotificationPermission`):**
+  - Handles `denied` state with localized guidance (including Arabic/Urdu messaging), requests browser permission when default, and toggles `noor_notifications_enabled` when already granted.
+- **Adhan Audio Engine:**
+  - Plays automatically for Salah reminders when `isAdhanEnabled` and `isAudioInitialized` are true.
+  - **Autoplay Compliance (`initAudio`):** Unlocks and resumes browser `AudioContext` on explicit user gesture.
+  - **Triple-Source Fallback (`playWithFallback`):**
+    1. Wikimedia Commons (`Adhan_Makkah.mp3`)
+    2. Internet Archive (`AdhanMadinah.mp3`)
+    3. IslamCan (`adhan1.mp3`)
+  - **Iframe/CORS Bypass Strategy:** Attempts `fetch(url)` -> `blob` -> `URL.createObjectURL(blob)` (with `revokeObjectURL` cleanup on end/error), falling back to direct URL assignment and `audio.onerror` chaining if fetch fails.
+  - **Playback Controls:** `stopAdhan()` pauses and resets `currentTime = 0`; `testAdhan()` initializes audio if needed and toggles playback.
+- **Standalone Adhan Tester (`/adhan-standalone.html`):**
+  - Complete single-file HTML/Tailwind/JS utility for isolated Adhan debugging.
+  - Features an `"INITIALIZE APP"` button (unlocking `AudioContext`), disabled-until-ready `"PLAY TEST ADHAN"` / `"STOP ADHAN"` button, live status badge (`AWAITING INITIALIZATION`, `INITIALIZING...`, `READY`, `LOADING SOURCE X...`, `PLAYING`, `NO SOURCES FOUND`), timestamped debug log with error codes, and triple-source Blob fallback.
+
+### 4.5 Qada (Missed Prayers) Tracker (`qada`)
+- **Automatic Missed Prayer Detection (`checkAutoQada`):**
+  - On load, iterates day-by-day from `lastQadaCheckDate` up to `today` (capped at 365 days safety limit).
+  - For every past day where a prayer (`fajr`, `dhuhr`, `asr`, `maghrib`, `isha`) was not in `completedDates`, increments that prayer's `qadaCounts` and updates `lastQadaCheckDate` in Firestore.
+- **Manual Qada Ledger UI:**
+  - 5 dedicated prayer cards displaying total remaining missed prayers and `-` / `+` stepper buttons (clamped at `0` minimum).
+- **Daily 10:00 AM Qada Reminder:**
+  - Fires a browser notification at `10:00` if `totalQada > 0`, deduplicated once per day via `localStorage`.
+
+### 4.6 Analytics & Statistics (`stats`)
+- **KPI Summary Cards:**
+  - **Day Streak (`currentStreak`):** Consecutive days with at least one completed habit (checking today or yesterday as active anchor).
+  - **Total Done (`totalCompletions`):** Lifetime sum of all habit completions.
+- **One-Tap Progress Sharing:** `"Share Progress"` button pre-populates a celebratory post (`I've reached a X day streak on Qaalib!...`) into the Ummah composer and switches to the `community` view.
+- **Weekly Activity Bar Chart:** 7-day completion percentage chart (`recharts`) with color-coded bars (`>80%` `#10b981`, `>40%` `#34d399`, `<=40%` `#065f46`).
+- **Category Breakdown:** Aggregated completion totals across `salah`, `quran`, `dhikr`, and `custom`.
+
+### 4.7 Islamic Dashboard (`islamic-dashboard`)
+- **Data Hook (`useIslamicFeatures`):** Queries Aladhan API (`method=1&tune=0,0,0,0,0,0,0,0,0`) whenever `userLocation` updates, showing a rotating compass loader while fetching.
+- **Location Badge:** Displays current latitude and longitude rounded to 2 decimal places.
+- **Live Qibla Finder Compass:**
+  - Subscribes to `DeviceOrientationEvent` (`webkitCompassHeading` on iOS, `360 - alpha` fallback), including iOS 13+ `DeviceOrientationEvent.requestPermission()` support.
+  - Animates an outer N/E/S/W compass ring with 12 degree tick marks and an inner spring-animated Qibla needle (`qibla - deviceHeading`).
+  - Displays exact Qibla bearing in degrees (`qiblaÂ°`) and clearly indicates `"Static view (Compass not supported)"` when device orientation sensors are unavailable.
+- **Hijri Calendar Card:** Displays current Hijri day, English month name, and `AH` year with an Umm al-Qura lunar sighting disclaimer.
+- **Fasting Times Card:** Displays daily **Suhoor** (`Fajr`) and **Iftar** (`Maghrib`) timings.
+
+### 4.8 Daily Motivation, Niyyah & Ummah Activity (`motivation`)
+- **Daily Niyyah (Intention) Modal & Pinned Card:**
+  - Prompts the user once per day (`niyyahDate !== today`) with a modal to set their spiritual intention (`0 / 150` character counter).
+  - Saves `dailyNiyyah` and `niyyahDate` to Firestore (or `localStorage` for guests).
+  - Displays the active intention as a dismissible pinned card at the top of the Motivation view.
+- **Daily Inspiration Card:**
+  - Cycles deterministically by day-of-year through 9 curated Quranic Ayahs and Hadiths (Patience, Small Consistent Deeds, Gratitude, Intention, Trust in Allah, Forgiveness, Ease with Hardship, Knowledge, Kindness).
+  - Includes source citation, `Ayah`/`Hadith` divider badge, and a bordered **Reflection** insight box.
+- **Live Ummah Activity Counter:**
+  - Subscribes to `global_stats/{today}`.
+  - Shows how many users prayed each Salah todayâ€”dynamically filtering out prayers whose scheduled `reminderTime` has not yet passed (`hasPrayerTimePassed`)â€”plus total users in `Active Challenges`.
+- **Encouragement Footer Card:** Static `"Keep Growing"` motivational card.
+
+### 4.9 Ummah Community Hub (`community`)
+- **Community Guidelines Modal:**
+  - Triggered on entering `community` unless dismissed permanently (`noor_hide_community_guidelines`).
+  - Outlines 4 Islamic etiquette (*Adab*) pillars: Respectful Interaction, Modesty & Etiquette, Constructive Engagement, No Harassment.
+  - Includes `"Do not show again"` checkbox and `"I Understand & Continue"` button.
+- **Community Challenges Carousel:**
+  - Horizontal scrollable cards showing title, description, type icon (`BookOpen`/`Heart`), duration in days, and live participant count.
+  - **Join / Leave:** Updates `challenges.participants`, creates/removes `user_challenges` doc, and increments/decrements `global_stats.activeChallengesCount`.
+  - **Admin Controls:** `"Seed Challenges"` button (seeds *40 Days 40 Hadees* and *Quran Memorization* when empty) and hover-revealed Trash icon opening a permanent `"Delete Challenge?"` confirmation modal (cascades delete to `user_challenges`).
+  - **Suggest a Challenge Card & Modal:** Allows any authenticated user to submit a challenge proposal (`title`, `description`, `type`: Hadith/Quran/Custom, `duration`: 1â€“100 days) into `challenge_suggestions` for admin review.
+- **Sin-Concealment Reminder Banner:** Displays *Sahih al-Bukhari 6069* discouraging users from exposing sins publicly.
+- **Community Feed & Interactions:**
+  - **Create Post:** Textarea + `"Post to Ummah"` submit button.
+  - **Pinned Posts:** Posts with `isPinned: true` sort to the top and display a `"Pinned"` badge; admins see a pin/unpin toggle button.
+  - **Like / Unlike:** Atomic `arrayUnion` / `arrayRemove` on `post.likes`.
+  - **Expandable Comments Drawer:** Real-time subcollection listener (`posts/{postId}/comments`), add-comment form, and delete button for comment authors or admins.
+  - **Post Deletion & Reporting:** Authors can delete their own posts; other users can click the alert icon to open the **Report Modal** and submit a reason to `/reports`.
+
+### 4.10 Islamic Knowledge Assistant (`assistant`)
+- **AI Engine (`geminiService.ts`):**
+  - Uses `@google/genai` (`gemini-3-flash-preview`, `temperature: 0.7`, `topP: 0.95`, `topK: 64`).
+  - **Strict System Instruction:**
+    - Refuses non-Islamic topics with a fixed boundary message.
+    - Grounded in 7 specified Islamic references (IslamQA, Askimam, Darulifta Ahlesunnat, Dar al-Ifta al-Misriyyah, Sunnah.com, Alim.org, and additional source).
+    - Prohibits hallucination and enforces a mandatory `"References"` section with `"Source: [Name] - [URL]"` citations (supporting multiple viewpoints).
+- **Session & History Management (`ChatBot.tsx`):**
+  - Persists sessions in `/chat_sessions` and messages in `/chat_sessions/{sessionId}/messages`.
+  - Auto-titles new sessions from the first 30 characters of the first prompt.
+  - **Full-Screen Slide-Out History Drawer:** Lists sessions sorted by `updatedAt`, includes New Chat (`+`), inline session Rename (`Edit2` + `Enter`/Check), and Delete Session (`Trash2` with confirmation + batched deletion of all subcollection messages).
+- **Chat UI & Voice Input:**
+  - **Empty State:** `"What can I help with?"` header + 4 clickable FAQ starter cards (*Pillars*, *Wudu*, *Prophet*, *Ramadan*).
+  - **Message Stream:** Distinguishes `You` vs `Assistant` avatars, renders rich Markdown, auto-scrolls on new messages/loading, and displays animated `"Thinking..."` indicator.
+  - **Voice-to-Text Input:** Integrates `SpeechRecognition` / `webkitSpeechRecognition` via a Microphone button in the input bar (pulses red while listening and appends transcript to the input field).
+
+### 4.11 User Profile Management (`profile`)
+- **Avatar & Display Name Editor:**
+  - Displays current avatar (or fallback `UserIcon`) and email.
+  - **Image Upload & Compression:** Clicking the camera button accepts `image/*`, resizes to max `400x400` on an HTML5 `<canvas>`, compresses to 70% JPEG quality, attempts Firebase Storage upload (`profiles/{uid}/avatar.jpg`), and gracefully falls back to saving the Base64 image if Storage fails.
+  - Allows editing Display Name and direct Photo URL; updates both Firebase Auth (`updateProfile` + `reload`) and Firestore `users/{uid}`.
+
+### 4.12 Admin Moderation Dashboard (`admin`)
+- **Access Control:** Protected by `userRole === 'admin'` in UI and `isAdmin()` in Firestore rules (`role == 'admin'` or verified email `ayyan0477@gmail.com`).
+- **Moderation Reports Queue:**
+  - Lists all `/reports` with `pending`/`resolved`/`dismissed` badges, target type, timestamp, reason, and quoted post content/author.
+  - Actions on pending reports: **Dismiss** (`status: 'dismissed'`) or **Delete Post** (deletes all post comments, deletes post, and marks report `resolved`).
+- **Challenge Suggestions Queue:**
+  - Filters `challenge_suggestions` to `status === 'pending'`.
+  - Actions: **Reject** (`status: 'rejected'`) or **Approve** (creates official document in `/challenges` and marks suggestion `approved`).
+
+### 4.13 Internationalization (i18n) & RTL Support
+- **Supported Languages (8):** English (`en`), Arabic (`ar`), Urdu (`ur`), French (`fr`), Spanish (`es`), Indonesian (`id`), Turkish (`tr`), Bengali (`bn`) in `src/translations.ts`.
+- **RTL Layout:** `LanguageContext.tsx` automatically updates `document.documentElement.dir` (`rtl` for `ar` and `ur`, `ltr` otherwise) and persists selection to `localStorage` (`noor_language`).
+- *(Current Implementation Note: `setLanguage` is wired in context and `localStorage`, though no in-app language dropdown UI is currently exposed in the Settings/Sidebar.)*
+
+---
+
+## 5. Firestore Data Model & Security Rules (`firestore.rules` & `firebase-blueprint.json`)
+
+| Collection / Path | Purpose | Key Rules & Constraints |
+| :--- | :--- | :--- |
+| `/users/{userId}` | Profile, habits, Qada counts, Niyyah, role | Authenticated read; owner create/update (cannot self-escalate `role`); admin override. |
+| `/posts/{postId}` | Ummah community posts | Authenticated read/create (`content < 1000` chars); author edit/delete; any auth user can toggle `likes`; admin can pin/delete. |
+| `/posts/{postId}/comments/{commentId}` | Post comments | Authenticated read/create (`content < 500` chars); author or admin update/delete. |
+| `/reports/{reportId}` | Moderation reports | Reporter or admin read; authenticated create (`reason < 500` chars); admin-only update/delete. |
+| `/challenges/{challengeId}` | Community challenges | Authenticated read; admin-only create/delete; auth users can only update `participants` array. |
+| `/user_challenges/{ucId}` | User challenge progress & streaks | Owner or admin read/update/delete; owner create. |
+| `/challenge_suggestions/{suggestionId}` | User-proposed challenges | Authenticated read/create; admin-only approve/reject/delete. |
+| `/global_stats/{date}` | Daily prayer & challenge counts | Authenticated read/write via atomic increments. |
+| `/chat_sessions/{sessionId}` | AI assistant sessions | Strictly owner-only read/create/update/delete (`userId == request.auth.uid`). |
+| `/chat_sessions/{sessionId}/messages/{messageId}` | Chat messages | Parent session owner-only read/create (`content < 10000` chars). |
+
+---
+
+## 6. Known Limitations & Future Considerations
+1. **Language Selector UI:** `LanguageContext` supports 8 languages + RTL, but a visible language switcher in the Profile or Sidebar is not yet exposed in the UI.
+2. **Guest Mode Access:** `localStorage` fallback hooks exist for unauthenticated users, though `App.tsx` currently gates the main UI behind Google Sign-In (`if (!user)`).
+3. **Standalone Adhan Asset Bundling:** Adhan playback relies on remote HTTPS audio URLs with Blob fallback; bundling a local `.mp3` inside `/public` or Android native assets would guarantee 100% offline playback.
+4. **Gemini API Key Handling:** `geminiService.ts` currently instantiates `GoogleGenAI` client-side via `process.env.GEMINI_API_KEY` injected at build time via `vite.config.ts`.
