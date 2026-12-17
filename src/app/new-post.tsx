@@ -1,10 +1,11 @@
 import { router } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Linking, Pressable, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Checkbox, colors, PrimaryButton } from "@/components/ui";
+import { MUJAHIRIN } from "@/lib/hadith-mujahirin";
 import { useStore } from "@/lib/store";
 import { ummah } from "@/lib/ummah";
 
@@ -12,7 +13,7 @@ const RULES = ["respect", "modesty", "constructive", "harassment"];
 
 /** Write a post. Shows the "Before you post" adab rules first until the user opts out. */
 export default function NewPost() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const adabSeen = useStore((s) => s.adabSeen);
   const set = useStore((s) => s.set);
@@ -64,6 +65,7 @@ export default function NewPost() {
             </View>
           ))}
         </View>
+        <HadithNote lang={i18n.language} sourceLabel={t("challenges.hadithSource")} />
         <View className="gap-4 pt-1">
           <Pressable
             accessibilityRole="checkbox"
@@ -100,6 +102,39 @@ export default function NewPost() {
         className="border-primary-container font-body text-body-lg text-on-surface min-h-32 border-b-2 py-2"
       />
       <PrimaryButton square label={t("ummah.share")} disabled={!text.trim()} onPress={post} />
+    </View>
+  );
+}
+
+/** The hadith on not exposing one's own sins, in the app language (Arabic, or English if HadeethEnc lacks it). */
+function HadithNote({ lang, sourceLabel }: { lang: string; sourceLabel: string }) {
+  const h = MUJAHIRIN;
+  const l = lang === "ar" || lang in h.text ? lang : "en";
+  const text = l === "ar" ? h.ar : h.text[l as keyof typeof h.text];
+  const meta = (r: Record<string, string>) => r[l] ?? r.en;
+  return (
+    <View className="bg-surface-container-high gap-1.5 rounded p-4">
+      <Text
+        className={
+          l === "ar"
+            ? "font-arabic text-on-surface text-[18px] leading-8"
+            : "font-body text-on-surface text-[14px] leading-5"
+        }
+      >
+        {text}
+      </Text>
+      <View className="flex-row flex-wrap items-center justify-between gap-2">
+        <Text className="font-label text-label-caps text-on-surface-variant">
+          {meta(h.grade)} · {meta(h.source)}
+        </Text>
+        <Pressable
+          hitSlop={10}
+          accessibilityRole="link"
+          onPress={() => Linking.openURL(`https://hadeethenc.com/${l}/browse/hadith/${h.id}`)}
+        >
+          <Text className="font-label text-label-caps text-tertiary underline">{sourceLabel}</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
