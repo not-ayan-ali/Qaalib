@@ -1,5 +1,6 @@
 import * as Notifications from "expo-notifications";
 import { router, useLocalSearchParams } from "expo-router";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -9,13 +10,14 @@ import { dayKey } from "@/lib/days";
 import { formatTime } from "@/lib/prayer";
 import { schedulePrayer } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
+import { showOverLockScreen } from "../../modules/lock-screen";
 
 const SNOOZE_MS = 10 * 60 * 1000;
 const CALL = "حَيَّ عَلَى الصَّلَاةِ"; // "Come to prayer", from the Adhan itself, so never translated
 
 /**
- * The Adhan alert, opened by tapping a prayer notification.
- * shortcut: opens on tap rather than full screen over the lock screen; a native full-screen-intent module comes once it can be tested on devices.
+ * The Adhan alert. A prayer alarm opens it full screen (over the lock screen and other apps when Android
+ * allows full-screen alarms), or by tapping the notification.
  */
 export default function Adhan() {
   const { t } = useTranslation();
@@ -23,6 +25,11 @@ export default function Adhan() {
   const params = useLocalSearchParams<{ prayer: string; time: string }>();
   const time = new Date(Number(params.time));
   const prayer = params.prayer ?? "fajr";
+
+  useEffect(() => {
+    showOverLockScreen(true);
+    return () => showOverLockScreen(false);
+  }, []);
 
   // Dismissing the notification also stops its sound.
   const done = () => Notifications.dismissAllNotificationsAsync().finally(() => router.back());

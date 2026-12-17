@@ -11,6 +11,7 @@ import { locate } from "@/lib/location";
 import { METHODS, type Method } from "@/lib/prayer";
 import { ADHAN_VOICES, enableNotifications } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
+import { canUseFullScreen, openFullScreenSettings } from "../../modules/lock-screen";
 
 const HIJRI_OFFSETS = [-2, -1, 0, 1, 2];
 
@@ -149,6 +150,13 @@ export default function Settings() {
               label={t("settings.prayerNotifications")}
             />
           </Row>
+          {s.notifications && !canUseFullScreen() ? (
+            <Row
+              label={t("settings.fullScreen")}
+              value={t("settings.allow")}
+              onPress={openFullScreenSettings}
+            />
+          ) : null}
           <Row label={t("settings.qadaReminder")}>
             <Toggle
               value={s.qadaReminder && s.notifications}

@@ -307,7 +307,9 @@
     "signOutBody": "Como invitado, tus oraciones, hábitos, diario y Qada se guardan solo en este teléfono. Cerrar sesión los borra.",
     "cancel": "Cancelar",
     "version": "Qaalib 2.0",
-    "quote": "Ciertamente, con el recuerdo de Allah se sosiegan los corazones. 13:28"
+    "quote": "Ciertamente, con el recuerdo de Allah se sosiegan los corazones. 13:28",
+    "fullScreen": "Adhan a pantalla completa",
+    "allow": "Permitir"
   },
   "states": {
     "offlineTitle": "Estás sin conexión",

@@ -307,7 +307,9 @@
     "signOutBody": "As a guest, your prayers, habits, journal and Qada are saved only on this phone. Signing out erases them.",
     "cancel": "Cancel",
     "version": "Qaalib 2.0",
-    "quote": "Verily, in the remembrance of Allah do hearts find rest. 13:28"
+    "quote": "Verily, in the remembrance of Allah do hearts find rest. 13:28",
+    "fullScreen": "Full-screen Adhan",
+    "allow": "Allow"
   },
   "states": {
     "offlineTitle": "You're offline",

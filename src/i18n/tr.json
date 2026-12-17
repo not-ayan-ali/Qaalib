@@ -307,7 +307,9 @@
     "signOutBody": "Misafir olarak namazlarınız, alışkanlıklarınız, günlüğünüz ve kazalarınız yalnızca bu telefonda kayıtlı. Çıkış yapmak bunları siler.",
     "cancel": "İptal",
     "version": "Qaalib 2.0",
-    "quote": "Bilin ki kalpler ancak Allah'ı anmakla huzur bulur. 13:28"
+    "quote": "Bilin ki kalpler ancak Allah'ı anmakla huzur bulur. 13:28",
+    "fullScreen": "Tam ekran ezan",
+    "allow": "İzin ver"
   },
   "states": {
     "offlineTitle": "Çevrimdışısınız",

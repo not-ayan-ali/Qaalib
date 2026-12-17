@@ -307,7 +307,9 @@
     "signOutBody": "Sebagai tamu, salat, kebiasaan, jurnal, dan qada Anda hanya tersimpan di ponsel ini. Keluar akan menghapusnya.",
     "cancel": "Batal",
     "version": "Qaalib 2.0",
-    "quote": "Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram. 13:28"
+    "quote": "Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram. 13:28",
+    "fullScreen": "Adzan layar penuh",
+    "allow": "Izinkan"
   },
   "states": {
     "offlineTitle": "Anda sedang offline",

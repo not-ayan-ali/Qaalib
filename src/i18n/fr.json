@@ -307,7 +307,9 @@
     "signOutBody": "En tant qu'invité, vos prières, habitudes, journal et Qada sont enregistrés uniquement sur ce téléphone. La déconnexion les efface.",
     "cancel": "Annuler",
     "version": "Qaalib 2.0",
-    "quote": "C'est par l'évocation d'Allah que les cœurs se tranquillisent. 13:28"
+    "quote": "C'est par l'évocation d'Allah que les cœurs se tranquillisent. 13:28",
+    "fullScreen": "Adhan en plein écran",
+    "allow": "Autoriser"
   },
   "states": {
     "offlineTitle": "Vous êtes hors ligne",

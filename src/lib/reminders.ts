@@ -182,7 +182,9 @@ export function schedulePrayer(prayer: string, time: Date, delayMs?: number) {
     content: {
       title: t("reminders.prayerTitle", { prayer: t(`prayers.${prayer}`) }),
       body: t("adhan.translation"),
-      data: { prayer, time: time.getTime(), snooze },
+      // fullScreen: our expo-notifications patch opens the Adhan screen over the lock screen.
+      data: { prayer, time: time.getTime(), snooze, fullScreen: true },
+      autoDismiss: false, // opening the Adhan screen must not stop the sound; its buttons dismiss it
       priority: Notifications.AndroidNotificationPriority.MAX,
       sound: voice ? soundFile(voice.id) : true, // Android 8+ uses the channel's sound instead
     },

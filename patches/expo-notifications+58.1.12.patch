@@ -1,0 +1,28 @@
+diff --git a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt
+index b9b5afe..2afb07f 100644
+--- a/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt
++++ b/node_modules/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/presentation/builders/ExpoNotificationBuilder.kt
+@@ -145,13 +145,17 @@ open class ExpoNotificationBuilder(
+ 
+     val defaultAction =
+       NotificationAction(NotificationResponse.DEFAULT_ACTION_IDENTIFIER, null, true)
+-    builder.setContentIntent(
+-      createNotificationResponseIntent(
+-        context,
+-        notification,
+-        defaultAction
+-      )
++    val contentIntent = createNotificationResponseIntent(
++      context,
++      notification,
++      defaultAction
+     )
++    builder.setContentIntent(contentIntent)
++    // Qaalib: prayer alarms carry data.fullScreen and open the Adhan screen over the lock screen.
++    if (content.body?.optBoolean("fullScreen") == true) {
++      builder.setCategory(NotificationCompat.CATEGORY_ALARM)
++      builder.setFullScreenIntent(contentIntent, true)
++    }
+ 
+     if (notificationContent.containsImage()) {
+       val bitmap = notificationContent.getImage(context)
