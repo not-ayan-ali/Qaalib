@@ -74,20 +74,22 @@
   --font-arabic: "Amiri_400Regular";
   --font-arabic-bold: "Amiri_700Bold";
 
+  /* Line heights are ratios of the font size: react-native-css multiplies a line height read through
+     a variable by the font size, so "16px" would become 16 times the text size. */
   --text-display-lg: 48px;
-  --text-display-lg--line-height: 56px;
+  --text-display-lg--line-height: 1.16667; /* 56px */
   --text-display-lg--letter-spacing: -0.02em;
   --text-display-lg-mobile: 34px;
-  --text-display-lg-mobile--line-height: 40px;
+  --text-display-lg-mobile--line-height: 1.17647; /* 40px */
   --text-headline-md: 24px;
-  --text-headline-md--line-height: 32px;
+  --text-headline-md--line-height: 1.33333; /* 32px */
   --text-body-lg: 18px;
-  --text-body-lg--line-height: 28px;
+  --text-body-lg--line-height: 1.55556; /* 28px */
   --text-body-md: 16px;
-  --text-body-md--line-height: 24px;
+  --text-body-md--line-height: 1.5; /* 24px */
   --text-note-sm: 20px;
-  --text-note-sm--line-height: 20px;
+  --text-note-sm--line-height: 1; /* 20px */
   --text-label-caps: 12px;
-  --text-label-caps--line-height: 16px;
+  --text-label-caps--line-height: 1.33333; /* 16px */
   --text-label-caps--letter-spacing: 0.05em;
 }
