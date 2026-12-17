@@ -12,7 +12,9 @@
     "google": "Continue with Google",
     "googleSoon": "Google sign-in is coming soon. Continue as a guest for now; your data stays on this phone.",
     "guest": "Continue as guest",
-    "terms": "By continuing you agree to the Terms and Privacy Policy"
+    "terms": "By continuing you agree to the Terms and Privacy Policy",
+    "termsLink": "Terms of use",
+    "privacyLink": "Privacy policy"
   },
   "language": {
     "title": "Choose your language",

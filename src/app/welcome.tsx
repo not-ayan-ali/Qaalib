@@ -67,6 +67,20 @@ export default function Welcome() {
         <Text className="font-label text-label-caps text-on-surface-variant pt-2 text-center">
           {t("welcome.terms")}
         </Text>
+        <View className="flex-row gap-6">
+          {(["terms", "privacy"] as const).map((doc) => (
+            <Pressable
+              key={doc}
+              hitSlop={12}
+              accessibilityRole="link"
+              onPress={() => router.push(`/legal?doc=${doc}`)}
+            >
+              <Text className="font-label text-label-caps text-tertiary underline">
+                {t(`welcome.${doc}Link`)}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
       </View>
     </View>
   );

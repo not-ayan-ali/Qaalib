@@ -12,7 +12,9 @@
     "google": "Lanjutkan dengan Google",
     "googleSoon": "Masuk dengan Google segera hadir. Untuk sekarang lanjutkan sebagai tamu; datamu tetap di ponsel ini.",
     "guest": "Lanjutkan sebagai tamu",
-    "terms": "Dengan melanjutkan, kamu menyetujui Ketentuan dan Kebijakan Privasi"
+    "terms": "Dengan melanjutkan, kamu menyetujui Ketentuan dan Kebijakan Privasi",
+    "termsLink": "Ketentuan penggunaan",
+    "privacyLink": "Kebijakan privasi"
   },
   "language": {
     "title": "Pilih bahasamu",

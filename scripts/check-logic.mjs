@@ -100,4 +100,13 @@ assert.equal(new Set(HADITH40.map((h) => h.id)).size, 40);
 assert.equal(hadithFor(-1).n, 1);
 assert.equal(hadithFor(45).n, 40);
 
+// The in-app Legal screen must match docs/ (regenerate with node scripts/build-legal.mjs).
+{
+  const { readFileSync } = await import("node:fs");
+  const { LEGAL } = await import("../src/lib/legal.ts");
+  const doc = (f) =>
+    readFileSync(new URL(`../docs/${f}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  assert.equal(LEGAL.privacy, doc("privacy-policy.md"), "run node scripts/build-legal.mjs");
+  assert.equal(LEGAL.terms, doc("terms-of-use.md"), "run node scripts/build-legal.mjs");
+}
 console.log("logic checks passed");

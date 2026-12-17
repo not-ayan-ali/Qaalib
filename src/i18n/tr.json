@@ -12,7 +12,9 @@
     "google": "Google ile devam et",
     "googleSoon": "Google ile giriş yakında geliyor. Şimdilik misafir olarak devam et; verilerin bu telefonda kalır.",
     "guest": "Misafir olarak devam et",
-    "terms": "Devam ederek Koşulları ve Gizlilik Politikasını kabul etmiş olursun"
+    "terms": "Devam ederek Koşulları ve Gizlilik Politikasını kabul etmiş olursun",
+    "termsLink": "Kullanım koşulları",
+    "privacyLink": "Gizlilik politikası"
   },
   "language": {
     "title": "Dilini seç",

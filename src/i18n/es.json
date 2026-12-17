@@ -12,7 +12,9 @@
     "google": "Continuar con Google",
     "googleSoon": "El inicio de sesión con Google llegará pronto. Por ahora continúa como invitado; tus datos se quedan en este teléfono.",
     "guest": "Continuar como invitado",
-    "terms": "Al continuar aceptas los Términos y la Política de privacidad"
+    "terms": "Al continuar aceptas los Términos y la Política de privacidad",
+    "termsLink": "Términos de uso",
+    "privacyLink": "Política de privacidad"
   },
   "language": {
     "title": "Elige tu idioma",
