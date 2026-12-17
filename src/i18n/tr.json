@@ -301,5 +301,13 @@
     "cancel": "İptal",
     "version": "Qaalib 2.0",
     "quote": "Bilin ki kalpler ancak Allah'ı anmakla huzur bulur. 13:28"
+  },
+  "states": {
+    "offlineTitle": "Çevrimdışısınız",
+    "offlineBody": "İşaretleriniz kaydedildi, bağlandığınızda eşitlenecek.",
+    "tryAgain": "Tekrar dene",
+    "errorTitle": "Bir şeyler ters gitti",
+    "errorBody": "Devam etmek için yeniden yükleyin. Verileriniz güvende.",
+    "reload": "Yeniden yükle"
   }
 }

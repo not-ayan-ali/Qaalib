@@ -1,5 +1,10 @@
 import { ComingSoon } from "@/components/coming-soon";
+import { OnlineOnly } from "@/components/system-state";
 
 export default function Ask() {
-  return <ComingSoon title="tabs.ask" />;
+  return (
+    <OnlineOnly>
+      <ComingSoon title="tabs.ask" />
+    </OnlineOnly>
+  );
 }

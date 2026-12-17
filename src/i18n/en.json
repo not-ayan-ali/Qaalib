@@ -301,5 +301,13 @@
     "cancel": "Cancel",
     "version": "Qaalib 2.0",
     "quote": "Verily, in the remembrance of Allah do hearts find rest. 13:28"
+  },
+  "states": {
+    "offlineTitle": "You're offline",
+    "offlineBody": "Your checks are saved and will sync when you're back.",
+    "tryAgain": "Try again",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Reload to continue. Your data is safe.",
+    "reload": "Reload"
   }
 }

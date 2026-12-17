@@ -301,5 +301,13 @@
     "cancel": "Batal",
     "version": "Qaalib 2.0",
     "quote": "Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram. 13:28"
+  },
+  "states": {
+    "offlineTitle": "Anda sedang offline",
+    "offlineBody": "Centang Anda tersimpan dan akan disinkronkan saat Anda kembali.",
+    "tryAgain": "Coba lagi",
+    "errorTitle": "Terjadi kesalahan",
+    "errorBody": "Muat ulang untuk melanjutkan. Data Anda aman.",
+    "reload": "Muat ulang"
   }
 }

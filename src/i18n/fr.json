@@ -301,5 +301,13 @@
     "cancel": "Annuler",
     "version": "Qaalib 2.0",
     "quote": "C'est par l'évocation d'Allah que les cœurs se tranquillisent. 13:28"
+  },
+  "states": {
+    "offlineTitle": "Vous êtes hors ligne",
+    "offlineBody": "Vos coches sont enregistrées et seront synchronisées à votre retour.",
+    "tryAgain": "Réessayer",
+    "errorTitle": "Un problème est survenu",
+    "errorBody": "Rechargez pour continuer. Vos données sont en sécurité.",
+    "reload": "Recharger"
   }
 }

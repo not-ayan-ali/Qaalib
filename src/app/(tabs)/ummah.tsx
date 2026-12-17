@@ -1,5 +1,10 @@
 import { ComingSoon } from "@/components/coming-soon";
+import { OnlineOnly } from "@/components/system-state";
 
 export default function Ummah() {
-  return <ComingSoon title="tabs.ummah" />;
+  return (
+    <OnlineOnly>
+      <ComingSoon title="tabs.ummah" />
+    </OnlineOnly>
+  );
 }

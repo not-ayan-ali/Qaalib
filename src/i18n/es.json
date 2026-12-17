@@ -301,5 +301,13 @@
     "cancel": "Cancelar",
     "version": "Qaalib 2.0",
     "quote": "Ciertamente, con el recuerdo de Allah se sosiegan los corazones. 13:28"
+  },
+  "states": {
+    "offlineTitle": "Estás sin conexión",
+    "offlineBody": "Tus marcas están guardadas y se sincronizarán cuando vuelvas.",
+    "tryAgain": "Reintentar",
+    "errorTitle": "Algo salió mal",
+    "errorBody": "Recarga para continuar. Tus datos están a salvo.",
+    "reload": "Recargar"
   }
 }

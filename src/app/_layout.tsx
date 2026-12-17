@@ -12,6 +12,9 @@ import { applyLanguage } from "@/i18n";
 import { scheduleReminders } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
 
+// Any crash while rendering a screen shows the Error design instead of a blank app.
+export { ErrorScreen as ErrorBoundary } from "@/components/system-state";
+
 const BACKGROUND = "#17130f";
 
 // Set the saved language before the first frame, so nothing flashes in English.
