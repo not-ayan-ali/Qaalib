@@ -88,8 +88,6 @@
     "practice": "Daily practice",
     "streak": "{{count}} day streak",
     "addHabit": "+ Add a habit",
-    "previousDay": "Previous day",
-    "nextDay": "Next day",
     "noLocation": "Set your location to see prayer times",
     "hijri": "{{day}} {{month}} {{year}} AH",
     "openMenu": "Open menu",
@@ -97,8 +95,7 @@
     "bellOff": "{{prayer}} reminder off",
     "removeHabitTitle": "Remove this habit?",
     "removeHabitBody": "It will no longer show on Today or remind you.",
-    "removeHabit": "Remove",
-    "removeHabitHint": "Long press to remove"
+    "removeHabit": "Remove"
   },
   "categories": {
     "salah": "Salah",

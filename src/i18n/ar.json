@@ -88,8 +88,6 @@
     "practice": "الأعمال اليومية",
     "streak": "{{count}} يوم متتالٍ",
     "addHabit": "+ أضف عادة",
-    "previousDay": "اليوم السابق",
-    "nextDay": "اليوم التالي",
     "noLocation": "حدّد موقعك لترى مواقيت الصلاة",
     "hijri": "{{day}} {{month}} {{year}} هـ",
     "openMenu": "فتح القائمة",
@@ -97,8 +95,7 @@
     "bellOff": "تذكير {{prayer}} متوقف",
     "removeHabitTitle": "إزالة هذه العادة؟",
     "removeHabitBody": "لن تظهر بعد الآن في اليوم ولن تذكّرك.",
-    "removeHabit": "إزالة",
-    "removeHabitHint": "اضغط مطولًا للإزالة"
+    "removeHabit": "إزالة"
   },
   "categories": {
     "salah": "صلاة",

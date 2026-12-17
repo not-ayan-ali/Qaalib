@@ -88,8 +88,6 @@
     "practice": "Günlük ibadet",
     "streak": "{{count}} gün üst üste",
     "addHabit": "+ Alışkanlık ekle",
-    "previousDay": "Önceki gün",
-    "nextDay": "Sonraki gün",
     "noLocation": "Namaz vakitlerini görmek için konumunu ayarla",
     "hijri": "{{day}} {{month}} {{year}} H",
     "openMenu": "Menüyü aç",
@@ -97,8 +95,7 @@
     "bellOff": "{{prayer}} hatırlatıcısı kapalı",
     "removeHabitTitle": "Bu alışkanlık kaldırılsın mı?",
     "removeHabitBody": "Artık Bugün'de görünmeyecek ve size hatırlatmayacak.",
-    "removeHabit": "Kaldır",
-    "removeHabitHint": "Kaldırmak için uzun basın"
+    "removeHabit": "Kaldır"
   },
   "categories": {
     "salah": "Namaz",

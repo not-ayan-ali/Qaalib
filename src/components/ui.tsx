@@ -1,6 +1,6 @@
 import { Check } from "@/components/icons";
 import { type ReactNode, useEffect, useState } from "react";
-import { I18nManager, Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 /** "Stacked paper" lift. Plain elevation instead of the dual CSS shadow, which is cheaper on low-end Android (PLAN.md). */
@@ -144,11 +144,11 @@ export function Toggle({
       accessibilityState={{ checked: value }}
       onPress={() => onChange(!value)}
       hitSlop={10}
-      className={`h-6 w-11 justify-center rounded-full p-0.5 ${value ? "bg-primary-container" : "bg-surface-container-highest"}`}
+      // Knob sits at the start or end edge (flips in RTL); a fixed translateX overflowed when rem != 16.
+      className={`h-6 w-11 justify-center rounded-full p-0.5 ${value ? "bg-primary-container items-end" : "bg-surface-container-highest items-start"}`}
     >
       <View
         className={`h-5 w-5 rounded-full ${value ? "bg-on-primary" : "bg-on-surface-variant"}`}
-        style={{ transform: [{ translateX: value ? (I18nManager.isRTL ? -20 : 20) : 0 }] }}
       />
     </Pressable>
   );

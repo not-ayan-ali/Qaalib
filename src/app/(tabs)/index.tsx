@@ -1,14 +1,14 @@
 import { router } from "expo-router";
-import { Bell, BellOff, ChevronLeft, ChevronRight, Menu } from "@/components/icons";
-import { useEffect, useState } from "react";
+import { Bell, BellOff, Menu, X } from "@/components/icons";
+import { useEffect } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import { Alert, I18nManager, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle } from "react-native-svg";
 
 import { Checkbox, colors, SectionLabel, tactile, TextButton, useNow } from "@/components/ui";
-import { addDays, dayKey, streak } from "@/lib/days";
+import { dayKey, streak } from "@/lib/days";
 import { toHijri } from "@/lib/hijri";
 import { locate } from "@/lib/location";
 import { formatTime, nextPrayer, PRAYERS, prayerTimes } from "@/lib/prayer";
@@ -18,13 +18,13 @@ export default function Today() {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const now = useNow();
-  const [offset, setOffset] = useState(0); // days from today being viewed
   const { coords, method, madhab, habits, days, mutedPrayers, hijriOffset, toggleDone, set } =
     useStore();
 
-  const date = addDays(now, offset);
+  // Always the device's today: no browsing to other days, so past days can't be ticked off.
+  const date = now;
   const key = dayKey(date);
-  const todayKey = dayKey(now);
+  const todayKey = key;
   const record = days[key];
   const isDone = (id: string) => !!record?.done.includes(id);
   const locale = i18n.language === "en" ? "en-GB" : i18n.language;
@@ -40,7 +40,6 @@ export default function Today() {
   const practices = habits.filter((h) => h.days.includes(date.getDay()));
   const total = PRAYERS.length + practices.length;
   const done = [...PRAYERS, ...practices.map((h) => h.id)].filter(isDone).length;
-  const isFuture = offset > 0;
 
   const hijri = toHijri(date, hijriOffset);
   const months = t("hijriMonths", { returnObjects: true }) as string[];
@@ -53,8 +52,6 @@ export default function Today() {
         onPress: () => set({ habits: habits.filter((h) => h.id !== id) }),
       },
     ]);
-  const Prev = I18nManager.isRTL ? ChevronRight : ChevronLeft;
-  const Next = I18nManager.isRTL ? ChevronLeft : ChevronRight;
 
   return (
     <ScrollView
@@ -77,33 +74,13 @@ export default function Today() {
             <Menu size={20} strokeWidth={1.5} color={colors.onSurfaceVariant} />
           </Pressable>
         </View>
-        <View className="flex-row items-center gap-2">
-          <Pressable
-            hitSlop={10}
-            accessibilityRole="button"
-            accessibilityLabel={t("today.previousDay")}
-            onPress={() => setOffset(offset - 1)}
-            className="-ml-1.5 h-7 w-7 items-center justify-center rounded"
-          >
-            <Prev size={16} strokeWidth={1.5} color={colors.onSurfaceVariant} />
-          </Pressable>
-          <Text
-            accessibilityRole="header"
-            numberOfLines={1}
-            className="font-display text-display-lg-mobile text-on-surface shrink"
-          >
-            {date.toLocaleDateString(locale, { day: "numeric", month: "long" })}
-          </Text>
-          <Pressable
-            hitSlop={10}
-            accessibilityRole="button"
-            accessibilityLabel={t("today.nextDay")}
-            onPress={() => setOffset(offset + 1)}
-            className="h-7 w-7 items-center justify-center rounded"
-          >
-            <Next size={16} strokeWidth={1.5} color={colors.onSurfaceVariant} />
-          </Pressable>
-        </View>
+        <Text
+          accessibilityRole="header"
+          numberOfLines={1}
+          className="font-display text-display-lg-mobile text-on-surface"
+        >
+          {date.toLocaleDateString(locale, { day: "numeric", month: "long" })}
+        </Text>
         <Text className="font-label text-label-caps text-on-surface-variant pt-1 uppercase">
           {t("today.hijri", { day: hijri.day, month: months[hijri.month - 1], year: hijri.year })}
         </Text>
@@ -144,6 +121,22 @@ export default function Today() {
           <ProgressRing done={done} total={total} label={t("today.progress", { done, total })} />
         </View>
 
+        <View className="flex-row gap-3">
+          {(["progress", "qada", "journal"] as const).map((page) => (
+            <Pressable
+              key={page}
+              accessibilityRole="button"
+              onPress={() => router.push(`/${page}`)}
+              className="bg-surface-container active:bg-surface-container-high min-h-11 flex-1 items-center justify-center rounded-lg px-2 py-3"
+              style={tactile}
+            >
+              <Text numberOfLines={1} className="font-label text-body-md text-on-surface">
+                {t(`menu.${page}`)}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+
         <View className="gap-2">
           <SectionLabel>{t("today.salah")}</SectionLabel>
           {PRAYERS.map((p, i) => {
@@ -160,8 +153,7 @@ export default function Today() {
               >
                 <Pressable
                   accessibilityRole="checkbox"
-                  accessibilityState={{ checked, disabled: isFuture }}
-                  disabled={isFuture}
+                  accessibilityState={{ checked }}
                   onPress={() => toggleDone(key, p)}
                   className="min-h-11 flex-1 flex-row items-center gap-3"
                 >
@@ -228,11 +220,8 @@ export default function Today() {
               >
                 <Pressable
                   accessibilityRole="checkbox"
-                  accessibilityState={{ checked, disabled: isFuture }}
-                  accessibilityHint={t("today.removeHabitHint")}
-                  disabled={isFuture}
+                  accessibilityState={{ checked }}
                   onPress={() => toggleDone(key, h.id)}
-                  onLongPress={() => removeHabit(h.id, name)}
                   className="min-h-11 flex-1 flex-row items-center gap-3"
                 >
                   <Checkbox checked={checked} />
@@ -245,6 +234,14 @@ export default function Today() {
                 <Text className="bg-on-tertiary-fixed-variant font-label text-label-caps text-tertiary rounded px-2.5 py-0.5 uppercase">
                   {t(`categoryTags.${h.category}`)}
                 </Text>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`${t("today.removeHabit")}: ${name}`}
+                  hitSlop={12}
+                  onPress={() => removeHabit(h.id, name)}
+                >
+                  <X size={16} strokeWidth={1.5} color={colors.onSurfaceVariant} />
+                </Pressable>
               </View>
             );
           })}

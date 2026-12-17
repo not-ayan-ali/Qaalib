@@ -88,8 +88,6 @@
     "practice": "Pratique quotidienne",
     "streak": "{{count}} jours d'affilée",
     "addHabit": "+ Ajouter une habitude",
-    "previousDay": "Jour précédent",
-    "nextDay": "Jour suivant",
     "noLocation": "Indique ta position pour voir les horaires de prière",
     "hijri": "{{day}} {{month}} {{year}} AH",
     "openMenu": "Ouvrir le menu",
@@ -97,8 +95,7 @@
     "bellOff": "Rappel de {{prayer}} désactivé",
     "removeHabitTitle": "Retirer cette habitude ?",
     "removeHabitBody": "Elle n'apparaîtra plus dans Aujourd'hui et ne vous rappellera plus.",
-    "removeHabit": "Retirer",
-    "removeHabitHint": "Appui long pour retirer"
+    "removeHabit": "Retirer"
   },
   "categories": {
     "salah": "Salah",

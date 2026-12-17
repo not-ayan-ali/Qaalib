@@ -88,8 +88,6 @@
     "practice": "Amalan harian",
     "streak": "{{count}} hari berturut-turut",
     "addHabit": "+ Tambah kebiasaan",
-    "previousDay": "Hari sebelumnya",
-    "nextDay": "Hari berikutnya",
     "noLocation": "Atur lokasimu untuk melihat jadwal salat",
     "hijri": "{{day}} {{month}} {{year}} H",
     "openMenu": "Buka menu",
@@ -97,8 +95,7 @@
     "bellOff": "Pengingat {{prayer}} nonaktif",
     "removeHabitTitle": "Hapus kebiasaan ini?",
     "removeHabitBody": "Kebiasaan ini tidak akan tampil lagi di Hari ini atau mengingatkan Anda.",
-    "removeHabit": "Hapus",
-    "removeHabitHint": "Tekan lama untuk menghapus"
+    "removeHabit": "Hapus"
   },
   "categories": {
     "salah": "Salat",

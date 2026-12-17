@@ -88,8 +88,6 @@
     "practice": "روزانہ کے اعمال",
     "streak": "{{count}} دن مسلسل",
     "addHabit": "+ عادت شامل کریں",
-    "previousDay": "پچھلا دن",
-    "nextDay": "اگلا دن",
     "noLocation": "نماز کے اوقات دیکھنے کے لیے اپنا مقام سیٹ کریں",
     "hijri": "{{day}} {{month}} {{year}} ھ",
     "openMenu": "مینو کھولیں",
@@ -97,8 +95,7 @@
     "bellOff": "{{prayer}} کی یاد دہانی آف",
     "removeHabitTitle": "یہ عادت ہٹائیں؟",
     "removeHabitBody": "یہ اب آج میں نظر نہیں آئے گی اور یاد نہیں دلائے گی۔",
-    "removeHabit": "ہٹائیں",
-    "removeHabitHint": "ہٹانے کے لیے دیر تک دبائیں"
+    "removeHabit": "ہٹائیں"
   },
   "categories": {
     "salah": "نماز",
