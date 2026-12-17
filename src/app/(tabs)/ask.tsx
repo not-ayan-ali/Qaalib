@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { History } from "lucide-react-native";
+import { History } from "@/components/icons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { KeyboardAvoidingView, Pressable, ScrollView, Text, View } from "react-native";
@@ -40,6 +40,7 @@ function Start() {
       >
         <View className="flex-row justify-end">
           <Pressable
+            hitSlop={4}
             accessibilityRole="button"
             accessibilityLabel={t("ask.history")}
             onPress={() => router.push("/conversations")}

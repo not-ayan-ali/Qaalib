@@ -69,6 +69,7 @@ export default function Intention() {
         <View className="flex-row flex-wrap gap-2">
           {suggestions.map((s) => (
             <Pressable
+              hitSlop={8}
               key={s}
               accessibilityRole="button"
               onPress={() => setText((text.trim() ? `${text.trim()} · ${s}` : s).slice(0, MAX))}

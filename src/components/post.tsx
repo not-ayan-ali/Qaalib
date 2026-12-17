@@ -1,4 +1,4 @@
-import { Ellipsis, Heart, MessageCircle } from "lucide-react-native";
+import { Ellipsis, Heart, MessageCircle } from "@/components/icons";
 import { useTranslation } from "react-i18next";
 import { Alert, Pressable, Text, View } from "react-native";
 

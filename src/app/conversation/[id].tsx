@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { ArrowLeft, ArrowRight, History, Share2 } from "lucide-react-native";
+import { ArrowLeft, ArrowRight, History, Share2 } from "@/components/icons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -43,6 +43,7 @@ function Thread() {
         style={{ paddingTop: insets.top + 16 }}
       >
         <Pressable
+          hitSlop={4}
           accessibilityRole="button"
           accessibilityLabel={t("ask.back")}
           onPress={() => router.back()}
@@ -58,6 +59,7 @@ function Thread() {
           {conversation?.title}
         </Text>
         <Pressable
+          hitSlop={4}
           accessibilityRole="button"
           accessibilityLabel={t("ask.history")}
           onPress={() => router.push({ pathname: "/conversations", params: { current: id } })}
@@ -124,6 +126,7 @@ function Bubble({ message }: { message: Message }) {
           <SectionLabel>{t("ask.references")}</SectionLabel>
           {message.sources.map((s) => (
             <Pressable
+              hitSlop={6}
               key={s.uri}
               accessibilityRole="link"
               onPress={() => Linking.openURL(s.uri)}
@@ -139,6 +142,7 @@ function Bubble({ message }: { message: Message }) {
           {t("ask.scholarNote")}
         </Text>
         <Pressable
+          hitSlop={6}
           accessibilityRole="button"
           accessibilityLabel={t("ask.share")}
           onPress={() => Share.share({ message: message.text })}

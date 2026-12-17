@@ -1,5 +1,5 @@
 import { Tabs, type BottomTabBarProps } from "expo-router/js-tabs";
-import { BookOpen, MessageSquare, Sun, Users, type LucideIcon } from "lucide-react-native";
+import { BookOpen, MessageSquare, Sun, Users, type LucideIcon } from "@/components/icons";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 

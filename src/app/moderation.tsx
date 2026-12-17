@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { ArrowLeft, ArrowRight } from "lucide-react-native";
+import { ArrowLeft, ArrowRight } from "@/components/icons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { I18nManager, Pressable, Text, View } from "react-native";
@@ -27,6 +27,7 @@ export default function Moderation() {
       <View className="gap-6">
         <View className="gap-3">
           <Pressable
+            hitSlop={4}
             accessibilityRole="button"
             accessibilityLabel={t("journal.back")}
             onPress={() => router.back()}
@@ -132,6 +133,7 @@ function ReportRow({ report: r, last }: { report: Report; last: boolean }) {
       {r.status === "pending" ? (
         <View className="flex-row justify-end gap-3 pt-1">
           <Pressable
+            hitSlop={8}
             accessibilityRole="button"
             onPress={() => ummah.resolveReport(r.id, "dismiss")}
             className="active:bg-surface-container min-h-8 justify-center rounded px-3 py-1"
@@ -141,6 +143,7 @@ function ReportRow({ report: r, last }: { report: Report; last: boolean }) {
             </Text>
           </Pressable>
           <Pressable
+            hitSlop={8}
             accessibilityRole="button"
             onPress={() => ummah.resolveReport(r.id, "delete")}
             className="border-error min-h-8 justify-center rounded border px-3.5 py-1"
@@ -174,6 +177,7 @@ function SuggestionRow({ item: s, last }: { item: SuggestionItem; last: boolean 
       {s.status === "pending" ? (
         <View className="flex-row justify-end gap-3 pt-1">
           <Pressable
+            hitSlop={8}
             accessibilityRole="button"
             onPress={() => ummah.reviewSuggestion(s.id, false)}
             className="active:bg-surface-container min-h-8 justify-center rounded px-3 py-1"
@@ -183,6 +187,7 @@ function SuggestionRow({ item: s, last }: { item: SuggestionItem; last: boolean 
             </Text>
           </Pressable>
           <Pressable
+            hitSlop={8}
             accessibilityRole="button"
             onPress={() => ummah.reviewSuggestion(s.id, true)}
             className="bg-primary-container active:bg-primary-fixed-dim min-h-8 justify-center rounded px-3.5 py-1"

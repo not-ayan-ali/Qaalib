@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { ArrowLeft, ArrowRight, Send, Trash2 } from "lucide-react-native";
+import { ArrowLeft, ArrowRight, Send, Trash2 } from "@/components/icons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -48,6 +48,7 @@ export default function PostScreen() {
           <View className="gap-6 pb-2">
             <View className="flex-row items-center gap-3">
               <Pressable
+                hitSlop={4}
                 accessibilityRole="button"
                 accessibilityLabel={t("ummah.back")}
                 onPress={() => router.back()}
@@ -94,6 +95,7 @@ export default function PostScreen() {
                 </View>
                 {mine ? (
                   <Pressable
+                    hitSlop={8}
                     accessibilityRole="button"
                     accessibilityLabel={t("ummah.deleteComment")}
                     onPress={() => ummah.deleteComment(id, item.id)}
@@ -126,6 +128,7 @@ export default function PostScreen() {
             className="border-outline-variant font-body text-body-md text-on-surface min-h-11 flex-1 border-b py-2"
           />
           <Pressable
+            hitSlop={4}
             accessibilityRole="button"
             accessibilityLabel={t("ummah.send")}
             disabled={!reply.trim()}

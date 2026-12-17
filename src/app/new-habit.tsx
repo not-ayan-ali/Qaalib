@@ -67,6 +67,7 @@ export default function NewHabit() {
             const on = c === category;
             return (
               <Pressable
+                hitSlop={6}
                 key={c}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: on }}
@@ -115,6 +116,7 @@ export default function NewHabit() {
             const on = days.includes(i);
             return (
               <Pressable
+                hitSlop={6}
                 key={i}
                 accessibilityRole="checkbox"
                 accessibilityLabel={d.toLocaleDateString(i18n.language, { weekday: "long" })}

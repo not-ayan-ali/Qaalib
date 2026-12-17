@@ -1,4 +1,4 @@
-import { Send } from "lucide-react-native";
+import { Send } from "@/components/icons";
 import { useTranslation } from "react-i18next";
 import { Pressable, TextInput, View } from "react-native";
 

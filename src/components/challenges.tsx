@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import type { TFunction } from "i18next";
-import { Plus } from "lucide-react-native";
+import { Plus } from "@/components/icons";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
@@ -72,6 +72,7 @@ function Card({ challenge: c }: { challenge: Challenge }) {
       </View>
       <View className="items-start">
         <Pressable
+          hitSlop={8}
           accessibilityRole="button"
           accessibilityState={{ checked: joined }}
           onPress={joined ? open : join}

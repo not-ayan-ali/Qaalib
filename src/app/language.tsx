@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Check } from "lucide-react-native";
+import { Check } from "@/components/icons";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 

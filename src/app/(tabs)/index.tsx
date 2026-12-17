@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Bell, BellOff, ChevronLeft, ChevronRight, Menu } from "lucide-react-native";
+import { Bell, BellOff, ChevronLeft, ChevronRight, Menu } from "@/components/icons";
 import { useEffect, useState } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -58,6 +58,7 @@ export default function Today() {
             {date.toLocaleDateString(locale, { weekday: "long" })}
           </Text>
           <Pressable
+            hitSlop={4}
             accessibilityRole="button"
             accessibilityLabel={t("today.openMenu")}
             onPress={() => router.push("/menu")}

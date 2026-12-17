@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { ArrowLeft, ArrowRight } from "lucide-react-native";
+import { ArrowLeft, ArrowRight } from "@/components/icons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { I18nManager, Pressable, Text, View } from "react-native";
@@ -104,6 +104,7 @@ export default function ChallengeScreen() {
       <View className="gap-8">
         <View className="gap-3">
           <Pressable
+            hitSlop={4}
             accessibilityRole="button"
             accessibilityLabel={t("ummah.back")}
             onPress={() => router.back()}

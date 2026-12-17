@@ -1,6 +1,6 @@
 import { getNetworkStateAsync, type NetworkState, useNetworkState } from "expo-network";
 import type { ErrorBoundaryProps } from "expo-router";
-import { CircleAlert, CloudOff } from "lucide-react-native";
+import { CircleAlert, CloudOff } from "@/components/icons";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";

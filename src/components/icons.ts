@@ -1,0 +1,34 @@
+// Each icon imported from its own file: importing from the package root bundles all ~1,600 icons
+// (about 1.6 MB of JavaScript to parse at startup on low-end phones).
+export type { LucideIcon } from "lucide-react-native";
+export { default as ArrowLeft } from "lucide-react-native/icons/arrow-left";
+export { default as ArrowRight } from "lucide-react-native/icons/arrow-right";
+export { default as BadgeCheck } from "lucide-react-native/icons/badge-check";
+export { default as Bell } from "lucide-react-native/icons/bell";
+export { default as BellOff } from "lucide-react-native/icons/bell-off";
+export { default as BookOpen } from "lucide-react-native/icons/book-open";
+export { default as Check } from "lucide-react-native/icons/check";
+export { default as ChevronDown } from "lucide-react-native/icons/chevron-down";
+export { default as ChevronLeft } from "lucide-react-native/icons/chevron-left";
+export { default as ChevronRight } from "lucide-react-native/icons/chevron-right";
+export { default as CircleAlert } from "lucide-react-native/icons/circle-alert";
+export { default as CloudOff } from "lucide-react-native/icons/cloud-off";
+export { default as Compass } from "lucide-react-native/icons/compass";
+export { default as Ellipsis } from "lucide-react-native/icons/ellipsis";
+export { default as Feather } from "lucide-react-native/icons/feather";
+export { default as Heart } from "lucide-react-native/icons/heart";
+export { default as History } from "lucide-react-native/icons/history";
+export { default as ListFilter } from "lucide-react-native/icons/list-filter";
+export { default as MapPin } from "lucide-react-native/icons/map-pin";
+export { default as Menu } from "lucide-react-native/icons/menu";
+export { default as MessageCircle } from "lucide-react-native/icons/message-circle";
+export { default as MessageSquare } from "lucide-react-native/icons/message-square";
+export { default as Minus } from "lucide-react-native/icons/minus";
+export { default as Pencil } from "lucide-react-native/icons/pencil";
+export { default as Plus } from "lucide-react-native/icons/plus";
+export { default as Send } from "lucide-react-native/icons/send";
+export { default as Share2 } from "lucide-react-native/icons/share-2";
+export { default as Sun } from "lucide-react-native/icons/sun";
+export { default as Trash2 } from "lucide-react-native/icons/trash-2";
+export { default as Users } from "lucide-react-native/icons/users";
+export { default as X } from "lucide-react-native/icons/x";

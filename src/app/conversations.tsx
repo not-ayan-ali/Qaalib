@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { Check, Pencil, Trash2 } from "lucide-react-native";
+import { Check, Pencil, Trash2 } from "@/components/icons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Pressable, ScrollView, Text, TextInput, View } from "react-native";
@@ -58,6 +58,7 @@ export default function Conversations() {
             {t("ask.conversations")}
           </Text>
           <Pressable
+            hitSlop={6}
             accessibilityRole="button"
             onPress={startNew}
             className="border-outline min-h-9 justify-center rounded border px-3 py-1"
@@ -115,6 +116,7 @@ export default function Conversations() {
                       </Pressable>
                     )}
                     <Pressable
+                      hitSlop={6}
                       accessibilityRole="button"
                       accessibilityLabel={t(editing === c.id ? "ask.saveTitle" : "ask.rename")}
                       onPress={() => setEditing(editing === c.id ? null : c.id)}
@@ -127,6 +129,7 @@ export default function Conversations() {
                       )}
                     </Pressable>
                     <Pressable
+                      hitSlop={6}
                       accessibilityRole="button"
                       accessibilityLabel={t("ask.delete")}
                       onPress={() =>

@@ -1,4 +1,4 @@
-import { Check } from "lucide-react-native";
+import { Check } from "@/components/icons";
 import { type ReactNode, useEffect, useState } from "react";
 import { I18nManager, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -81,6 +81,7 @@ export function OutlineButton({
 export function TextButton({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <Pressable
+      hitSlop={4}
       accessibilityRole="button"
       onPress={onPress}
       className="active:bg-surface-container min-h-10 items-center justify-center self-center rounded-full px-4 py-1.5"

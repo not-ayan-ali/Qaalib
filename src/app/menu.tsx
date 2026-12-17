@@ -1,5 +1,5 @@
 import { type Href, router } from "expo-router";
-import { X } from "lucide-react-native";
+import { X } from "@/components/icons";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -69,6 +69,7 @@ export default function Menu() {
             <Text className="font-label text-on-surface text-[15px] leading-5">{displayName}</Text>
           </View>
           <Pressable
+            hitSlop={4}
             accessibilityRole="button"
             accessibilityLabel={t("menu.close")}
             onPress={() => router.back()}
@@ -118,6 +119,7 @@ export default function Menu() {
               label={t("menu.adhan")}
             />
             <Pressable
+              hitSlop={8}
               accessibilityRole="button"
               disabled={!notifications}
               onPress={test}

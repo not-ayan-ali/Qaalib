@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { BadgeCheck } from "lucide-react-native";
+import { BadgeCheck } from "@/components/icons";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";

@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Feather, ListFilter } from "lucide-react-native";
+import { Feather, ListFilter } from "@/components/icons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FlatList, Pressable, Text, View } from "react-native";
@@ -55,6 +55,7 @@ function Feed() {
     </View>
   );
 
+  // shortcut: FlatList, since the feed is local and short; switch to FlashList when it pages from Firestore.
   return (
     <FlatList
       className="bg-surface flex-1"
@@ -74,6 +75,7 @@ function Feed() {
             </Text>
             <View className="flex-row items-center gap-1">
               <Pressable
+                hitSlop={4}
                 accessibilityRole="button"
                 accessibilityLabel={t("ummah.write")}
                 onPress={write}
@@ -82,6 +84,7 @@ function Feed() {
                 <Feather size={20} strokeWidth={1.5} color={colors.onSurfaceVariant} />
               </Pressable>
               <Pressable
+                hitSlop={4}
                 accessibilityRole="button"
                 accessibilityLabel={t("ummah.filter")}
                 accessibilityState={{ expanded: filterOpen }}
@@ -100,6 +103,7 @@ function Feed() {
             <View accessibilityRole="radiogroup" className="-mt-3 flex-row gap-2">
               {[false, true].map((mine) => (
                 <Pressable
+                  hitSlop={6}
                   key={String(mine)}
                   accessibilityRole="radio"
                   accessibilityState={{ checked: mine === onlyMine }}

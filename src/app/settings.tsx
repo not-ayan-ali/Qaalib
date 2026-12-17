@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react-native";
+import { ArrowLeft, ArrowRight, ChevronDown } from "@/components/icons";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, I18nManager, Pressable, Text, TextInput, View } from "react-native";
