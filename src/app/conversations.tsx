@@ -67,7 +67,7 @@ export default function Conversations() {
           </Pressable>
         </View>
 
-        <ScrollView contentContainerClassName="gap-6">
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="gap-6">
           {conversations.length === 0 ? (
             <Text className="font-body text-body-md text-on-surface-variant">
               {t("ask.noHistory")}

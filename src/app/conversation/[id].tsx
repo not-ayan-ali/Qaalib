@@ -70,6 +70,7 @@ function Thread() {
       </View>
 
       <FlatList
+        showsVerticalScrollIndicator={false}
         className="flex-1"
         contentContainerClassName="gap-8 px-6 pt-4 pb-6"
         data={conversation?.messages ?? []}

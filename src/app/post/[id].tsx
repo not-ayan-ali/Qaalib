@@ -39,6 +39,7 @@ export default function PostScreen() {
   return (
     <KeyboardAvoidingView behavior="padding" className="bg-surface flex-1">
       <FlatList
+        showsVerticalScrollIndicator={false}
         className="flex-1"
         contentContainerClassName="px-6 pb-6"
         contentContainerStyle={{ paddingTop: insets.top + 24 }}

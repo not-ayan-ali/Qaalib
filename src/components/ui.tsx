@@ -23,7 +23,11 @@ export function Screen({ children, footer }: { children: ReactNode; footer?: Rea
       className="bg-surface flex-1"
       style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}
     >
-      <ScrollView className="flex-1" contentContainerClassName="px-6 pt-8 pb-6 grow">
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        className="flex-1"
+        contentContainerClassName="px-6 pt-8 pb-6 grow"
+      >
         {children}
       </ScrollView>
       {footer ? <View className="px-6 pt-2 pb-8">{footer}</View> : null}

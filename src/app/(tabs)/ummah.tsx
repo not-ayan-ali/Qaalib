@@ -58,6 +58,7 @@ function Feed() {
   // shortcut: FlatList, since the feed is local and short; switch to FlashList when it pages from Firestore.
   return (
     <FlatList
+      showsVerticalScrollIndicator={false}
       className="bg-surface flex-1"
       contentContainerClassName="px-6"
       contentContainerStyle={{ paddingTop: insets.top + 40, paddingBottom: insets.bottom + 112 }}

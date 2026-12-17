@@ -58,6 +58,7 @@ export default function Today() {
 
   return (
     <ScrollView
+      showsVerticalScrollIndicator={false}
       className="bg-surface flex-1"
       contentContainerStyle={{ paddingTop: insets.top + 32, paddingBottom: insets.bottom + 112 }}
     >

@@ -33,6 +33,7 @@ function Start() {
   return (
     <KeyboardAvoidingView behavior="padding" className="bg-surface flex-1">
       <ScrollView
+        showsVerticalScrollIndicator={false}
         className="flex-1"
         contentContainerClassName="gap-10 px-6 grow"
         contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: 24 }}

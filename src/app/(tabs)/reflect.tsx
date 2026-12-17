@@ -29,6 +29,7 @@ export default function Reflect() {
 
   return (
     <ScrollView
+      showsVerticalScrollIndicator={false}
       className="bg-surface flex-1"
       contentContainerClassName="gap-8 px-6"
       contentContainerStyle={{ paddingTop: insets.top + 40, paddingBottom: insets.bottom + 112 }}
