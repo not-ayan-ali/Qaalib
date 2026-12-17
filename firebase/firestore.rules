@@ -73,17 +73,27 @@ service cloud.firestore {
       }
     }
 
-    // Moderation queues: anyone signed in can file, only admins can read or clear.
+    // Moderation queues: anyone signed in can file, only admins can read or review.
+    function reviewOnly() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+    }
     match /reports/{reportId} {
       allow create: if isUser(request.resource.data.reporterId)
-        && only(['reporterId', 'postId', 'createdAt'])
+        && only(['reporterId', 'reporterName', 'postId', 'postText', 'createdAt', 'status'])
+        && request.resource.data.reporterName is string
+        && request.resource.data.reporterName.size() <= 40
         && request.resource.data.postId is string
-        && request.resource.data.createdAt == request.time;
+        && request.resource.data.postText is string
+        && request.resource.data.postText.size() <= 1000
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.status == 'pending';
       allow read, delete: if isAdmin();
+      allow update: if isAdmin() && reviewOnly()
+        && request.resource.data.status in ['resolved', 'dismissed'];
     }
     match /suggestions/{suggestionId} {
       allow create: if isUser(request.resource.data.authorId)
-        && only(['authorId', 'title', 'description', 'type', 'days', 'createdAt'])
+        && only(['authorId', 'title', 'description', 'type', 'days', 'createdAt', 'status'])
         && text('title', 60)
         && request.resource.data.description is string
         && request.resource.data.description.size() <= 400
@@ -91,8 +101,12 @@ service cloud.firestore {
         && request.resource.data.days is int
         && request.resource.data.days >= 7
         && request.resource.data.days <= 90
-        && request.resource.data.createdAt == request.time;
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.status == 'pending';
       allow read, delete: if isAdmin();
+      // Approving also means the admin creates the challenge (allowed above for admins).
+      allow update: if isAdmin() && reviewOnly()
+        && request.resource.data.status in ['approved', 'rejected'];
     }
 
     // "The Ummah today" counters.

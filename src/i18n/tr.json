@@ -157,7 +157,8 @@
     "test": "Dene",
     "journal": "Günlük",
     "progress": "İlerlemen",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "moderation": "Moderasyon"
   },
   "prayerTimes": {
     "title": "Namaz vakitleri",
@@ -471,6 +472,26 @@
     "errors": {
       "notConnected": "Sor henüz bağlı değil. Qaalib sunucusu kurulunca cevap verecek, inşallah.",
       "busy": "Şu an cevap verilemedi. Birazdan tekrar deneyin."
+    }
+  },
+  "moderation": {
+    "title": "Moderasyon",
+    "adminsOnly": "Bunu yalnızca yöneticiler görebilir.",
+    "reports_one": "Bildirimler {{count}}",
+    "reports_other": "Bildirimler {{count}}",
+    "suggestions_one": "Öneriler {{count}}",
+    "suggestions_other": "Öneriler {{count}}",
+    "empty": "İncelenecek bir şey yok.",
+    "dismiss": "Yoksay",
+    "deletePost": "Gönderiyi sil",
+    "approve": "Onayla",
+    "reject": "Reddet",
+    "status": {
+      "pending": "Bekliyor",
+      "resolved": "Çözüldü",
+      "dismissed": "Yoksayıldı",
+      "approved": "Onaylandı",
+      "rejected": "Reddedildi"
     }
   }
 }

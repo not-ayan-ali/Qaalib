@@ -8,8 +8,9 @@ import { colors, Toggle } from "@/components/ui";
 import { nextPrayer } from "@/lib/prayer";
 import { ADHAN_VOICES, enableNotifications, schedulePrayer } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
+import { ummah } from "@/lib/ummah";
 
-// shortcut: Moderation and Send feedback join this list in their sprints.
+// shortcut: Send feedback joins this list in its sprint.
 const ITEMS: { label: string; href: Href }[] = [
   { label: "menu.today", href: "/" },
   { label: "menu.prayerTimes", href: "/prayer-times" },
@@ -29,6 +30,10 @@ export default function Menu() {
   const insets = useSafeAreaInsets();
   const { notifications, coords, method, madhab, adhanVoice, name, set } = useStore();
   const displayName = name || t("menu.guest");
+  const isAdmin = ummah.useIsAdmin();
+  const items: typeof ITEMS = isAdmin
+    ? [...ITEMS, { label: "menu.moderation", href: "/moderation" }]
+    : ITEMS;
   const voice = ADHAN_VOICES.find((v) => v.id === adhanVoice)?.name ?? t("adhanVoice.default");
 
   const go = (href: Href) => {
@@ -74,12 +79,12 @@ export default function Menu() {
         </View>
 
         <View>
-          {ITEMS.map((item, i) => (
+          {items.map((item, i) => (
             <Pressable
               key={item.label}
               accessibilityRole="link"
               onPress={() => go(item.href)}
-              className={`min-h-14 justify-center ${i < ITEMS.length - 1 ? "border-rule border-b" : ""} ${
+              className={`min-h-14 justify-center ${i < items.length - 1 ? "border-rule border-b" : ""} ${
                 i === 0 ? "border-l-primary-container border-l-[3px] pl-3.5" : ""
               }`}
             >

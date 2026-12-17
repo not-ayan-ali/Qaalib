@@ -122,7 +122,9 @@ export default function ChallengeScreen() {
               {title}
             </Text>
             <Text className="font-body text-body-md text-on-surface-variant">
-              {challenge.description || t(`challenges.items.${challenge.id}.description`)}
+              {challenge.title
+                ? challenge.description
+                : t(`challenges.items.${challenge.id}.description`)}
             </Text>
           </View>
         </View>

@@ -157,7 +157,8 @@
     "test": "Test",
     "journal": "Journal",
     "progress": "Your progress",
-    "settings": "Settings"
+    "settings": "Settings",
+    "moderation": "Moderation"
   },
   "prayerTimes": {
     "title": "Prayer times",
@@ -471,6 +472,26 @@
     "errors": {
       "notConnected": "Ask isn't connected yet. It will answer once Qaalib's server is set up, inshaAllah.",
       "busy": "Ask couldn't answer right now. Try again in a moment."
+    }
+  },
+  "moderation": {
+    "title": "Moderation",
+    "adminsOnly": "Only admins can see this.",
+    "reports_one": "Reports {{count}}",
+    "reports_other": "Reports {{count}}",
+    "suggestions_one": "Suggestions {{count}}",
+    "suggestions_other": "Suggestions {{count}}",
+    "empty": "Nothing to review.",
+    "dismiss": "Dismiss",
+    "deletePost": "Delete post",
+    "approve": "Approve",
+    "reject": "Reject",
+    "status": {
+      "pending": "Pending",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed",
+      "approved": "Approved",
+      "rejected": "Rejected"
     }
   }
 }

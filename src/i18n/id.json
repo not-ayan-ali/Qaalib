@@ -157,7 +157,8 @@
     "test": "Uji",
     "journal": "Jurnal",
     "progress": "Kemajuanmu",
-    "settings": "Pengaturan"
+    "settings": "Pengaturan",
+    "moderation": "Moderasi"
   },
   "prayerTimes": {
     "title": "Jadwal salat",
@@ -471,6 +472,26 @@
     "errors": {
       "notConnected": "Tanya belum terhubung. Akan menjawab setelah server Qaalib siap, insyaAllah.",
       "busy": "Belum bisa menjawab sekarang. Coba lagi sebentar."
+    }
+  },
+  "moderation": {
+    "title": "Moderasi",
+    "adminsOnly": "Hanya admin yang dapat melihat ini.",
+    "reports_one": "Laporan {{count}}",
+    "reports_other": "Laporan {{count}}",
+    "suggestions_one": "Usulan {{count}}",
+    "suggestions_other": "Usulan {{count}}",
+    "empty": "Tidak ada yang perlu ditinjau.",
+    "dismiss": "Abaikan",
+    "deletePost": "Hapus postingan",
+    "approve": "Setujui",
+    "reject": "Tolak",
+    "status": {
+      "pending": "Menunggu",
+      "resolved": "Selesai",
+      "dismissed": "Diabaikan",
+      "approved": "Disetujui",
+      "rejected": "Ditolak"
     }
   }
 }

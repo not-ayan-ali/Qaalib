@@ -45,6 +45,23 @@ export type Membership = {
   restoreUsed: boolean;
 };
 export type Suggestion = Pick<Challenge, "type" | "days" | "title" | "description">;
+export type ReviewStatus = "pending" | "resolved" | "dismissed";
+export type Report = {
+  id: string;
+  reporterId: string;
+  reporterName: string;
+  postId: string;
+  /** Copied when reported, so the queue still shows it after the post is deleted. */
+  postText: string;
+  createdAt: number;
+  status: ReviewStatus;
+};
+export type SuggestionItem = Suggestion & {
+  id: string;
+  authorId: string;
+  createdAt: number;
+  status: "pending" | "approved" | "rejected";
+};
 
 /** What the Ummah screens need from the backend; one implementation per backend. */
 export type UmmahRepo = {
@@ -71,6 +88,16 @@ export type UmmahRepo = {
   /** Marks a missed day done with the one-time restore. */
   restoreDay: (challengeId: string, day: string) => Promise<void>;
   suggestChallenge: (suggestion: Suggestion) => Promise<void>;
+  /** Whether the user may moderate (the `admin` claim on their account). */
+  useIsAdmin: () => boolean;
+  /** Newest first. Admins only. */
+  useReports: () => Report[];
+  /** Newest first. Admins only. */
+  useSuggestions: () => SuggestionItem[];
+  /** Dismiss keeps the post; delete removes it and resolves the report. */
+  resolveReport: (reportId: string, action: "dismiss" | "delete") => Promise<void>;
+  /** Approving publishes it as a challenge everyone can join. */
+  reviewSuggestion: (suggestionId: string, approve: boolean) => Promise<void>;
 };
 
 const GUEST_ID = "local";
@@ -87,14 +114,26 @@ type Local = {
   posts: Post[];
   comments: Record<string, Comment[]>;
   memberships: Record<string, Membership>;
-  reports: string[];
-  suggestions: Suggestion[];
+  reports: Report[];
+  suggestions: SuggestionItem[];
+  /** Suggestions approved on this phone. */
+  challenges: Challenge[];
 };
-const EMPTY: Local = { posts: [], comments: {}, memberships: {}, reports: [], suggestions: [] };
+const EMPTY: Local = {
+  posts: [],
+  comments: {},
+  memberships: {},
+  reports: [],
+  suggestions: [],
+  challenges: [],
+};
 const useLocal = create<Local>()(
   persist<Local>(() => EMPTY, {
     name: "qaalib-ummah",
     storage: createJSONStorage(() => syncStorage),
+    // Version 1 turned reports and suggestions into records; earlier test data is dropped.
+    version: 1,
+    migrate: (s) => ({ ...EMPTY, ...(s as Local), reports: [], suggestions: [], challenges: [] }),
   }),
 );
 
@@ -110,7 +149,14 @@ const updatePost = (id: string, change: (p: Post) => Partial<Post>) =>
  */
 const localRepo: UmmahRepo = {
   // Posts you reported disappear from your feed.
-  useFeed: () => useLocal(useShallow((s) => s.posts.filter((p) => !s.reports.includes(p.id)))),
+  useFeed: () =>
+    useLocal(
+      useShallow((s) =>
+        s.posts.filter(
+          (p) => !s.reports.some((r) => r.postId === p.id && r.reporterId === GUEST_ID),
+        ),
+      ),
+    ),
   usePost: (id) => useLocal((s) => s.posts.find((p) => p.id === id)),
   useComments: (postId) => useLocal((s) => s.comments[postId] ?? NO_COMMENTS),
   me: () => GUEST_ID,
@@ -152,10 +198,24 @@ const localRepo: UmmahRepo = {
     });
   },
   reportPost: async (postId) => {
-    useLocal.setState((s) => ({ reports: [...s.reports, postId] }));
+    useLocal.setState((s) => {
+      const post = s.posts.find((p) => p.id === postId);
+      if (!post) return {};
+      const report: Report = {
+        id: `report-${Date.now()}`,
+        reporterId: GUEST_ID,
+        reporterName: author().authorName,
+        postId,
+        postText: post.text,
+        createdAt: Date.now(),
+        status: "pending",
+      };
+      return { reports: [report, ...s.reports] };
+    });
   },
-  useChallenges: () => BUILT_IN,
-  useChallenge: (id) => BUILT_IN.find((c) => c.id === id),
+  useChallenges: () => useLocal(useShallow((s) => [...BUILT_IN, ...s.challenges])),
+  useChallenge: (id) =>
+    useLocal((s) => BUILT_IN.find((c) => c.id === id) ?? s.challenges.find((c) => c.id === id)),
   useMembership: (challengeId) => useLocal((s) => s.memberships[challengeId]),
   join: async (challengeId, today) => {
     useLocal.setState((s) => ({
@@ -174,7 +234,49 @@ const localRepo: UmmahRepo = {
       m.restoreUsed || m.done.includes(day) ? {} : { done: [...m.done, day], restoreUsed: true },
     ),
   suggestChallenge: async (suggestion) => {
-    useLocal.setState((s) => ({ suggestions: [...s.suggestions, suggestion] }));
+    const item: SuggestionItem = {
+      ...suggestion,
+      id: `suggestion-${Date.now()}`,
+      authorId: GUEST_ID,
+      createdAt: Date.now(),
+      status: "pending",
+    };
+    useLocal.setState((s) => ({ suggestions: [item, ...s.suggestions] }));
+  },
+  // shortcut: with no accounts yet, development builds act as admin so Moderation can be tried; read
+  // the `admin` claim from the Firebase ID token once sign-in exists.
+  useIsAdmin: () => __DEV__,
+  useReports: () => useLocal((s) => s.reports),
+  useSuggestions: () => useLocal((s) => s.suggestions),
+  resolveReport: async (reportId, action) => {
+    const report = useLocal.getState().reports.find((r) => r.id === reportId);
+    if (!report) return;
+    if (action === "delete") await localRepo.deletePost(report.postId);
+    // Deleting a post settles every report about it.
+    useLocal.setState((s) => ({
+      reports: s.reports.map((r) =>
+        r.id === reportId
+          ? { ...r, status: action === "delete" ? "resolved" : "dismissed" }
+          : action === "delete" && r.postId === report.postId
+            ? { ...r, status: "resolved" }
+            : r,
+      ),
+    }));
+  },
+  reviewSuggestion: async (suggestionId, approve) => {
+    useLocal.setState((s) => {
+      const item = s.suggestions.find((x) => x.id === suggestionId);
+      if (!item || item.status !== "pending") return {};
+      const { type, days, title, description } = item;
+      return {
+        suggestions: s.suggestions.map((x) =>
+          x.id === suggestionId ? { ...x, status: approve ? "approved" : "rejected" } : x,
+        ),
+        challenges: approve
+          ? [...s.challenges, { id: item.id, type, days, title, description, joined: null }]
+          : s.challenges,
+      };
+    });
   },
 };
 

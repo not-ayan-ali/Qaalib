@@ -157,7 +157,8 @@
     "test": "Probar",
     "journal": "Diario",
     "progress": "Tu progreso",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "moderation": "Moderación"
   },
   "prayerTimes": {
     "title": "Horarios de oración",
@@ -471,6 +472,26 @@
     "errors": {
       "notConnected": "Preguntar aún no está conectado. Responderá cuando el servidor de Qaalib esté listo, inshaAllah.",
       "busy": "No se pudo responder ahora. Inténtalo en un momento."
+    }
+  },
+  "moderation": {
+    "title": "Moderación",
+    "adminsOnly": "Solo los administradores pueden verlo.",
+    "reports_one": "Denuncias {{count}}",
+    "reports_other": "Denuncias {{count}}",
+    "suggestions_one": "Sugerencias {{count}}",
+    "suggestions_other": "Sugerencias {{count}}",
+    "empty": "Nada que revisar.",
+    "dismiss": "Descartar",
+    "deletePost": "Eliminar publicación",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "status": {
+      "pending": "Pendiente",
+      "resolved": "Resuelto",
+      "dismissed": "Descartado",
+      "approved": "Aprobado",
+      "rejected": "Rechazado"
     }
   }
 }

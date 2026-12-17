@@ -157,7 +157,8 @@
     "test": "Tester",
     "journal": "Journal",
     "progress": "Vos progrès",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "moderation": "Modération"
   },
   "prayerTimes": {
     "title": "Horaires de prière",
@@ -471,6 +472,26 @@
     "errors": {
       "notConnected": "Demander n'est pas encore connecté. Il répondra quand le serveur de Qaalib sera prêt, inshaAllah.",
       "busy": "Impossible de répondre pour l'instant. Réessayez dans un moment."
+    }
+  },
+  "moderation": {
+    "title": "Modération",
+    "adminsOnly": "Réservé aux administrateurs.",
+    "reports_one": "Signalements {{count}}",
+    "reports_other": "Signalements {{count}}",
+    "suggestions_one": "Suggestions {{count}}",
+    "suggestions_other": "Suggestions {{count}}",
+    "empty": "Rien à examiner.",
+    "dismiss": "Ignorer",
+    "deletePost": "Supprimer le message",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "status": {
+      "pending": "En attente",
+      "resolved": "Traité",
+      "dismissed": "Ignoré",
+      "approved": "Approuvé",
+      "rejected": "Refusé"
     }
   }
 }

@@ -90,11 +90,23 @@ test("challenges: admin writes; members keep the restore one-way", async () => {
 });
 
 test("reports and suggestions: anyone files, only admins read", async () => {
-  const report = { reporterId: "bilal", postId: "p1", createdAt: serverTimestamp() };
+  const report = {
+    reporterId: "bilal",
+    reporterName: "Bilal",
+    postId: "p1",
+    postText: "Buy my mats",
+    createdAt: serverTimestamp(),
+    status: "pending",
+  };
   await assertSucceeds(setDoc(doc(as("bilal"), "reports/r1"), report));
   await assertFails(setDoc(doc(as("bilal"), "reports/r2"), { ...report, reporterId: "amina" }));
   await assertFails(getDoc(doc(as("bilal"), "reports/r1")));
   await assertSucceeds(getDoc(doc(as("mod", { admin: true }), "reports/r1")));
+  await assertFails(setDoc(doc(as("bilal"), "reports/r3"), { ...report, status: "resolved" }));
+  await assertFails(updateDoc(doc(as("bilal"), "reports/r1"), { status: "dismissed" }));
+  const mod = as("mod", { admin: true });
+  await assertFails(updateDoc(doc(mod, "reports/r1"), { postText: "edited" }));
+  await assertSucceeds(updateDoc(doc(mod, "reports/r1"), { status: "dismissed" }));
 
   const suggestion = {
     authorId: "bilal",
@@ -103,8 +115,11 @@ test("reports and suggestions: anyone files, only admins read", async () => {
     type: "quran",
     days: 30,
     createdAt: serverTimestamp(),
+    status: "pending",
   };
   await assertSucceeds(setDoc(doc(as("bilal"), "suggestions/s1"), suggestion));
+  await assertFails(updateDoc(doc(as("bilal"), "suggestions/s1"), { status: "approved" }));
+  await assertSucceeds(updateDoc(doc(mod, "suggestions/s1"), { status: "approved" }));
   await assertFails(setDoc(doc(as("bilal"), "suggestions/s2"), { ...suggestion, days: 365 }));
   await assertFails(setDoc(doc(as("bilal"), "suggestions/s3"), { ...suggestion, type: "x" }));
 });

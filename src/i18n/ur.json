@@ -157,7 +157,8 @@
     "test": "آزمائیں",
     "journal": "روزنامچہ",
     "progress": "آپ کی پیش رفت",
-    "settings": "ترتیبات"
+    "settings": "ترتیبات",
+    "moderation": "نگرانی"
   },
   "prayerTimes": {
     "title": "نماز کے اوقات",
@@ -471,6 +472,26 @@
     "errors": {
       "notConnected": "پوچھیں ابھی منسلک نہیں۔ قالب کا سرور تیار ہونے پر جواب دے گا، ان شاء اللہ۔",
       "busy": "ابھی جواب نہیں مل سکا۔ تھوڑی دیر بعد کوشش کریں۔"
+    }
+  },
+  "moderation": {
+    "title": "نگرانی",
+    "adminsOnly": "یہ صرف منتظمین کے لیے ہے۔",
+    "reports_one": "رپورٹس {{count}}",
+    "reports_other": "رپورٹس {{count}}",
+    "suggestions_one": "تجاویز {{count}}",
+    "suggestions_other": "تجاویز {{count}}",
+    "empty": "جائزے کے لیے کچھ نہیں۔",
+    "dismiss": "نظرانداز",
+    "deletePost": "پوسٹ حذف کریں",
+    "approve": "منظور",
+    "reject": "مسترد",
+    "status": {
+      "pending": "زیرِ التوا",
+      "resolved": "حل شدہ",
+      "dismissed": "نظرانداز",
+      "approved": "منظور شدہ",
+      "rejected": "مسترد"
     }
   }
 }

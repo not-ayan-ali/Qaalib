@@ -157,7 +157,8 @@
     "test": "পরীক্ষা",
     "journal": "জার্নাল",
     "progress": "আপনার অগ্রগতি",
-    "settings": "সেটিংস"
+    "settings": "সেটিংস",
+    "moderation": "মডারেশন"
   },
   "prayerTimes": {
     "title": "নামাজের সময়",
@@ -471,6 +472,26 @@
     "errors": {
       "notConnected": "জিজ্ঞাসা এখনো সংযুক্ত নয়। কালিবের সার্ভার প্রস্তুত হলে উত্তর দেবে, ইনশাআল্লাহ।",
       "busy": "এখন উত্তর দেওয়া গেল না। একটু পরে আবার চেষ্টা করুন।"
+    }
+  },
+  "moderation": {
+    "title": "মডারেশন",
+    "adminsOnly": "শুধু অ্যাডমিনরা এটি দেখতে পারেন।",
+    "reports_one": "রিপোর্ট {{count}}",
+    "reports_other": "রিপোর্ট {{count}}",
+    "suggestions_one": "প্রস্তাব {{count}}",
+    "suggestions_other": "প্রস্তাব {{count}}",
+    "empty": "পর্যালোচনার কিছু নেই।",
+    "dismiss": "উপেক্ষা",
+    "deletePost": "পোস্ট মুছুন",
+    "approve": "অনুমোদন",
+    "reject": "প্রত্যাখ্যান",
+    "status": {
+      "pending": "অপেক্ষমাণ",
+      "resolved": "সমাধান হয়েছে",
+      "dismissed": "উপেক্ষিত",
+      "approved": "অনুমোদিত",
+      "rejected": "প্রত্যাখ্যাত"
     }
   }
 }

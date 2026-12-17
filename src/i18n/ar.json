@@ -157,7 +157,8 @@
     "test": "تجربة",
     "journal": "اليوميات",
     "progress": "تقدّمك",
-    "settings": "الإعدادات"
+    "settings": "الإعدادات",
+    "moderation": "الإشراف"
   },
   "prayerTimes": {
     "title": "مواقيت الصلاة",
@@ -471,6 +472,26 @@
     "errors": {
       "notConnected": "خدمة اسأل غير متصلة بعد. ستجيب بعد إعداد خادم قالب إن شاء الله.",
       "busy": "تعذّرت الإجابة الآن. حاول بعد قليل."
+    }
+  },
+  "moderation": {
+    "title": "الإشراف",
+    "adminsOnly": "هذا للمشرفين فقط.",
+    "reports_one": "البلاغات {{count}}",
+    "reports_other": "البلاغات {{count}}",
+    "suggestions_one": "الاقتراحات {{count}}",
+    "suggestions_other": "الاقتراحات {{count}}",
+    "empty": "لا شيء للمراجعة.",
+    "dismiss": "تجاهل",
+    "deletePost": "حذف المنشور",
+    "approve": "اعتماد",
+    "reject": "رفض",
+    "status": {
+      "pending": "قيد الانتظار",
+      "resolved": "تمت المعالجة",
+      "dismissed": "مُتجاهَل",
+      "approved": "معتمد",
+      "rejected": "مرفوض"
     }
   }
 }
