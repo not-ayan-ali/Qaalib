@@ -1,12 +1,15 @@
 import "../global.css";
 
-import { LocaleProvider, Stack } from "expo-router";
+import * as Notifications from "expo-notifications";
+import { LocaleProvider, router, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { changeLanguage } from "i18next";
 import { useEffect } from "react";
-import { I18nManager } from "react-native";
+import { AppState, I18nManager } from "react-native";
+import { useShallow } from "zustand/react/shallow";
 
 import { applyLanguage } from "@/i18n";
+import { scheduleReminders } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
 
 const BACKGROUND = "#17130f";
@@ -17,6 +20,34 @@ changeLanguage(useStore.getState().language);
 export default function RootLayout() {
   const language = useStore((s) => s.language);
   useEffect(() => applyLanguage(language), [language]);
+
+  // Refill the week of reminders whenever anything they depend on changes.
+  const reminderInputs = useStore(
+    useShallow((s) => [s.notifications, s.coords, s.method, s.madhab, s.mutedPrayers, s.habits]),
+  );
+  useEffect(() => {
+    scheduleReminders().catch(() => {});
+  }, [language, ...reminderInputs]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Each time the app comes to the front: count yesterday's missed prayers and refill reminders.
+  useEffect(() => {
+    useStore.getState().catchUpQada(new Date());
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state !== "active") return;
+      useStore.getState().catchUpQada(new Date());
+      scheduleReminders().catch(() => {});
+    });
+    return () => sub.remove();
+  }, []);
+
+  // Tapping a prayer alarm opens the Adhan screen (also when the tap launched the app).
+  const response = Notifications.useLastNotificationResponse();
+  useEffect(() => {
+    const data = response?.notification.request.content.data;
+    if (typeof data?.prayer !== "string") return;
+    Notifications.clearLastNotificationResponse();
+    router.push({ pathname: "/adhan", params: { prayer: data.prayer, time: String(data.time) } });
+  }, [response]);
 
   return (
     <LocaleProvider direction={I18nManager.isRTL ? "rtl" : "ltr"}>
@@ -34,6 +65,14 @@ export default function RootLayout() {
         />
         <Stack.Screen
           name="intention"
+          options={{
+            presentation: "transparentModal",
+            animation: "fade",
+            contentStyle: { backgroundColor: "transparent" },
+          }}
+        />
+        <Stack.Screen
+          name="menu"
           options={{
             presentation: "transparentModal",
             animation: "fade",

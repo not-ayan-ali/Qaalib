@@ -74,7 +74,8 @@
     "dhuhr": "Dhuhr",
     "asr": "Asr",
     "maghrib": "Maghrib",
-    "isha": "Isha"
+    "isha": "Isha",
+    "sunrise": "Sunrise"
   },
   "today": {
     "nextPrayer": "Next prayer",
@@ -89,7 +90,10 @@
     "previousDay": "Previous day",
     "nextDay": "Next day",
     "noLocation": "Set your location to see prayer times",
-    "hijri": "{{day}} {{month}} {{year}} AH"
+    "hijri": "{{day}} {{month}} {{year}} AH",
+    "openMenu": "Open menu",
+    "bellOn": "{{prayer}} reminder on",
+    "bellOff": "{{prayer}} reminder off"
   },
   "categories": {
     "salah": "Salah",
@@ -140,5 +144,57 @@
     "reflect": "Reflect",
     "ummah": "Ummah",
     "ask": "Ask"
+  },
+  "menu": {
+    "close": "Close menu",
+    "guest": "Guest",
+    "today": "Today",
+    "prayerTimes": "Prayer times",
+    "qibla": "Qibla",
+    "qada": "Qada",
+    "adhan": "Adhan",
+    "test": "Test"
+  },
+  "prayerTimes": {
+    "title": "Prayer times",
+    "sync": "Sync",
+    "hijriNote": "Umm al-Qura. Local moon sighting may differ.",
+    "now": "Now",
+    "suhoor": "Suhoor ends",
+    "iftar": "Iftar",
+    "findQibla": "Find Qibla",
+    "year": "{{year}} AH"
+  },
+  "qibla": {
+    "label": "Qibla",
+    "turn": "Turn until the marker aligns",
+    "aligned": "Aligned",
+    "calibrate": "Calibrate by moving your phone in a figure-eight",
+    "noCompass": "This phone has no compass sensor.",
+    "degrees": "{{degrees}}°"
+  },
+  "qada": {
+    "title": "Qada",
+    "subtitle": "Prayers to make up",
+    "total": "Remaining in total",
+    "decrease": "Decrease {{prayer}}",
+    "increase": "Increase {{prayer}}",
+    "footer": "Missed prayers are added automatically each night",
+    "note_one": "One extra with each prayer clears this in a day.",
+    "note_other": "One extra with each prayer clears this in {{count}} days.",
+    "clear": "Nothing to make up. Alhamdulillah."
+  },
+  "adhan": {
+    "itIsTime": "It is time for",
+    "translation": "Come to prayer",
+    "prayed": "I've prayed",
+    "stop": "Stop Adhan",
+    "snooze": "Remind me in 10 minutes"
+  },
+  "reminders": {
+    "prayerChannel": "Prayer times",
+    "habitChannel": "Habit reminders",
+    "prayerTitle": "Time for {{prayer}}",
+    "habitBody": "A gentle reminder from Qaalib"
   }
 }

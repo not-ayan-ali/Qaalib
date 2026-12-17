@@ -26,3 +26,22 @@ export function streak(
   }
   return count;
 }
+
+/**
+ * Counts, per prayer, the finished days after `lastChecked` (a day key) up to yesterday
+ * on which the prayer was not ticked.
+ */
+export function missedPrayers(
+  lastChecked: string,
+  now: Date,
+  prayers: readonly string[],
+  doneOn: (key: string, prayer: string) => boolean,
+): Record<string, number> {
+  const counts = Object.fromEntries(prayers.map((p) => [p, 0]));
+  for (let i = 1; i <= 3660; i++) {
+    const key = dayKey(addDays(now, -i));
+    if (key <= lastChecked) break;
+    for (const p of prayers) if (!doneOn(key, p)) counts[p]++;
+  }
+  return counts;
+}

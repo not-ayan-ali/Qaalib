@@ -1,4 +1,3 @@
-import * as Notifications from "expo-notifications";
 import { router } from "expo-router";
 import { Bell, ChevronDown, MapPin } from "lucide-react-native";
 import { useState } from "react";
@@ -17,6 +16,7 @@ import {
 } from "@/components/ui";
 import { locate } from "@/lib/location";
 import { METHODS, type Method } from "@/lib/prayer";
+import { enableNotifications } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
 
 export default function KeepTime() {
@@ -26,17 +26,14 @@ export default function KeepTime() {
   const [methodsOpen, setMethodsOpen] = useState(false);
 
   const toggleLocation = async (on: boolean) => {
-    if (!on) return set({ coords: null });
+    if (!on) return set({ coords: null, place: null });
     const found = await locate().catch(() => null);
     setDenied(!found);
-    if (found) set({ coords: found });
+    if (found) set(found);
   };
 
-  const toggleNotifications = async (on: boolean) => {
-    if (!on) return set({ notifications: false });
-    const { granted } = await Notifications.requestPermissionsAsync();
-    set({ notifications: granted });
-  };
+  const toggleNotifications = (on: boolean) =>
+    on ? enableNotifications() : set({ notifications: false });
 
   const next = () => {
     set({ onboardingStep: 3 });

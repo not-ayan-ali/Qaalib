@@ -47,13 +47,22 @@
     "quote": "« Les actes les plus aimés sont les plus réguliers, même s'ils sont petits. »",
     "start": "Commencer ma journée",
     "items": {
-      "quran": { "name": "Lecture du Coran", "hint": "Quelques pages chaque jour" },
-      "dhikr": { "name": "Dhikr du matin et du soir", "hint": "Rappel paisible après Fajr et Asr" },
+      "quran": {
+        "name": "Lecture du Coran",
+        "hint": "Quelques pages chaque jour"
+      },
+      "dhikr": {
+        "name": "Dhikr du matin et du soir",
+        "hint": "Rappel paisible après Fajr et Asr"
+      },
       "kahf": {
         "name": "Sourate Al-Kahf le vendredi",
         "hint": "Une lumière d'un vendredi à l'autre"
       },
-      "tahajjud": { "name": "Tahajjud", "hint": "Prière de fin de nuit avant Fajr" },
+      "tahajjud": {
+        "name": "Tahajjud",
+        "hint": "Prière de fin de nuit avant Fajr"
+      },
       "fasts": {
         "name": "Jeûnes sunna du lundi et du jeudi",
         "hint": "Jeûne surérogatoire deux fois par semaine"
@@ -65,7 +74,8 @@
     "dhuhr": "Dhuhr",
     "asr": "Asr",
     "maghrib": "Maghrib",
-    "isha": "Isha"
+    "isha": "Isha",
+    "sunrise": "Lever du soleil"
   },
   "today": {
     "nextPrayer": "Prochaine prière",
@@ -80,10 +90,23 @@
     "previousDay": "Jour précédent",
     "nextDay": "Jour suivant",
     "noLocation": "Indique ta position pour voir les horaires de prière",
-    "hijri": "{{day}} {{month}} {{year}} AH"
+    "hijri": "{{day}} {{month}} {{year}} AH",
+    "openMenu": "Ouvrir le menu",
+    "bellOn": "Rappel de {{prayer}} activé",
+    "bellOff": "Rappel de {{prayer}} désactivé"
   },
-  "categories": { "salah": "Salah", "quran": "Coran", "dhikr": "Dhikr", "custom": "Autre" },
-  "categoryTags": { "salah": "Salah", "quran": "Récitation", "dhikr": "Dhikr", "custom": "Autre" },
+  "categories": {
+    "salah": "Salah",
+    "quran": "Coran",
+    "dhikr": "Dhikr",
+    "custom": "Autre"
+  },
+  "categoryTags": {
+    "salah": "Salah",
+    "quran": "Récitation",
+    "dhikr": "Dhikr",
+    "custom": "Autre"
+  },
   "hijriMonths": [
     "Mouharram",
     "Safar",
@@ -116,5 +139,62 @@
     "set": "Poser mon intention",
     "skip": "Passer aujourd'hui"
   },
-  "tabs": { "today": "Aujourd'hui", "reflect": "Méditer", "ummah": "Oumma", "ask": "Demander" }
+  "tabs": {
+    "today": "Aujourd'hui",
+    "reflect": "Méditer",
+    "ummah": "Oumma",
+    "ask": "Demander"
+  },
+  "menu": {
+    "close": "Fermer le menu",
+    "guest": "Invité",
+    "today": "Aujourd'hui",
+    "prayerTimes": "Horaires de prière",
+    "qibla": "Qibla",
+    "qada": "Qada",
+    "adhan": "Adhan",
+    "test": "Tester"
+  },
+  "prayerTimes": {
+    "title": "Horaires de prière",
+    "sync": "Actualiser",
+    "hijriNote": "Umm al-Qura. L'observation locale de la lune peut différer.",
+    "now": "Maintenant",
+    "suhoor": "Fin du suhoor",
+    "iftar": "Iftar",
+    "findQibla": "Trouver la Qibla",
+    "year": "{{year}} AH"
+  },
+  "qibla": {
+    "label": "Qibla",
+    "turn": "Tourne jusqu'à aligner le repère",
+    "aligned": "Aligné",
+    "calibrate": "Calibre en bougeant ton téléphone en forme de 8",
+    "noCompass": "Ce téléphone n'a pas de boussole.",
+    "degrees": "{{degrees}}°"
+  },
+  "qada": {
+    "title": "Qada",
+    "subtitle": "Prières à rattraper",
+    "total": "Restant au total",
+    "decrease": "Diminuer {{prayer}}",
+    "increase": "Augmenter {{prayer}}",
+    "footer": "Les prières manquées sont ajoutées automatiquement chaque nuit",
+    "note_one": "Une de plus avec chaque prière et c'est rattrapé en un jour.",
+    "note_other": "Une de plus avec chaque prière et c'est rattrapé en {{count}} jours.",
+    "clear": "Rien à rattraper. Alhamdulillah."
+  },
+  "adhan": {
+    "itIsTime": "C'est l'heure de",
+    "translation": "Venez à la prière",
+    "prayed": "J'ai prié",
+    "stop": "Arrêter l'adhan",
+    "snooze": "Me le rappeler dans 10 minutes"
+  },
+  "reminders": {
+    "prayerChannel": "Horaires de prière",
+    "habitChannel": "Rappels d'habitudes",
+    "prayerTitle": "C'est l'heure de {{prayer}}",
+    "habitBody": "Un doux rappel de Qaalib"
+  }
 }

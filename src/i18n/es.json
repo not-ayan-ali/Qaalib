@@ -13,7 +13,10 @@
     "guest": "Continuar como invitado",
     "terms": "Al continuar aceptas los Términos y la Política de privacidad"
   },
-  "language": { "title": "Elige tu idioma", "subtitle": "Puedes cambiarlo más tarde en Ajustes." },
+  "language": {
+    "title": "Elige tu idioma",
+    "subtitle": "Puedes cambiarlo más tarde en Ajustes."
+  },
   "keepTime": {
     "title": "Deja que Qaalib lleve el tiempo por ti",
     "locationTitle": "Horarios de oración donde estés",
@@ -44,13 +47,22 @@
     "quote": "«Las obras más amadas son las constantes, aunque sean pequeñas.»",
     "start": "Empezar mi día",
     "items": {
-      "quran": { "name": "Lectura del Corán", "hint": "Unas páginas cada día" },
+      "quran": {
+        "name": "Lectura del Corán",
+        "hint": "Unas páginas cada día"
+      },
       "dhikr": {
         "name": "Dhikr de la mañana y la tarde",
         "hint": "Recuerdo tranquilo después de Fajr y Asr"
       },
-      "kahf": { "name": "Sura Al-Kahf el viernes", "hint": "Luz semanal entre dos viernes" },
-      "tahajjud": { "name": "Tahajjud", "hint": "Oración nocturna antes de Fajr" },
+      "kahf": {
+        "name": "Sura Al-Kahf el viernes",
+        "hint": "Luz semanal entre dos viernes"
+      },
+      "tahajjud": {
+        "name": "Tahajjud",
+        "hint": "Oración nocturna antes de Fajr"
+      },
       "fasts": {
         "name": "Ayunos sunna, lunes y jueves",
         "hint": "Ayuno voluntario dos veces por semana"
@@ -62,7 +74,8 @@
     "dhuhr": "Dhuhr",
     "asr": "Asr",
     "maghrib": "Maghrib",
-    "isha": "Isha"
+    "isha": "Isha",
+    "sunrise": "Amanecer"
   },
   "today": {
     "nextPrayer": "Próxima oración",
@@ -77,10 +90,23 @@
     "previousDay": "Día anterior",
     "nextDay": "Día siguiente",
     "noLocation": "Indica tu ubicación para ver los horarios de oración",
-    "hijri": "{{day}} {{month}} {{year}} H"
+    "hijri": "{{day}} {{month}} {{year}} H",
+    "openMenu": "Abrir menú",
+    "bellOn": "Recordatorio de {{prayer}} activado",
+    "bellOff": "Recordatorio de {{prayer}} desactivado"
   },
-  "categories": { "salah": "Salah", "quran": "Corán", "dhikr": "Dhikr", "custom": "Otro" },
-  "categoryTags": { "salah": "Salah", "quran": "Recitación", "dhikr": "Dhikr", "custom": "Otro" },
+  "categories": {
+    "salah": "Salah",
+    "quran": "Corán",
+    "dhikr": "Dhikr",
+    "custom": "Otro"
+  },
+  "categoryTags": {
+    "salah": "Salah",
+    "quran": "Recitación",
+    "dhikr": "Dhikr",
+    "custom": "Otro"
+  },
   "hijriMonths": [
     "Muharram",
     "Safar",
@@ -113,5 +139,62 @@
     "set": "Fijar intención",
     "skip": "Omitir hoy"
   },
-  "tabs": { "today": "Hoy", "reflect": "Reflexión", "ummah": "Ummah", "ask": "Preguntar" }
+  "tabs": {
+    "today": "Hoy",
+    "reflect": "Reflexión",
+    "ummah": "Ummah",
+    "ask": "Preguntar"
+  },
+  "menu": {
+    "close": "Cerrar menú",
+    "guest": "Invitado",
+    "today": "Hoy",
+    "prayerTimes": "Horarios de oración",
+    "qibla": "Qibla",
+    "qada": "Qada",
+    "adhan": "Adhan",
+    "test": "Probar"
+  },
+  "prayerTimes": {
+    "title": "Horarios de oración",
+    "sync": "Actualizar",
+    "hijriNote": "Umm al-Qura. El avistamiento local de la luna puede variar.",
+    "now": "Ahora",
+    "suhoor": "Fin del suhur",
+    "iftar": "Iftar",
+    "findQibla": "Buscar la Qibla",
+    "year": "{{year}} H"
+  },
+  "qibla": {
+    "label": "Qibla",
+    "turn": "Gira hasta alinear la marca",
+    "aligned": "Alineado",
+    "calibrate": "Calibra moviendo el teléfono en forma de ocho",
+    "noCompass": "Este teléfono no tiene brújula.",
+    "degrees": "{{degrees}}°"
+  },
+  "qada": {
+    "title": "Qada",
+    "subtitle": "Oraciones por recuperar",
+    "total": "Restantes en total",
+    "decrease": "Restar {{prayer}}",
+    "increase": "Sumar {{prayer}}",
+    "footer": "Las oraciones perdidas se añaden automáticamente cada noche",
+    "note_one": "Una extra con cada oración y lo recuperas en un día.",
+    "note_other": "Una extra con cada oración y lo recuperas en {{count}} días.",
+    "clear": "Nada que recuperar. Alhamdulillah."
+  },
+  "adhan": {
+    "itIsTime": "Es la hora de",
+    "translation": "Venid a la oración",
+    "prayed": "Ya he rezado",
+    "stop": "Detener el adhan",
+    "snooze": "Recordármelo en 10 minutos"
+  },
+  "reminders": {
+    "prayerChannel": "Horarios de oración",
+    "habitChannel": "Recordatorios de hábitos",
+    "prayerTitle": "Es la hora de {{prayer}}",
+    "habitBody": "Un recordatorio suave de Qaalib"
+  }
 }

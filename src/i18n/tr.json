@@ -47,10 +47,22 @@
     "quote": "\"Amellerin en sevimlisi, az da olsa devamlı olanıdır.\"",
     "start": "Günüme başla",
     "items": {
-      "quran": { "name": "Kur'an okumak", "hint": "Her gün birkaç sayfa" },
-      "dhikr": { "name": "Sabah ve akşam zikri", "hint": "Sabah ve ikindiden sonra sessiz zikir" },
-      "kahf": { "name": "Cuma günü Kehf Suresi", "hint": "İki Cuma arası bir nur" },
-      "tahajjud": { "name": "Teheccüd", "hint": "Sabahtan önce gece namazı" },
+      "quran": {
+        "name": "Kur'an okumak",
+        "hint": "Her gün birkaç sayfa"
+      },
+      "dhikr": {
+        "name": "Sabah ve akşam zikri",
+        "hint": "Sabah ve ikindiden sonra sessiz zikir"
+      },
+      "kahf": {
+        "name": "Cuma günü Kehf Suresi",
+        "hint": "İki Cuma arası bir nur"
+      },
+      "tahajjud": {
+        "name": "Teheccüd",
+        "hint": "Sabahtan önce gece namazı"
+      },
       "fasts": {
         "name": "Pazartesi ve perşembe sünnet orucu",
         "hint": "Haftada iki gün nafile oruç"
@@ -62,7 +74,8 @@
     "dhuhr": "Öğle",
     "asr": "İkindi",
     "maghrib": "Akşam",
-    "isha": "Yatsı"
+    "isha": "Yatsı",
+    "sunrise": "Güneş"
   },
   "today": {
     "nextPrayer": "Sıradaki namaz",
@@ -77,10 +90,23 @@
     "previousDay": "Önceki gün",
     "nextDay": "Sonraki gün",
     "noLocation": "Namaz vakitlerini görmek için konumunu ayarla",
-    "hijri": "{{day}} {{month}} {{year}} H"
+    "hijri": "{{day}} {{month}} {{year}} H",
+    "openMenu": "Menüyü aç",
+    "bellOn": "{{prayer}} hatırlatıcısı açık",
+    "bellOff": "{{prayer}} hatırlatıcısı kapalı"
   },
-  "categories": { "salah": "Namaz", "quran": "Kur'an", "dhikr": "Zikir", "custom": "Diğer" },
-  "categoryTags": { "salah": "Namaz", "quran": "Tilavet", "dhikr": "Zikir", "custom": "Diğer" },
+  "categories": {
+    "salah": "Namaz",
+    "quran": "Kur'an",
+    "dhikr": "Zikir",
+    "custom": "Diğer"
+  },
+  "categoryTags": {
+    "salah": "Namaz",
+    "quran": "Tilavet",
+    "dhikr": "Zikir",
+    "custom": "Diğer"
+  },
   "hijriMonths": [
     "Muharrem",
     "Safer",
@@ -113,5 +139,62 @@
     "set": "Niyet et",
     "skip": "Bugün geç"
   },
-  "tabs": { "today": "Bugün", "reflect": "Tefekkür", "ummah": "Ümmet", "ask": "Sor" }
+  "tabs": {
+    "today": "Bugün",
+    "reflect": "Tefekkür",
+    "ummah": "Ümmet",
+    "ask": "Sor"
+  },
+  "menu": {
+    "close": "Menüyü kapat",
+    "guest": "Misafir",
+    "today": "Bugün",
+    "prayerTimes": "Namaz vakitleri",
+    "qibla": "Kıble",
+    "qada": "Kaza",
+    "adhan": "Ezan",
+    "test": "Dene"
+  },
+  "prayerTimes": {
+    "title": "Namaz vakitleri",
+    "sync": "Güncelle",
+    "hijriNote": "Ümmü'l-Kurâ. Yerel hilal gözlemi farklı olabilir.",
+    "now": "Şimdi",
+    "suhoor": "İmsak",
+    "iftar": "İftar",
+    "findQibla": "Kıbleyi bul",
+    "year": "{{year}} H"
+  },
+  "qibla": {
+    "label": "Kıble",
+    "turn": "İşaret hizalanana kadar dön",
+    "aligned": "Hizalandı",
+    "calibrate": "Telefonunu 8 çizerek kalibre et",
+    "noCompass": "Bu telefonda pusula sensörü yok.",
+    "degrees": "{{degrees}}°"
+  },
+  "qada": {
+    "title": "Kaza",
+    "subtitle": "Kılınacak kaza namazları",
+    "total": "Toplam kalan",
+    "decrease": "{{prayer}} azalt",
+    "increase": "{{prayer}} artır",
+    "footer": "Kaçırılan namazlar her gece otomatik eklenir",
+    "note_one": "Her namazla bir kaza kılarsan bir günde biter.",
+    "note_other": "Her namazla bir kaza kılarsan {{count}} günde biter.",
+    "clear": "Kaza borcu yok. Elhamdülillah."
+  },
+  "adhan": {
+    "itIsTime": "Vakit geldi",
+    "translation": "Haydi namaza",
+    "prayed": "Kıldım",
+    "stop": "Ezanı durdur",
+    "snooze": "10 dakika sonra hatırlat"
+  },
+  "reminders": {
+    "prayerChannel": "Namaz vakitleri",
+    "habitChannel": "Alışkanlık hatırlatıcıları",
+    "prayerTitle": "{{prayer}} vakti",
+    "habitBody": "Qaalib'den nazik bir hatırlatma"
+  }
 }

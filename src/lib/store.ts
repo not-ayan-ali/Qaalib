@@ -3,7 +3,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { deviceLanguage } from "../i18n";
-import type { Coords, Madhab, Method } from "./prayer";
+import { addDays, dayKey, missedPrayers } from "./days";
+import { type Coords, type Madhab, type Method, PRAYERS } from "./prayer";
 
 export type Category = "salah" | "quran" | "dhikr" | "custom";
 export type Habit = {
@@ -31,15 +32,24 @@ type State = {
   onboardingStep: number;
   language: string;
   coords: Coords | null;
+  /** City name for the Prayer times header, when the phone could look it up. */
+  place: string | null;
   notifications: boolean;
+  /** Prayers whose reminder the user turned off with the bell on Today. */
+  mutedPrayers: string[];
   method: Method;
   madhab: Madhab;
   habits: Habit[];
   days: Record<string, DayRecord>;
+  qada: Record<string, number>;
+  /** Last day already counted into the Qada ledger. */
+  qadaCheckedThrough: string | null;
   set: (patch: Partial<State>) => void;
   toggleDone: (day: string, id: string) => void;
   updateDay: (day: string, patch: Partial<DayRecord>) => void;
   addHabit: (habit: Habit) => void;
+  /** Adds the prayers left unticked on each finished day since the last check. */
+  catchUpQada: (now: Date) => void;
 };
 
 // Synchronous storage, so the store is ready on the first render with no loading state.
@@ -57,11 +67,15 @@ export const useStore = create<State>()(
       onboardingStep: 0,
       language: deviceLanguage(),
       coords: null,
+      place: null,
       notifications: false,
+      mutedPrayers: [],
       method: "mwl",
       madhab: "shafi",
       habits: PRESET_PRACTICES.slice(0, 2),
       days: {},
+      qada: { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
+      qadaCheckedThrough: null,
       set: (patch) => set(patch),
       toggleDone: (day, id) =>
         set((s) => {
@@ -76,6 +90,23 @@ export const useStore = create<State>()(
           days: { ...s.days, [day]: { ...(s.days[day] ?? { done: [] }), ...patch } },
         })),
       addHabit: (habit) => set((s) => ({ habits: [...s.habits, habit] })),
+      catchUpQada: (now) =>
+        set((s) => {
+          if (s.onboardingStep < 4) return {}; // the ledger starts once the user has set up the app
+          const yesterday = dayKey(addDays(now, -1));
+          // First run: start counting from today, never backfill days before the app was used.
+          if (!s.qadaCheckedThrough) return { qadaCheckedThrough: yesterday };
+          if (yesterday <= s.qadaCheckedThrough) return {}; // already counted (or the clock moved back)
+          const missed = missedPrayers(
+            s.qadaCheckedThrough,
+            now,
+            PRAYERS,
+            (k, p) => !!s.days[k]?.done.includes(p),
+          );
+          const qada = { ...s.qada };
+          for (const p of PRAYERS) qada[p] = (qada[p] ?? 0) + missed[p];
+          return { qada, qadaCheckedThrough: yesterday };
+        }),
     }),
     { name: "qaalib", storage: createJSONStorage(() => syncStorage) },
   ),

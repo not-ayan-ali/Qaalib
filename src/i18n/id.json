@@ -47,11 +47,26 @@
     "quote": "\"Amalan yang paling dicintai adalah yang terus-menerus, meskipun sedikit.\"",
     "start": "Mulai hariku",
     "items": {
-      "quran": { "name": "Membaca Al-Qur'an", "hint": "Beberapa halaman setiap hari" },
-      "dhikr": { "name": "Zikir pagi dan petang", "hint": "Zikir tenang setelah Subuh dan Asar" },
-      "kahf": { "name": "Surah Al-Kahfi di hari Jumat", "hint": "Cahaya di antara dua Jumat" },
-      "tahajjud": { "name": "Tahajud", "hint": "Salat malam sebelum Subuh" },
-      "fasts": { "name": "Puasa sunah Senin dan Kamis", "hint": "Puasa sunah dua kali seminggu" }
+      "quran": {
+        "name": "Membaca Al-Qur'an",
+        "hint": "Beberapa halaman setiap hari"
+      },
+      "dhikr": {
+        "name": "Zikir pagi dan petang",
+        "hint": "Zikir tenang setelah Subuh dan Asar"
+      },
+      "kahf": {
+        "name": "Surah Al-Kahfi di hari Jumat",
+        "hint": "Cahaya di antara dua Jumat"
+      },
+      "tahajjud": {
+        "name": "Tahajud",
+        "hint": "Salat malam sebelum Subuh"
+      },
+      "fasts": {
+        "name": "Puasa sunah Senin dan Kamis",
+        "hint": "Puasa sunah dua kali seminggu"
+      }
     }
   },
   "prayers": {
@@ -59,7 +74,8 @@
     "dhuhr": "Zuhur",
     "asr": "Asar",
     "maghrib": "Magrib",
-    "isha": "Isya"
+    "isha": "Isya",
+    "sunrise": "Terbit"
   },
   "today": {
     "nextPrayer": "Salat berikutnya",
@@ -74,10 +90,23 @@
     "previousDay": "Hari sebelumnya",
     "nextDay": "Hari berikutnya",
     "noLocation": "Atur lokasimu untuk melihat jadwal salat",
-    "hijri": "{{day}} {{month}} {{year}} H"
+    "hijri": "{{day}} {{month}} {{year}} H",
+    "openMenu": "Buka menu",
+    "bellOn": "Pengingat {{prayer}} aktif",
+    "bellOff": "Pengingat {{prayer}} nonaktif"
   },
-  "categories": { "salah": "Salat", "quran": "Al-Qur'an", "dhikr": "Zikir", "custom": "Lainnya" },
-  "categoryTags": { "salah": "Salat", "quran": "Tilawah", "dhikr": "Zikir", "custom": "Lainnya" },
+  "categories": {
+    "salah": "Salat",
+    "quran": "Al-Qur'an",
+    "dhikr": "Zikir",
+    "custom": "Lainnya"
+  },
+  "categoryTags": {
+    "salah": "Salat",
+    "quran": "Tilawah",
+    "dhikr": "Zikir",
+    "custom": "Lainnya"
+  },
   "hijriMonths": [
     "Muharram",
     "Safar",
@@ -110,5 +139,62 @@
     "set": "Tetapkan niat",
     "skip": "Lewati hari ini"
   },
-  "tabs": { "today": "Hari ini", "reflect": "Renungan", "ummah": "Umat", "ask": "Tanya" }
+  "tabs": {
+    "today": "Hari ini",
+    "reflect": "Renungan",
+    "ummah": "Umat",
+    "ask": "Tanya"
+  },
+  "menu": {
+    "close": "Tutup menu",
+    "guest": "Tamu",
+    "today": "Hari ini",
+    "prayerTimes": "Jadwal salat",
+    "qibla": "Kiblat",
+    "qada": "Qada",
+    "adhan": "Azan",
+    "test": "Uji"
+  },
+  "prayerTimes": {
+    "title": "Jadwal salat",
+    "sync": "Perbarui",
+    "hijriNote": "Umm al-Qura. Rukyat hilal setempat bisa berbeda.",
+    "now": "Sekarang",
+    "suhoor": "Akhir sahur",
+    "iftar": "Berbuka",
+    "findQibla": "Cari kiblat",
+    "year": "{{year}} H"
+  },
+  "qibla": {
+    "label": "Kiblat",
+    "turn": "Putar sampai penanda sejajar",
+    "aligned": "Sejajar",
+    "calibrate": "Kalibrasi dengan menggerakkan ponsel membentuk angka delapan",
+    "noCompass": "Ponsel ini tidak punya sensor kompas.",
+    "degrees": "{{degrees}}°"
+  },
+  "qada": {
+    "title": "Qada",
+    "subtitle": "Salat yang perlu diganti",
+    "total": "Sisa keseluruhan",
+    "decrease": "Kurangi {{prayer}}",
+    "increase": "Tambah {{prayer}}",
+    "footer": "Salat yang terlewat ditambahkan otomatis setiap malam",
+    "note_one": "Satu tambahan di tiap salat, selesai dalam sehari.",
+    "note_other": "Satu tambahan di tiap salat, selesai dalam {{count}} hari.",
+    "clear": "Tidak ada yang perlu diganti. Alhamdulillah."
+  },
+  "adhan": {
+    "itIsTime": "Sudah waktunya",
+    "translation": "Marilah salat",
+    "prayed": "Saya sudah salat",
+    "stop": "Hentikan azan",
+    "snooze": "Ingatkan 10 menit lagi"
+  },
+  "reminders": {
+    "prayerChannel": "Jadwal salat",
+    "habitChannel": "Pengingat kebiasaan",
+    "prayerTitle": "Waktunya {{prayer}}",
+    "habitBody": "Pengingat lembut dari Qaalib"
+  }
 }

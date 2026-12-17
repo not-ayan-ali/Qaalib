@@ -57,6 +57,27 @@ export function PrimaryButton({
   );
 }
 
+export function OutlineButton({
+  label,
+  onPress,
+  icon,
+}: {
+  label: string;
+  onPress: () => void;
+  icon?: ReactNode;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      className="border-outline active:bg-surface-container min-h-12 w-full flex-row items-center justify-center gap-2.5 rounded border px-5 py-3"
+    >
+      {icon}
+      <Text className="font-label text-body-md text-on-surface">{label}</Text>
+    </Pressable>
+  );
+}
+
 export function TextButton({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <Pressable

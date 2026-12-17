@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Bell, ChevronLeft, ChevronRight } from "lucide-react-native";
+import { Bell, BellOff, ChevronLeft, ChevronRight, Menu } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -29,7 +29,7 @@ export default function Today() {
   const insets = useSafeAreaInsets();
   const now = useNow();
   const [offset, setOffset] = useState(0); // days from today being viewed
-  const { coords, method, madhab, habits, days, toggleDone, set } = useStore();
+  const { coords, method, madhab, habits, days, mutedPrayers, toggleDone, set } = useStore();
 
   const date = addDays(now, offset);
   const key = dayKey(date);
@@ -62,9 +62,19 @@ export default function Today() {
       contentContainerStyle={{ paddingTop: insets.top + 32, paddingBottom: insets.bottom + 112 }}
     >
       <View className="gap-1 px-6 pb-6">
-        <Text className="font-note text-note-sm text-primary-container">
-          {date.toLocaleDateString(locale, { weekday: "long" })}
-        </Text>
+        <View className="flex-row items-center justify-between gap-4">
+          <Text className="font-note text-note-sm text-primary-container">
+            {date.toLocaleDateString(locale, { weekday: "long" })}
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("today.openMenu")}
+            onPress={() => router.push("/menu")}
+            className="h-10 w-10 items-center justify-center rounded"
+          >
+            <Menu size={20} strokeWidth={1.5} color={colors.onSurfaceVariant} />
+          </Pressable>
+        </View>
         <View className="flex-row items-center gap-2">
           <Pressable
             accessibilityRole="button"
@@ -120,7 +130,7 @@ export default function Today() {
               accessibilityRole="button"
               onPress={async () => {
                 const found = await locate().catch(() => null);
-                if (found) set({ coords: found });
+                if (found) set(found);
               }}
               className="flex-1"
             >
@@ -135,6 +145,7 @@ export default function Today() {
           {PRAYERS.map((p, i) => {
             const checked = isDone(p);
             const active = key === todayKey && next?.name === p && !checked;
+            const muted = mutedPrayers.includes(p);
             const count = streak((k) => !!days[k]?.done.includes(p), date);
             return (
               <View
@@ -168,11 +179,31 @@ export default function Today() {
                   >
                     {times ? formatTime(times[p]) : "--:--"}
                   </Text>
-                  <Bell
-                    size={16}
-                    strokeWidth={1.5}
-                    color={active ? colors.primaryContainer : colors.onSurfaceVariant}
-                  />
+                  <Pressable
+                    accessibilityRole="switch"
+                    accessibilityLabel={t(muted ? "today.bellOff" : "today.bellOn", {
+                      prayer: t(`prayers.${p}`),
+                    })}
+                    accessibilityState={{ checked: !muted }}
+                    hitSlop={12}
+                    onPress={() =>
+                      set({
+                        mutedPrayers: muted
+                          ? mutedPrayers.filter((m) => m !== p)
+                          : [...mutedPrayers, p],
+                      })
+                    }
+                  >
+                    {muted ? (
+                      <BellOff size={16} strokeWidth={1.5} color={colors.onSurfaceVariant} />
+                    ) : (
+                      <Bell
+                        size={16}
+                        strokeWidth={1.5}
+                        color={active ? colors.primaryContainer : colors.onSurfaceVariant}
+                      />
+                    )}
+                  </Pressable>
                 </View>
               </View>
             );

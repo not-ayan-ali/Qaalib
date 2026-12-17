@@ -1,4 +1,4 @@
-import { CalculationMethod, Coordinates, PrayerTimes } from "adhan";
+import { CalculationMethod, Coordinates, PrayerTimes, Qibla } from "adhan";
 
 import { addDays } from "./days";
 
@@ -33,3 +33,6 @@ export function nextPrayer(now: Date, coords: Coords, method: Method, madhab: Ma
 export function formatTime(date: Date): string {
   return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
 }
+
+/** Bearing to the Kaaba in degrees from true north. */
+export const qiblaBearing = (c: Coords) => Qibla(new Coordinates(c.latitude, c.longitude));

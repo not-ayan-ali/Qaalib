@@ -1,7 +1,7 @@
 // Self-check for the date logic. Run: npm run check:logic (Node 23+ runs the .ts files directly).
 import assert from "node:assert/strict";
 
-import { addDays, dayKey, streak } from "../src/lib/days.ts";
+import { addDays, dayKey, missedPrayers, streak } from "../src/lib/days.ts";
 import { tabularHijri, toHijri } from "../src/lib/hijri.ts";
 
 const d = new Date(2026, 11, 16, 12);
@@ -40,6 +40,15 @@ const fridays = new Set(["2026-12-04", "2026-12-11"]);
 assert.equal(
   streak((k) => fridays.has(k), d, [5]),
   2,
+);
+
+// Qada: unticked prayers on finished days after the last check are counted; today is not.
+const ticked = new Set(["2026-12-15:fajr", "2026-12-15:isha"]);
+const missed = missedPrayers("2026-12-13", d, ["fajr", "isha"], (k, p) => ticked.has(`${k}:${p}`));
+assert.deepEqual(missed, { fajr: 1, isha: 1 }); // 14th missed both, 15th prayed both
+assert.deepEqual(
+  missedPrayers("2026-12-15", d, ["fajr"], () => false),
+  { fajr: 0 },
 );
 
 console.log("logic checks passed");
