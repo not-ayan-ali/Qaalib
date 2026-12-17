@@ -334,7 +334,17 @@
     "commentCount_one": "{{count}} yorum",
     "commentCount_other": "{{count}} yorum",
     "comments_one": "{{count}} yorum",
-    "comments_other": "{{count}} yorum"
+    "comments_other": "{{count}} yorum",
+    "more": "Diğer seçenekler",
+    "deleteTitle": "Bu gönderi silinsin mi?",
+    "deleteBody": "Yorumlarıyla birlikte kaldırılacak.",
+    "delete": "Sil",
+    "reportTitle": "Bu gönderi bildirilsin mi?",
+    "reportBody": "Moderatörler inceleyecek ve gönderi akışından gizlenecek.",
+    "report": "Bildir",
+    "filter": "Akışı filtrele",
+    "filterAll": "Tüm gönderiler",
+    "filterMine": "Gönderilerin"
   },
   "adab": {
     "title": "Paylaşmadan önce",
@@ -359,5 +369,72 @@
         "body": "Kimseyle alay etmeyin, kimseyi utandırmayın veya hedef almayın."
       }
     }
+  },
+  "challenges": {
+    "title": "Görevler",
+    "kind": "{{type}} görevi",
+    "days_one": "{{count}} gün",
+    "days_other": "{{count}} gün",
+    "daysJoined_one": "{{count}} gün · {{joined}} katıldı",
+    "daysJoined_other": "{{count}} gün · {{joined}} katıldı",
+    "join": "Katıl",
+    "joined": "Katıldın",
+    "suggest": "Görev öner",
+    "markDone": "Bugünü tamamla",
+    "doneToday": "Bugün tamamlandı",
+    "restore": "Dünkü seriyi geri getir",
+    "restoreOnce": "Bir kez kullanılabilir",
+    "restoreUsed": "Zaten kullanıldı",
+    "restoreNone": "Geri getirilecek gün yok",
+    "ended": "Bu görev sona erdi.",
+    "seeSummary": "Özetini gör",
+    "progress": "{{days}} günün {{done}}. günü",
+    "streak_one": "{{count}} günlük seri",
+    "streak_other": "{{count}} günlük seri",
+    "hadithSoon": "Bugünün hadisi yakında burada olacak, inşallah.",
+    "share": "İlerlemeni Ümmetle paylaş",
+    "shared": "Ümmetle paylaşıldı",
+    "shareText": "{{title}}: {{days}} günün {{done}}. günü, elhamdülillah.",
+    "completeTitle": "Görev tamamlandı",
+    "completeDays_one": "{{count}} gün, elhamdülillah",
+    "completeDays_other": "{{count}} gün, elhamdülillah",
+    "completeBody": "{{title}} görevini bitirdin. Allah devamlı amelleri sever.",
+    "statDays": "Gün",
+    "statBest": "En iyi seri",
+    "statOthers": "Katılan diğerleri",
+    "shareComplete": "Ümmetle paylaş",
+    "completeShare": "{{title}} görevini ({{days}} gün) tamamladım, elhamdülillah.",
+    "findAnother": "Başka bir görev bul",
+    "types": {
+      "quran": "Kuran",
+      "hadith": "Hadis",
+      "dhikr": "Zikir",
+      "custom": "Özel"
+    },
+    "items": {
+      "juz-amma": {
+        "title": "Amme cüzünü ezberle",
+        "description": "Kuran'ın son cüzünü her gün biraz öğren."
+      },
+      "hadith-40": {
+        "title": "40 Gün, 40 Hadis",
+        "description": "Her gün bir hadis oku ve üzerinde düşün."
+      },
+      "adhkar": {
+        "title": "Sabah ve Akşam",
+        "description": "Her gün sabah ve akşam zikirlerini oku."
+      }
+    }
+  },
+  "suggest": {
+    "title": "Başlık",
+    "titlePlaceholder": "ör. Her cuma Kehf suresini okumak",
+    "description": "Açıklama",
+    "descriptionPlaceholder": "Günlük düzeni ve bu ibadeti anlamlı kılan şeyi paylaş.",
+    "type": "Tür",
+    "duration": "Süre",
+    "review": "Öneriler yayına girmeden önce incelenir.",
+    "submit": "İncelemeye gönder",
+    "thanks": "Teşekkürler"
   }
 }

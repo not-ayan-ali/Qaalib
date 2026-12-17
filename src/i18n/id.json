@@ -334,7 +334,17 @@
     "commentCount_one": "{{count}} komentar",
     "commentCount_other": "{{count}} komentar",
     "comments_one": "{{count}} komentar",
-    "comments_other": "{{count}} komentar"
+    "comments_other": "{{count}} komentar",
+    "more": "Opsi lain",
+    "deleteTitle": "Hapus postingan ini?",
+    "deleteBody": "Postingan akan dihapus beserta komentarnya.",
+    "delete": "Hapus",
+    "reportTitle": "Laporkan postingan ini?",
+    "reportBody": "Moderator akan meninjaunya, dan postingan disembunyikan dari feed Anda.",
+    "report": "Laporkan",
+    "filter": "Filter feed",
+    "filterAll": "Semua postingan",
+    "filterMine": "Postingan Anda"
   },
   "adab": {
     "title": "Sebelum memposting",
@@ -359,5 +369,72 @@
         "body": "Jangan pernah mengejek, mempermalukan, atau menyerang siapa pun."
       }
     }
+  },
+  "challenges": {
+    "title": "Tantangan",
+    "kind": "Tantangan {{type}}",
+    "days_one": "{{count}} hari",
+    "days_other": "{{count}} hari",
+    "daysJoined_one": "{{count}} hari · {{joined}} bergabung",
+    "daysJoined_other": "{{count}} hari · {{joined}} bergabung",
+    "join": "Gabung",
+    "joined": "Bergabung",
+    "suggest": "Usulkan tantangan",
+    "markDone": "Tandai hari ini selesai",
+    "doneToday": "Selesai hari ini",
+    "restore": "Pulihkan runtunan kemarin",
+    "restoreOnce": "Tersedia sekali",
+    "restoreUsed": "Sudah dipakai",
+    "restoreNone": "Tidak ada yang dipulihkan",
+    "ended": "Tantangan ini sudah berakhir.",
+    "seeSummary": "Lihat ringkasan",
+    "progress": "{{done}} dari {{days}} hari",
+    "streak_one": "Runtunan {{count}} hari",
+    "streak_other": "Runtunan {{count}} hari",
+    "hadithSoon": "Hadis hari ini akan segera tampil di sini, insyaAllah.",
+    "share": "Bagikan kemajuan ke Ummah",
+    "shared": "Sudah dibagikan ke Ummah",
+    "shareText": "Hari {{done}} dari {{days}} dalam {{title}}, alhamdulillah.",
+    "completeTitle": "Tantangan selesai",
+    "completeDays_one": "{{count}} hari, alhamdulillah",
+    "completeDays_other": "{{count}} hari, alhamdulillah",
+    "completeBody": "Anda menyelesaikan {{title}}. Amalan yang konsisten dicintai Allah.",
+    "statDays": "Hari",
+    "statBest": "Runtunan terbaik",
+    "statOthers": "Lainnya bergabung",
+    "shareComplete": "Bagikan ke Ummah",
+    "completeShare": "Saya menyelesaikan {{title}} ({{days}} hari), alhamdulillah.",
+    "findAnother": "Cari tantangan lain",
+    "types": {
+      "quran": "Al-Qur'an",
+      "hadith": "Hadis",
+      "dhikr": "Zikir",
+      "custom": "Kustom"
+    },
+    "items": {
+      "juz-amma": {
+        "title": "Hafalan Juz Amma",
+        "description": "Pelajari juz terakhir Al-Qur'an sedikit demi sedikit setiap hari."
+      },
+      "hadith-40": {
+        "title": "40 Hari, 40 Hadis",
+        "description": "Baca dan renungkan satu hadis setiap hari."
+      },
+      "adhkar": {
+        "title": "Pagi & Petang",
+        "description": "Baca zikir pagi dan petang setiap hari."
+      }
+    }
+  },
+  "suggest": {
+    "title": "Judul",
+    "titlePlaceholder": "mis. Membaca Surah Al-Kahf setiap Jumat",
+    "description": "Deskripsi",
+    "descriptionPlaceholder": "Ceritakan ritme harian dan apa yang membuat amalan ini bermakna.",
+    "type": "Jenis",
+    "duration": "Durasi",
+    "review": "Usulan ditinjau sebelum tayang.",
+    "submit": "Kirim untuk ditinjau",
+    "thanks": "Terima kasih"
   }
 }

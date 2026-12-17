@@ -1,6 +1,6 @@
-import { Heart, MessageCircle } from "lucide-react-native";
+import { Ellipsis, Heart, MessageCircle } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
-import { Pressable, Text, View } from "react-native";
+import { Alert, Pressable, Text, View } from "react-native";
 
 import { colors, useNow } from "@/components/ui";
 import { age } from "@/lib/days";
@@ -42,8 +42,34 @@ export function useAge() {
 }
 
 /** Author line, text, and like and comment counts. Used by the feed and the Post screen. */
-export function PostBody({ post, onComments }: { post: Post; onComments?: () => void }) {
+export function PostBody({
+  post,
+  onComments,
+  onDeleted,
+}: {
+  post: Post;
+  onComments?: () => void;
+  onDeleted?: () => void;
+}) {
   const { t } = useTranslation();
+  const mine = post.authorId === ummah.me();
+  // Your own post can be deleted; anyone else's can be reported.
+  const menu = () =>
+    Alert.alert(
+      t(mine ? "ummah.deleteTitle" : "ummah.reportTitle"),
+      t(mine ? "ummah.deleteBody" : "ummah.reportBody"),
+      [
+        { text: t("settings.cancel"), style: "cancel" },
+        {
+          text: t(mine ? "ummah.delete" : "ummah.report"),
+          style: "destructive",
+          onPress: async () => {
+            await (mine ? ummah.deletePost(post.id) : ummah.reportPost(post.id));
+            onDeleted?.();
+          },
+        },
+      ],
+    );
   const ago = useAge();
   const name = post.authorName || t("menu.guest");
   return (
@@ -87,6 +113,15 @@ export function PostBody({ post, onComments }: { post: Post; onComments?: () => 
         >
           <MessageCircle size={16} strokeWidth={1.5} color={colors.onSurfaceVariant} />
           <Text className="font-body text-body-md text-on-surface-variant">{post.comments}</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t("ummah.more")}
+          hitSlop={8}
+          onPress={menu}
+          className="ml-auto h-8 w-8 items-center justify-center rounded"
+        >
+          <Ellipsis size={16} strokeWidth={1.5} color={colors.onSurfaceVariant} />
         </Pressable>
       </View>
     </View>

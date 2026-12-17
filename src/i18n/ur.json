@@ -334,7 +334,17 @@
     "commentCount_one": "{{count}} تبصرہ",
     "commentCount_other": "{{count}} تبصرے",
     "comments_one": "{{count}} تبصرہ",
-    "comments_other": "{{count}} تبصرے"
+    "comments_other": "{{count}} تبصرے",
+    "more": "مزید اختیارات",
+    "deleteTitle": "یہ پوسٹ حذف کریں؟",
+    "deleteBody": "یہ اپنے تبصروں سمیت ہٹا دی جائے گی۔",
+    "delete": "حذف کریں",
+    "reportTitle": "اس پوسٹ کی رپورٹ کریں؟",
+    "reportBody": "منتظمین اس کا جائزہ لیں گے، اور یہ آپ کی فیڈ سے چھپ جائے گی۔",
+    "report": "رپورٹ",
+    "filter": "فیڈ فلٹر کریں",
+    "filterAll": "تمام پوسٹس",
+    "filterMine": "آپ کی پوسٹس"
   },
   "adab": {
     "title": "پوسٹ کرنے سے پہلے",
@@ -359,5 +369,72 @@
         "body": "کبھی کسی کا مذاق نہ اڑائیں، شرمندہ نہ کریں، نشانہ نہ بنائیں۔"
       }
     }
+  },
+  "challenges": {
+    "title": "چیلنج",
+    "kind": "{{type}} چیلنج",
+    "days_one": "{{count}} دن",
+    "days_other": "{{count}} دن",
+    "daysJoined_one": "{{count}} دن · {{joined}} شامل",
+    "daysJoined_other": "{{count}} دن · {{joined}} شامل",
+    "join": "شامل ہوں",
+    "joined": "شامل",
+    "suggest": "چیلنج تجویز کریں",
+    "markDone": "آج مکمل کریں",
+    "doneToday": "آج مکمل",
+    "restore": "کل کا تسلسل بحال کریں",
+    "restoreOnce": "صرف ایک بار",
+    "restoreUsed": "استعمال ہو چکا",
+    "restoreNone": "بحال کرنے کو کچھ نہیں",
+    "ended": "یہ چیلنج ختم ہو گیا۔",
+    "seeSummary": "اپنا خلاصہ دیکھیں",
+    "progress": "{{days}} میں سے {{done}} دن",
+    "streak_one": "{{count}} دن کا تسلسل",
+    "streak_other": "{{count}} دن کا تسلسل",
+    "hadithSoon": "آج کی حدیث جلد یہاں ہوگی، ان شاء اللہ۔",
+    "share": "امت کے ساتھ پیش رفت شیئر کریں",
+    "shared": "امت کے ساتھ شیئر ہو گیا",
+    "shareText": "{{title}} میں {{days}} میں سے دن {{done}}، الحمد للہ۔",
+    "completeTitle": "چیلنج مکمل",
+    "completeDays_one": "{{count}} دن، الحمد للہ",
+    "completeDays_other": "{{count}} دن، الحمد للہ",
+    "completeBody": "آپ نے {{title}} مکمل کیا۔ اللہ کو مستقل عمل پسند ہے۔",
+    "statDays": "دن",
+    "statBest": "بہترین تسلسل",
+    "statOthers": "دوسرے شامل",
+    "shareComplete": "امت کے ساتھ شیئر کریں",
+    "completeShare": "میں نے {{title}} ({{days}} دن) مکمل کیا، الحمد للہ۔",
+    "findAnother": "کوئی اور چیلنج تلاش کریں",
+    "types": {
+      "quran": "قرآن",
+      "hadith": "حدیث",
+      "dhikr": "ذکر",
+      "custom": "اپنا"
+    },
+    "items": {
+      "juz-amma": {
+        "title": "جزء عمّ حفظ کریں",
+        "description": "قرآن کا آخری پارہ روزانہ تھوڑا تھوڑا سیکھیں۔"
+      },
+      "hadith-40": {
+        "title": "40 دن، 40 احادیث",
+        "description": "روزانہ ایک حدیث پڑھیں اور غور کریں۔"
+      },
+      "adhkar": {
+        "title": "صبح و شام",
+        "description": "روزانہ صبح و شام کے اذکار پڑھیں۔"
+      }
+    }
+  },
+  "suggest": {
+    "title": "عنوان",
+    "titlePlaceholder": "مثلاً ہر جمعہ سورۃ الکہف پڑھنا",
+    "description": "تفصیل",
+    "descriptionPlaceholder": "روزانہ کا معمول اور اس عمل کی اہمیت بتائیں۔",
+    "type": "قسم",
+    "duration": "مدت",
+    "review": "تجاویز شائع ہونے سے پہلے جانچی جاتی ہیں۔",
+    "submit": "جائزے کے لیے بھیجیں",
+    "thanks": "شکریہ"
   }
 }

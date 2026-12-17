@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   addDays,
   age,
+  bestStreak,
   categoryTotals,
   dayKey,
   dayShare,
@@ -75,7 +76,6 @@ assert.deepEqual(
   { salah: 2, quran: 2, dhikr: 0, custom: 0 },
 );
 
-
 // Post ages: under a minute is "just now", then minutes, hours, days.
 const t0 = Date.UTC(2026, 11, 17, 12);
 assert.equal(age(t0, t0 + 30e3).key, "ummah.justNow");
@@ -83,5 +83,10 @@ assert.deepEqual(age(t0, t0 + 59 * 60e3), { key: "ummah.minutes", count: 59 });
 assert.deepEqual(age(t0, t0 + 60 * 60e3), { key: "ummah.hours", count: 1 });
 assert.deepEqual(age(t0, t0 + 50 * 3600e3), { key: "ummah.days", count: 2 });
 assert.equal(age(t0 + 60e3, t0).key, "ummah.justNow"); // clock skew: a future time reads as now
+
+// Best streak: longest run, order and duplicates ignored, across month ends.
+assert.equal(bestStreak([]), 0);
+assert.equal(bestStreak(["2026-12-03", "2026-12-01", "2026-12-02", "2026-12-02", "2026-12-05"]), 3);
+assert.equal(bestStreak(["2026-11-30", "2026-12-01", "2026-12-03"]), 2);
 
 console.log("logic checks passed");

@@ -334,7 +334,17 @@
     "commentCount_one": "{{count}} تعليق",
     "commentCount_other": "{{count}} تعليقات",
     "comments_one": "{{count}} تعليق",
-    "comments_other": "{{count}} تعليقات"
+    "comments_other": "{{count}} تعليقات",
+    "more": "خيارات أخرى",
+    "deleteTitle": "حذف هذا المنشور؟",
+    "deleteBody": "سيُحذف مع تعليقاته.",
+    "delete": "حذف",
+    "reportTitle": "الإبلاغ عن هذا المنشور؟",
+    "reportBody": "سيراجعه المشرفون، وسيُخفى من خلاصتك.",
+    "report": "إبلاغ",
+    "filter": "تصفية الخلاصة",
+    "filterAll": "كل المنشورات",
+    "filterMine": "منشوراتك"
   },
   "adab": {
     "title": "قبل أن تنشر",
@@ -359,5 +369,72 @@
         "body": "لا تسخر من أحد ولا تُحرجه ولا تستهدفه."
       }
     }
+  },
+  "challenges": {
+    "title": "التحديات",
+    "kind": "تحدي {{type}}",
+    "days_one": "{{count}} يوم",
+    "days_other": "{{count}} أيام",
+    "daysJoined_one": "{{count}} يوم · انضم {{joined}}",
+    "daysJoined_other": "{{count}} أيام · انضم {{joined}}",
+    "join": "انضم",
+    "joined": "منضم",
+    "suggest": "اقترح تحديًا",
+    "markDone": "علّم اليوم كمنجز",
+    "doneToday": "أُنجز اليوم",
+    "restore": "استعد سلسلة الأمس",
+    "restoreOnce": "متاح مرة واحدة",
+    "restoreUsed": "استُخدم بالفعل",
+    "restoreNone": "لا شيء لاستعادته",
+    "ended": "انتهى هذا التحدي.",
+    "seeSummary": "اعرض ملخصك",
+    "progress": "{{done}} من {{days}} يومًا",
+    "streak_one": "سلسلة {{count}} يوم",
+    "streak_other": "سلسلة {{count}} أيام",
+    "hadithSoon": "سيظهر حديث اليوم هنا قريبًا إن شاء الله.",
+    "share": "شارك تقدمك مع الأمة",
+    "shared": "تمت المشاركة مع الأمة",
+    "shareText": "اليوم {{done}} من {{days}} في {{title}}، الحمد لله.",
+    "completeTitle": "اكتمل التحدي",
+    "completeDays_one": "{{count}} يوم، الحمد لله",
+    "completeDays_other": "{{count}} أيام، الحمد لله",
+    "completeBody": "أنهيت {{title}}. أحب الأعمال إلى الله أدومها.",
+    "statDays": "الأيام",
+    "statBest": "أطول سلسلة",
+    "statOthers": "انضم آخرون",
+    "shareComplete": "شارك مع الأمة",
+    "completeShare": "أكملت {{title}} ({{days}} يومًا)، الحمد لله.",
+    "findAnother": "ابحث عن تحدٍّ آخر",
+    "types": {
+      "quran": "قرآن",
+      "hadith": "حديث",
+      "dhikr": "ذكر",
+      "custom": "مخصص"
+    },
+    "items": {
+      "juz-amma": {
+        "title": "احفظ جزء عمّ",
+        "description": "تعلّم الجزء الأخير من القرآن قليلًا كل يوم."
+      },
+      "hadith-40": {
+        "title": "40 يومًا، 40 حديثًا",
+        "description": "اقرأ حديثًا وتأمل فيه كل يوم."
+      },
+      "adhkar": {
+        "title": "الصباح والمساء",
+        "description": "قل أذكار الصباح والمساء كل يوم."
+      }
+    }
+  },
+  "suggest": {
+    "title": "العنوان",
+    "titlePlaceholder": "مثال: قراءة سورة الكهف كل جمعة",
+    "description": "الوصف",
+    "descriptionPlaceholder": "شارك الإيقاع اليومي وما يجعل هذه العبادة ذات معنى.",
+    "type": "النوع",
+    "duration": "المدة",
+    "review": "تُراجع الاقتراحات قبل نشرها.",
+    "submit": "أرسل للمراجعة",
+    "thanks": "شكرًا لك"
   }
 }

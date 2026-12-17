@@ -4,6 +4,12 @@ export function dayKey(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+/** Noon on the local day of a day key (the inverse of dayKey). */
+export function fromKey(key: string): Date {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(y, m - 1, d, 12);
+}
+
 export function addDays(date: Date, days: number): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, 12);
 }
@@ -85,4 +91,16 @@ export function age(createdAt: number, now: number) {
   if (minutes < 60) return { key: "ummah.minutes", count: minutes };
   if (minutes < 1440) return { key: "ummah.hours", count: Math.floor(minutes / 60) };
   return { key: "ummah.days", count: Math.floor(minutes / 1440) };
+}
+
+/** Longest run of consecutive days among day keys (in any order). */
+export function bestStreak(keys: string[]): number {
+  const sorted = [...new Set(keys)].sort();
+  let best = 0;
+  let run = 0;
+  sorted.forEach((key, i) => {
+    run = i > 0 && dayKey(addDays(fromKey(sorted[i - 1]), 1)) === key ? run + 1 : 1;
+    best = Math.max(best, run);
+  });
+  return best;
 }

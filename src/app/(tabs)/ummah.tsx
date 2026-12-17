@@ -1,15 +1,16 @@
 import { router } from "expo-router";
-import { Feather } from "lucide-react-native";
+import { Feather, ListFilter } from "lucide-react-native";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { ChallengeStrip } from "@/components/challenges";
 import { PostBody } from "@/components/post";
 import { OnlineOnly } from "@/components/system-state";
 import { colors, SectionLabel } from "@/components/ui";
 import { ummah } from "@/lib/ummah";
 
-// shortcut: the challenges strip, feed filter and post menu (report) come with the challenges and moderation tasks.
 export default function Ummah() {
   return (
     <OnlineOnly>
@@ -21,36 +22,38 @@ export default function Ummah() {
 function Feed() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const posts = ummah.useFeed();
+  const all = ummah.useFeed();
+  const [onlyMine, setOnlyMine] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const posts = onlyMine ? all.filter((p) => p.authorId === ummah.me()) : all;
   const write = () => router.push("/new-post");
 
-  if (!posts.length) {
-    return (
-      <View className="bg-surface flex-1 items-center justify-center px-8 py-16">
-        <View className="max-w-xs items-center gap-6">
-          <Feather size={44} strokeWidth={1.25} color={colors.onSurfaceVariant} />
-          <View className="gap-2">
-            <Text
-              accessibilityRole="header"
-              className="font-headline text-on-surface text-center text-[22px] leading-7"
-            >
-              {t("ummah.emptyTitle")}
-            </Text>
-            <Text className="font-body text-body-md text-on-surface-variant text-center">
-              {t("ummah.emptyBody")}
-            </Text>
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            onPress={write}
-            className="bg-primary-container active:bg-primary-fixed-dim min-h-11 items-center justify-center rounded px-6 py-2.5"
+  // The Empty Ummah design, below the header and challenges so those stay reachable.
+  const empty = (
+    <View className="items-center px-2 py-16">
+      <View className="max-w-xs items-center gap-6">
+        <Feather size={44} strokeWidth={1.25} color={colors.onSurfaceVariant} />
+        <View className="gap-2">
+          <Text
+            accessibilityRole="header"
+            className="font-headline text-on-surface text-center text-[22px] leading-7"
           >
-            <Text className="font-label text-body-md text-on-primary">{t("ummah.write")}</Text>
-          </Pressable>
+            {t("ummah.emptyTitle")}
+          </Text>
+          <Text className="font-body text-body-md text-on-surface-variant text-center">
+            {t("ummah.emptyBody")}
+          </Text>
         </View>
+        <Pressable
+          accessibilityRole="button"
+          onPress={write}
+          className="bg-primary-container active:bg-primary-fixed-dim min-h-11 items-center justify-center rounded px-6 py-2.5"
+        >
+          <Text className="font-label text-body-md text-on-primary">{t("ummah.write")}</Text>
+        </Pressable>
       </View>
-    );
-  }
+    </View>
+  );
 
   return (
     <FlatList
@@ -59,6 +62,7 @@ function Feed() {
       contentContainerStyle={{ paddingTop: insets.top + 40, paddingBottom: insets.bottom + 112 }}
       data={posts}
       keyExtractor={(p) => p.id}
+      ListEmptyComponent={empty}
       ListHeaderComponent={
         <View className="gap-7 pb-1">
           <View className="flex-row items-center justify-between gap-4">
@@ -68,15 +72,54 @@ function Feed() {
             >
               {t("tabs.ummah")}
             </Text>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t("ummah.write")}
-              onPress={write}
-              className="h-10 w-10 items-center justify-center rounded"
-            >
-              <Feather size={20} strokeWidth={1.5} color={colors.onSurfaceVariant} />
-            </Pressable>
+            <View className="flex-row items-center gap-1">
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t("ummah.write")}
+                onPress={write}
+                className="h-10 w-10 items-center justify-center rounded"
+              >
+                <Feather size={20} strokeWidth={1.5} color={colors.onSurfaceVariant} />
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t("ummah.filter")}
+                accessibilityState={{ expanded: filterOpen }}
+                onPress={() => setFilterOpen(!filterOpen)}
+                className="h-10 w-10 items-center justify-center rounded"
+              >
+                <ListFilter
+                  size={20}
+                  strokeWidth={1.5}
+                  color={onlyMine ? colors.primaryContainer : colors.onSurfaceVariant}
+                />
+              </Pressable>
+            </View>
           </View>
+          {filterOpen ? (
+            <View accessibilityRole="radiogroup" className="-mt-3 flex-row gap-2">
+              {[false, true].map((mine) => (
+                <Pressable
+                  key={String(mine)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: mine === onlyMine }}
+                  onPress={() => setOnlyMine(mine)}
+                  className={`min-h-9 justify-center rounded border px-3.5 py-1.5 ${
+                    mine === onlyMine
+                      ? "border-tertiary-container bg-tertiary-container"
+                      : "border-outline-variant"
+                  }`}
+                >
+                  <Text
+                    className={`font-label text-body-md ${mine === onlyMine ? "text-on-tertiary-container" : "text-on-surface-variant"}`}
+                  >
+                    {t(mine ? "ummah.filterMine" : "ummah.filterAll")}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
+          <ChallengeStrip />
           <View className="border-l-primary-container gap-1 border-l-[3px] py-1 pl-4">
             <Text className="font-note text-on-surface text-[18px] leading-[26px]">
               {t("ummah.hadith")}

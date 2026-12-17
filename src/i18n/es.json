@@ -334,7 +334,17 @@
     "commentCount_one": "{{count}} comentario",
     "commentCount_other": "{{count}} comentarios",
     "comments_one": "{{count}} comentario",
-    "comments_other": "{{count}} comentarios"
+    "comments_other": "{{count}} comentarios",
+    "more": "Más opciones",
+    "deleteTitle": "¿Eliminar esta publicación?",
+    "deleteBody": "Se eliminará junto con sus comentarios.",
+    "delete": "Eliminar",
+    "reportTitle": "¿Denunciar esta publicación?",
+    "reportBody": "Los moderadores la revisarán y se ocultará de tu feed.",
+    "report": "Denunciar",
+    "filter": "Filtrar feed",
+    "filterAll": "Todas",
+    "filterMine": "Tus publicaciones"
   },
   "adab": {
     "title": "Antes de publicar",
@@ -359,5 +369,72 @@
         "body": "Nunca te burles, avergüences ni ataques a nadie."
       }
     }
+  },
+  "challenges": {
+    "title": "Retos",
+    "kind": "Reto de {{type}}",
+    "days_one": "{{count}} día",
+    "days_other": "{{count}} días",
+    "daysJoined_one": "{{count}} día · {{joined}} unidos",
+    "daysJoined_other": "{{count}} días · {{joined}} unidos",
+    "join": "Unirme",
+    "joined": "Unido",
+    "suggest": "Sugerir un reto",
+    "markDone": "Marcar hoy",
+    "doneToday": "Hecho hoy",
+    "restore": "Recuperar la racha de ayer",
+    "restoreOnce": "Disponible una vez",
+    "restoreUsed": "Ya usado",
+    "restoreNone": "Nada que recuperar",
+    "ended": "Este reto ha terminado.",
+    "seeSummary": "Ver tu resumen",
+    "progress": "{{done}} de {{days}} días",
+    "streak_one": "Racha de {{count}} día",
+    "streak_other": "Racha de {{count}} días",
+    "hadithSoon": "El hadiz de hoy aparecerá aquí pronto, inshaAllah.",
+    "share": "Compartir mi progreso con la Ummah",
+    "shared": "Compartido con la Ummah",
+    "shareText": "Día {{done}} de {{days}} en {{title}}, alhamdulillah.",
+    "completeTitle": "Reto completado",
+    "completeDays_one": "{{count}} día, alhamdulillah",
+    "completeDays_other": "{{count}} días, alhamdulillah",
+    "completeBody": "Terminaste {{title}}. La constancia es amada por Allah.",
+    "statDays": "Días",
+    "statBest": "Mejor racha",
+    "statOthers": "Otros unidos",
+    "shareComplete": "Compartir con la Ummah",
+    "completeShare": "Completé {{title}} ({{days}} días), alhamdulillah.",
+    "findAnother": "Buscar otro reto",
+    "types": {
+      "quran": "Corán",
+      "hadith": "Hadiz",
+      "dhikr": "Dhikr",
+      "custom": "Personalizado"
+    },
+    "items": {
+      "juz-amma": {
+        "title": "Memorizar Juz Amma",
+        "description": "Aprende la última parte del Corán, un poco cada día."
+      },
+      "hadith-40": {
+        "title": "40 días, 40 hadices",
+        "description": "Lee y reflexiona sobre un hadiz cada día."
+      },
+      "adhkar": {
+        "title": "Mañana y tarde",
+        "description": "Recita los adhkar de la mañana y la tarde cada día."
+      }
+    }
+  },
+  "suggest": {
+    "title": "Título",
+    "titlePlaceholder": "p. ej. Leer la sura Al-Kahf cada viernes",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Comparte el ritmo diario y lo que hace valiosa esta práctica.",
+    "type": "Tipo",
+    "duration": "Duración",
+    "review": "Las sugerencias se revisan antes de publicarse.",
+    "submit": "Enviar a revisión",
+    "thanks": "Gracias"
   }
 }

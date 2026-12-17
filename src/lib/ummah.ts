@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { useShallow } from "zustand/react/shallow";
 
 import { syncStorage, useStore } from "./store";
 
@@ -23,6 +24,28 @@ export type Comment = {
   createdAt: number;
 };
 
+export type ChallengeType = "quran" | "hadith" | "dhikr" | "custom";
+export type Challenge = {
+  id: string;
+  type: ChallengeType;
+  days: number;
+  /** Empty for the built-in challenges, whose text comes from translations. */
+  title: string;
+  description: string;
+  /** People who joined, or null when this backend cannot count them (local only). */
+  joined: number | null;
+};
+/** The current user's progress in a challenge they joined. */
+export type Membership = {
+  /** Day key of day 1. */
+  start: string;
+  /** Day keys marked done, including a restored one. */
+  done: string[];
+  /** The one-time "Restore yesterday's streak" was used. */
+  restoreUsed: boolean;
+};
+export type Suggestion = Pick<Challenge, "type" | "days" | "title" | "description">;
+
 /** What the Ummah screens need from the backend; one implementation per backend. */
 export type UmmahRepo = {
   /** Newest first. */
@@ -36,14 +59,40 @@ export type UmmahRepo = {
   toggleLike: (postId: string) => Promise<void>;
   addComment: (postId: string, text: string) => Promise<void>;
   deleteComment: (postId: string, commentId: string) => Promise<void>;
+  deletePost: (postId: string) => Promise<void>;
+  /** Sends the post to the moderation queue. */
+  reportPost: (postId: string) => Promise<void>;
+  useChallenges: () => Challenge[];
+  useChallenge: (id: string) => Challenge | undefined;
+  useMembership: (challengeId: string) => Membership | undefined;
+  join: (challengeId: string, today: string) => Promise<void>;
+  /** Marks a day done, or undoes it. */
+  toggleDay: (challengeId: string, day: string) => Promise<void>;
+  /** Marks a missed day done with the one-time restore. */
+  restoreDay: (challengeId: string, day: string) => Promise<void>;
+  suggestChallenge: (suggestion: Suggestion) => Promise<void>;
 };
 
 const GUEST_ID = "local";
 const NO_COMMENTS: Comment[] = [];
 
-type Local = { posts: Post[]; comments: Record<string, Comment[]> };
+// shortcut: the three challenges from the design, built in; Firestore will serve approved ones instead.
+const BUILT_IN: Challenge[] = [
+  { id: "juz-amma", type: "quran", days: 30, title: "", description: "", joined: null },
+  { id: "hadith-40", type: "hadith", days: 40, title: "", description: "", joined: null },
+  { id: "adhkar", type: "dhikr", days: 14, title: "", description: "", joined: null },
+];
+
+type Local = {
+  posts: Post[];
+  comments: Record<string, Comment[]>;
+  memberships: Record<string, Membership>;
+  reports: string[];
+  suggestions: Suggestion[];
+};
+const EMPTY: Local = { posts: [], comments: {}, memberships: {}, reports: [], suggestions: [] };
 const useLocal = create<Local>()(
-  persist<Local>(() => ({ posts: [], comments: {} }), {
+  persist<Local>(() => EMPTY, {
     name: "qaalib-ummah",
     storage: createJSONStorage(() => syncStorage),
   }),
@@ -56,11 +105,12 @@ const updatePost = (id: string, change: (p: Post) => Partial<Post>) =>
   }));
 
 /**
- * shortcut: posts live only on this phone until Firebase exists; then add a Firestore UmmahRepo
+ * shortcut: posts, challenge progress, reports and suggestions live only on this phone until Firebase exists; then add a Firestore UmmahRepo
  * (posts and comments collections, counters from Cloud Functions) and point `ummah` at it.
  */
 const localRepo: UmmahRepo = {
-  useFeed: () => useLocal((s) => s.posts),
+  // Posts you reported disappear from your feed.
+  useFeed: () => useLocal(useShallow((s) => s.posts.filter((p) => !s.reports.includes(p.id)))),
   usePost: (id) => useLocal((s) => s.posts.find((p) => p.id === id)),
   useComments: (postId) => useLocal((s) => s.comments[postId] ?? NO_COMMENTS),
   me: () => GUEST_ID,
@@ -95,9 +145,47 @@ const localRepo: UmmahRepo = {
     }));
     updatePost(postId, (p) => ({ comments: Math.max(0, p.comments - 1) }));
   },
+  deletePost: async (postId) => {
+    useLocal.setState((s) => {
+      const { [postId]: _, ...comments } = s.comments;
+      return { posts: s.posts.filter((p) => p.id !== postId), comments };
+    });
+  },
+  reportPost: async (postId) => {
+    useLocal.setState((s) => ({ reports: [...s.reports, postId] }));
+  },
+  useChallenges: () => BUILT_IN,
+  useChallenge: (id) => BUILT_IN.find((c) => c.id === id),
+  useMembership: (challengeId) => useLocal((s) => s.memberships[challengeId]),
+  join: async (challengeId, today) => {
+    useLocal.setState((s) => ({
+      memberships: {
+        ...s.memberships,
+        [challengeId]: s.memberships[challengeId] ?? { start: today, done: [], restoreUsed: false },
+      },
+    }));
+  },
+  toggleDay: async (challengeId, day) =>
+    updateMembership(challengeId, (m) => ({
+      done: m.done.includes(day) ? m.done.filter((d) => d !== day) : [...m.done, day],
+    })),
+  restoreDay: async (challengeId, day) =>
+    updateMembership(challengeId, (m) =>
+      m.restoreUsed || m.done.includes(day) ? {} : { done: [...m.done, day], restoreUsed: true },
+    ),
+  suggestChallenge: async (suggestion) => {
+    useLocal.setState((s) => ({ suggestions: [...s.suggestions, suggestion] }));
+  },
 };
+
+function updateMembership(id: string, change: (m: Membership) => Partial<Membership>) {
+  useLocal.setState((s) => {
+    const m = s.memberships[id];
+    return m ? { memberships: { ...s.memberships, [id]: { ...m, ...change(m) } } } : {};
+  });
+}
 
 export const ummah = localRepo;
 
-/** Erases this phone's posts (guest sign out). */
-export const clearLocalUmmah = () => useLocal.setState({ posts: [], comments: {} });
+/** Erases this phone's posts, challenges and reports (guest sign out). */
+export const clearLocalUmmah = () => useLocal.setState(EMPTY);

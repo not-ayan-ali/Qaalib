@@ -334,7 +334,17 @@
     "commentCount_one": "{{count}} commentaire",
     "commentCount_other": "{{count}} commentaires",
     "comments_one": "{{count}} commentaire",
-    "comments_other": "{{count}} commentaires"
+    "comments_other": "{{count}} commentaires",
+    "more": "Plus d'options",
+    "deleteTitle": "Supprimer ce message ?",
+    "deleteBody": "Il sera supprimé avec ses commentaires.",
+    "delete": "Supprimer",
+    "reportTitle": "Signaler ce message ?",
+    "reportBody": "Les modérateurs l'examineront et il sera masqué de votre fil.",
+    "report": "Signaler",
+    "filter": "Filtrer le fil",
+    "filterAll": "Tous les messages",
+    "filterMine": "Vos messages"
   },
   "adab": {
     "title": "Avant de publier",
@@ -359,5 +369,72 @@
         "body": "Ne moquez, n'humiliez ni ne ciblez jamais personne."
       }
     }
+  },
+  "challenges": {
+    "title": "Défis",
+    "kind": "Défi {{type}}",
+    "days_one": "{{count}} jour",
+    "days_other": "{{count}} jours",
+    "daysJoined_one": "{{count}} jour · {{joined}} inscrits",
+    "daysJoined_other": "{{count}} jours · {{joined}} inscrits",
+    "join": "Rejoindre",
+    "joined": "Inscrit",
+    "suggest": "Proposer un défi",
+    "markDone": "Marquer aujourd'hui",
+    "doneToday": "Fait aujourd'hui",
+    "restore": "Restaurer la série d'hier",
+    "restoreOnce": "Disponible une fois",
+    "restoreUsed": "Déjà utilisé",
+    "restoreNone": "Rien à restaurer",
+    "ended": "Ce défi est terminé.",
+    "seeSummary": "Voir votre bilan",
+    "progress": "{{done}} sur {{days}} jours",
+    "streak_one": "Série de {{count}} jour",
+    "streak_other": "Série de {{count}} jours",
+    "hadithSoon": "Le hadith du jour apparaîtra bientôt ici, inshaAllah.",
+    "share": "Partager ma progression avec l'Ummah",
+    "shared": "Partagé avec l'Ummah",
+    "shareText": "Jour {{done}} sur {{days}} de {{title}}, alhamdulillah.",
+    "completeTitle": "Défi terminé",
+    "completeDays_one": "{{count}} jour, alhamdulillah",
+    "completeDays_other": "{{count}} jours, alhamdulillah",
+    "completeBody": "Vous avez terminé {{title}}. La constance est aimée d'Allah.",
+    "statDays": "Jours",
+    "statBest": "Meilleure série",
+    "statOthers": "Autres inscrits",
+    "shareComplete": "Partager avec l'Ummah",
+    "completeShare": "J'ai terminé {{title}} ({{days}} jours), alhamdulillah.",
+    "findAnother": "Trouver un autre défi",
+    "types": {
+      "quran": "Coran",
+      "hadith": "Hadith",
+      "dhikr": "Dhikr",
+      "custom": "Personnalisé"
+    },
+    "items": {
+      "juz-amma": {
+        "title": "Mémoriser Juz Amma",
+        "description": "Apprenez la dernière partie du Coran, un peu chaque jour."
+      },
+      "hadith-40": {
+        "title": "40 jours, 40 hadiths",
+        "description": "Lisez et méditez un hadith chaque jour."
+      },
+      "adhkar": {
+        "title": "Matin et soir",
+        "description": "Récitez les adhkar du matin et du soir chaque jour."
+      }
+    }
+  },
+  "suggest": {
+    "title": "Titre",
+    "titlePlaceholder": "ex. Lire la sourate Al-Kahf chaque vendredi",
+    "description": "Description",
+    "descriptionPlaceholder": "Décrivez le rythme quotidien et ce qui rend cette pratique précieuse.",
+    "type": "Type",
+    "duration": "Durée",
+    "review": "Les propositions sont vérifiées avant publication.",
+    "submit": "Envoyer pour vérification",
+    "thanks": "Merci"
   }
 }

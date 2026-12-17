@@ -334,7 +334,17 @@
     "commentCount_one": "{{count}}টি মন্তব্য",
     "commentCount_other": "{{count}}টি মন্তব্য",
     "comments_one": "{{count}}টি মন্তব্য",
-    "comments_other": "{{count}}টি মন্তব্য"
+    "comments_other": "{{count}}টি মন্তব্য",
+    "more": "আরও বিকল্প",
+    "deleteTitle": "এই পোস্টটি মুছবেন?",
+    "deleteBody": "মন্তব্যসহ এটি মুছে যাবে।",
+    "delete": "মুছুন",
+    "reportTitle": "এই পোস্টটি রিপোর্ট করবেন?",
+    "reportBody": "মডারেটররা এটি যাচাই করবেন এবং আপনার ফিড থেকে লুকানো থাকবে।",
+    "report": "রিপোর্ট",
+    "filter": "ফিড ফিল্টার",
+    "filterAll": "সব পোস্ট",
+    "filterMine": "আপনার পোস্ট"
   },
   "adab": {
     "title": "পোস্ট করার আগে",
@@ -359,5 +369,72 @@
         "body": "কাউকে কখনো উপহাস, লজ্জা বা লক্ষ্য করবেন না।"
       }
     }
+  },
+  "challenges": {
+    "title": "চ্যালেঞ্জ",
+    "kind": "{{type}} চ্যালেঞ্জ",
+    "days_one": "{{count}} দিন",
+    "days_other": "{{count}} দিন",
+    "daysJoined_one": "{{count}} দিন · {{joined}} জন যোগ দিয়েছেন",
+    "daysJoined_other": "{{count}} দিন · {{joined}} জন যোগ দিয়েছেন",
+    "join": "যোগ দিন",
+    "joined": "যোগ দিয়েছেন",
+    "suggest": "চ্যালেঞ্জ প্রস্তাব করুন",
+    "markDone": "আজ সম্পন্ন চিহ্নিত করুন",
+    "doneToday": "আজ সম্পন্ন",
+    "restore": "গতকালের ধারা ফিরিয়ে আনুন",
+    "restoreOnce": "একবার ব্যবহারযোগ্য",
+    "restoreUsed": "ইতিমধ্যে ব্যবহৃত",
+    "restoreNone": "ফেরানোর কিছু নেই",
+    "ended": "এই চ্যালেঞ্জ শেষ হয়েছে।",
+    "seeSummary": "আপনার সারাংশ দেখুন",
+    "progress": "{{days}} দিনের {{done}} দিন",
+    "streak_one": "{{count}} দিনের ধারা",
+    "streak_other": "{{count}} দিনের ধারা",
+    "hadithSoon": "আজকের হাদিস শীঘ্রই এখানে আসবে, ইনশাআল্লাহ।",
+    "share": "উম্মাহর সাথে অগ্রগতি শেয়ার করুন",
+    "shared": "উম্মাহর সাথে শেয়ার হয়েছে",
+    "shareText": "{{title}}-এ {{days}} দিনের {{done}} দিন, আলহামদুলিল্লাহ।",
+    "completeTitle": "চ্যালেঞ্জ সম্পন্ন",
+    "completeDays_one": "{{count}} দিন, আলহামদুলিল্লাহ",
+    "completeDays_other": "{{count}} দিন, আলহামদুলিল্লাহ",
+    "completeBody": "আপনি {{title}} শেষ করেছেন। নিয়মিত আমল আল্লাহর প্রিয়।",
+    "statDays": "দিন",
+    "statBest": "সেরা ধারা",
+    "statOthers": "অন্যরা যোগ দিয়েছেন",
+    "shareComplete": "উম্মাহর সাথে শেয়ার করুন",
+    "completeShare": "আমি {{title}} ({{days}} দিন) সম্পন্ন করেছি, আলহামদুলিল্লাহ।",
+    "findAnother": "আরেকটি চ্যালেঞ্জ খুঁজুন",
+    "types": {
+      "quran": "কুরআন",
+      "hadith": "হাদিস",
+      "dhikr": "যিকির",
+      "custom": "নিজস্ব"
+    },
+    "items": {
+      "juz-amma": {
+        "title": "আমপারা মুখস্থ করুন",
+        "description": "কুরআনের শেষ পারা প্রতিদিন একটু একটু শিখুন।"
+      },
+      "hadith-40": {
+        "title": "৪০ দিন, ৪০ হাদিস",
+        "description": "প্রতিদিন একটি হাদিস পড়ুন ও ভাবুন।"
+      },
+      "adhkar": {
+        "title": "সকাল ও সন্ধ্যা",
+        "description": "প্রতিদিন সকাল-সন্ধ্যার যিকির পড়ুন।"
+      }
+    }
+  },
+  "suggest": {
+    "title": "শিরোনাম",
+    "titlePlaceholder": "যেমন প্রতি শুক্রবার সূরা কাহফ পড়া",
+    "description": "বিবরণ",
+    "descriptionPlaceholder": "দৈনিক ছন্দ ও এই আমলের গুরুত্ব লিখুন।",
+    "type": "ধরন",
+    "duration": "সময়কাল",
+    "review": "প্রস্তাবগুলো প্রকাশের আগে যাচাই করা হয়।",
+    "submit": "যাচাইয়ের জন্য পাঠান",
+    "thanks": "ধন্যবাদ"
   }
 }

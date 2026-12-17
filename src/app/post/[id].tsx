@@ -64,7 +64,7 @@ export default function PostScreen() {
             </View>
             {post ? (
               <View className="border-rule gap-5 border-b pb-5">
-                <PostBody post={post} />
+                <PostBody post={post} onDeleted={() => router.back()} />
               </View>
             ) : (
               <Text className="font-body text-body-md text-on-surface-variant">

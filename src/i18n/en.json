@@ -334,7 +334,17 @@
     "commentCount_one": "{{count}} comment",
     "commentCount_other": "{{count}} comments",
     "comments_one": "{{count}} comment",
-    "comments_other": "{{count}} comments"
+    "comments_other": "{{count}} comments",
+    "more": "More options",
+    "deleteTitle": "Delete this post?",
+    "deleteBody": "It will be removed with its comments.",
+    "delete": "Delete",
+    "reportTitle": "Report this post?",
+    "reportBody": "Moderators will review it, and it will be hidden from your feed.",
+    "report": "Report",
+    "filter": "Filter feed",
+    "filterAll": "All posts",
+    "filterMine": "Your posts"
   },
   "adab": {
     "title": "Before you post",
@@ -359,5 +369,72 @@
         "body": "Never mock, shame, or target anyone in the community."
       }
     }
+  },
+  "challenges": {
+    "title": "Challenges",
+    "kind": "{{type}} challenge",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "daysJoined_one": "{{count}} day · {{joined}} joined",
+    "daysJoined_other": "{{count}} days · {{joined}} joined",
+    "join": "Join",
+    "joined": "Joined",
+    "suggest": "Suggest a challenge",
+    "markDone": "Mark today done",
+    "doneToday": "Completed today",
+    "restore": "Restore yesterday's streak",
+    "restoreOnce": "Available once",
+    "restoreUsed": "Already used",
+    "restoreNone": "Nothing to restore",
+    "ended": "This challenge has ended.",
+    "seeSummary": "See your summary",
+    "progress": "{{done}} of {{days}} days",
+    "streak_one": "{{count}} day streak",
+    "streak_other": "{{count}} day streak",
+    "hadithSoon": "Today's hadith will appear here soon, inshaAllah.",
+    "share": "Share progress with the Ummah",
+    "shared": "Shared with the Ummah",
+    "shareText": "Day {{done}} of {{days}} in {{title}}, alhamdulillah.",
+    "completeTitle": "Challenge complete",
+    "completeDays_one": "{{count}} day, alhamdulillah",
+    "completeDays_other": "{{count}} days, alhamdulillah",
+    "completeBody": "You finished {{title}}. Consistency is beloved to Allah.",
+    "statDays": "Days",
+    "statBest": "Best streak",
+    "statOthers": "Others joined",
+    "shareComplete": "Share with the Ummah",
+    "completeShare": "I completed {{title}} ({{days}} days), alhamdulillah.",
+    "findAnother": "Find another challenge",
+    "types": {
+      "quran": "Quran",
+      "hadith": "Hadith",
+      "dhikr": "Dhikr",
+      "custom": "Custom"
+    },
+    "items": {
+      "juz-amma": {
+        "title": "Memorise Juz Amma",
+        "description": "Learn the last part of the Quran, a little each day."
+      },
+      "hadith-40": {
+        "title": "40 Days, 40 Hadith",
+        "description": "Read and reflect on one hadith every day."
+      },
+      "adhkar": {
+        "title": "Morning & Evening",
+        "description": "Say the morning and evening adhkar every day."
+      }
+    }
+  },
+  "suggest": {
+    "title": "Title",
+    "titlePlaceholder": "e.g. Read Surah Al-Kahf every Friday",
+    "description": "Description",
+    "descriptionPlaceholder": "Share the daily rhythm and what makes this practice meaningful.",
+    "type": "Type",
+    "duration": "Duration",
+    "review": "Suggestions are reviewed before going live.",
+    "submit": "Submit for review",
+    "thanks": "Thank you"
   }
 }
