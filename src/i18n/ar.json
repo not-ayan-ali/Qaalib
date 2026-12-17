@@ -309,5 +309,55 @@
     "errorTitle": "حدث خطأ ما",
     "errorBody": "أعد التحميل للمتابعة. بياناتك في أمان.",
     "reload": "إعادة التحميل"
+  },
+  "ummah": {
+    "write": "اكتب منشورًا",
+    "emptyTitle": "لا شيء هنا بعد",
+    "emptyBody": "كن أول من يشارك شيئًا نافعًا.",
+    "hadith": "«مَن سَتَرَ مسلمًا سَتَرَهُ اللهُ»",
+    "hadithSource": "البخاري",
+    "post": "منشور",
+    "back": "العودة إلى الأمة",
+    "missing": "لم يعد هذا المنشور موجودًا.",
+    "you": "أنت",
+    "deleteComment": "احذف تعليقك",
+    "replyPlaceholder": "اكتب ردًا لطيفًا…",
+    "send": "أرسل الرد",
+    "postPlaceholder": "شارك شيئًا نافعًا…",
+    "share": "نشر",
+    "justNow": "الآن",
+    "minutes": "{{count}} د",
+    "hours": "{{count}} س",
+    "days": "{{count}} ي",
+    "like_one": "{{count}} إعجاب",
+    "like_other": "{{count}} إعجابات",
+    "commentCount_one": "{{count}} تعليق",
+    "commentCount_other": "{{count}} تعليقات",
+    "comments_one": "{{count}} تعليق",
+    "comments_other": "{{count}} تعليقات"
+  },
+  "adab": {
+    "title": "قبل أن تنشر",
+    "subtitle": "آدابنا في هذا المكان",
+    "dontShow": "لا تعرض هذا مجددًا",
+    "understand": "فهمت",
+    "rules": {
+      "respect": {
+        "title": "تعامل باحترام",
+        "body": "خاطب الآخرين بلطف وصبر وحسن ظن."
+      },
+      "modesty": {
+        "title": "حياء وأدب",
+        "body": "اجعل لغتك ونبرتك وتأملاتك راقية."
+      },
+      "constructive": {
+        "title": "مشاركة بنّاءة",
+        "body": "شجّعوا بعضكم على العبادة والنمو الثابت."
+      },
+      "harassment": {
+        "title": "لا للتحرش",
+        "body": "لا تسخر من أحد ولا تُحرجه ولا تستهدفه."
+      }
+    }
   }
 }

@@ -309,5 +309,55 @@
     "errorTitle": "Terjadi kesalahan",
     "errorBody": "Muat ulang untuk melanjutkan. Data Anda aman.",
     "reload": "Muat ulang"
+  },
+  "ummah": {
+    "write": "Tulis postingan",
+    "emptyTitle": "Belum ada apa-apa",
+    "emptyBody": "Jadilah yang pertama berbagi hal bermanfaat.",
+    "hadith": "“Barang siapa menutupi aib seorang muslim, Allah akan menutupi aibnya.”",
+    "hadithSource": "Bukhari",
+    "post": "Postingan",
+    "back": "Kembali ke Ummah",
+    "missing": "Postingan ini sudah tidak ada.",
+    "you": "Anda",
+    "deleteComment": "Hapus komentar Anda",
+    "replyPlaceholder": "Tulis balasan yang baik…",
+    "send": "Kirim balasan",
+    "postPlaceholder": "Bagikan hal bermanfaat…",
+    "share": "Bagikan",
+    "justNow": "Baru saja",
+    "minutes": "{{count}} mnt",
+    "hours": "{{count}} j",
+    "days": "{{count}} h",
+    "like_one": "{{count}} suka",
+    "like_other": "{{count}} suka",
+    "commentCount_one": "{{count}} komentar",
+    "commentCount_other": "{{count}} komentar",
+    "comments_one": "{{count}} komentar",
+    "comments_other": "{{count}} komentar"
+  },
+  "adab": {
+    "title": "Sebelum memposting",
+    "subtitle": "Adab kita di ruang ini",
+    "dontShow": "Jangan tampilkan lagi",
+    "understand": "Saya mengerti",
+    "rules": {
+      "respect": {
+        "title": "Interaksi yang santun",
+        "body": "Bicaralah dengan hangat, sabar, dan berprasangka baik."
+      },
+      "modesty": {
+        "title": "Malu dan etika",
+        "body": "Jaga bahasa, nada, dan renungan tetap bermartabat."
+      },
+      "constructive": {
+        "title": "Keterlibatan membangun",
+        "body": "Saling menyemangati dalam ibadah dan pertumbuhan yang mantap."
+      },
+      "harassment": {
+        "title": "Tanpa pelecehan",
+        "body": "Jangan pernah mengejek, mempermalukan, atau menyerang siapa pun."
+      }
+    }
   }
 }

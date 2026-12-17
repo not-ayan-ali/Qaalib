@@ -77,3 +77,12 @@ export function categoryTotals(
     }
   return totals;
 }
+
+/** Short age of a post or comment as a translation key and count: just now, minutes, hours or days. */
+export function age(createdAt: number, now: number) {
+  const minutes = Math.floor((now - createdAt) / 60000);
+  if (minutes < 1) return { key: "ummah.justNow", count: 0 };
+  if (minutes < 60) return { key: "ummah.minutes", count: minutes };
+  if (minutes < 1440) return { key: "ummah.hours", count: Math.floor(minutes / 60) };
+  return { key: "ummah.days", count: Math.floor(minutes / 1440) };
+}

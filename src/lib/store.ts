@@ -53,6 +53,8 @@ type State = {
   qadaReminder: boolean;
   /** Days added to the Umm al-Qura date to match local moon sighting (-2 to 2). */
   hijriOffset: number;
+  /** The user ticked "Don't show this again" on the Ummah adab rules. */
+  adabSeen: boolean;
   method: Method;
   madhab: Madhab;
   habits: Habit[];
@@ -69,7 +71,7 @@ type State = {
 };
 
 // Synchronous storage, so the store is ready on the first render with no loading state.
-const syncStorage = {
+export const syncStorage = {
   getItem: (key: string) => Storage.getItemSync(key),
   setItem: (key: string, value: string) => Storage.setItemSync(key, value),
   removeItem: (key: string) => {
@@ -90,6 +92,7 @@ export const useStore = create<State>()(
       adhanVoice: "default",
       qadaReminder: false,
       hijriOffset: 0,
+      adabSeen: false,
       method: "mwl",
       madhab: "shafi",
       habits: PRESET_PRACTICES.slice(0, 2),

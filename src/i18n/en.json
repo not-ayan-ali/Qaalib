@@ -309,5 +309,55 @@
     "errorTitle": "Something went wrong",
     "errorBody": "Reload to continue. Your data is safe.",
     "reload": "Reload"
+  },
+  "ummah": {
+    "write": "Write a post",
+    "emptyTitle": "Nothing here yet",
+    "emptyBody": "Be the first to share something beneficial.",
+    "hadith": "“Whoever conceals a Muslim, Allah will conceal him.”",
+    "hadithSource": "Bukhari",
+    "post": "Post",
+    "back": "Back to Ummah",
+    "missing": "This post is no longer here.",
+    "you": "You",
+    "deleteComment": "Delete your comment",
+    "replyPlaceholder": "Write a kind reply…",
+    "send": "Send reply",
+    "postPlaceholder": "Share something beneficial…",
+    "share": "Share",
+    "justNow": "Just now",
+    "minutes": "{{count}}m",
+    "hours": "{{count}}h",
+    "days": "{{count}}d",
+    "like_one": "{{count}} like",
+    "like_other": "{{count}} likes",
+    "commentCount_one": "{{count}} comment",
+    "commentCount_other": "{{count}} comments",
+    "comments_one": "{{count}} comment",
+    "comments_other": "{{count}} comments"
+  },
+  "adab": {
+    "title": "Before you post",
+    "subtitle": "Our adab in this space",
+    "dontShow": "Don't show this again",
+    "understand": "I understand",
+    "rules": {
+      "respect": {
+        "title": "Respectful interaction",
+        "body": "Speak to others with warmth, patience, and good assumption."
+      },
+      "modesty": {
+        "title": "Modesty and etiquette",
+        "body": "Keep language, tone, and shared reflections dignified."
+      },
+      "constructive": {
+        "title": "Constructive engagement",
+        "body": "Encourage one another in worship and steady growth."
+      },
+      "harassment": {
+        "title": "No harassment",
+        "body": "Never mock, shame, or target anyone in the community."
+      }
+    }
   }
 }

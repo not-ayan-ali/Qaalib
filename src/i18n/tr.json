@@ -309,5 +309,55 @@
     "errorTitle": "Bir şeyler ters gitti",
     "errorBody": "Devam etmek için yeniden yükleyin. Verileriniz güvende.",
     "reload": "Yeniden yükle"
+  },
+  "ummah": {
+    "write": "Gönderi yaz",
+    "emptyTitle": "Henüz bir şey yok",
+    "emptyBody": "Faydalı bir şey paylaşan ilk kişi olun.",
+    "hadith": "“Kim bir Müslümanın ayıbını örterse, Allah da onun ayıbını örter.”",
+    "hadithSource": "Buhârî",
+    "post": "Gönderi",
+    "back": "Ümmet'e dön",
+    "missing": "Bu gönderi artık yok.",
+    "you": "Siz",
+    "deleteComment": "Yorumunuzu silin",
+    "replyPlaceholder": "Nazik bir yanıt yazın…",
+    "send": "Yanıtı gönder",
+    "postPlaceholder": "Faydalı bir şey paylaşın…",
+    "share": "Paylaş",
+    "justNow": "Şimdi",
+    "minutes": "{{count}} dk",
+    "hours": "{{count}} sa",
+    "days": "{{count}} g",
+    "like_one": "{{count}} beğeni",
+    "like_other": "{{count}} beğeni",
+    "commentCount_one": "{{count}} yorum",
+    "commentCount_other": "{{count}} yorum",
+    "comments_one": "{{count}} yorum",
+    "comments_other": "{{count}} yorum"
+  },
+  "adab": {
+    "title": "Paylaşmadan önce",
+    "subtitle": "Bu alandaki adabımız",
+    "dontShow": "Bunu bir daha gösterme",
+    "understand": "Anladım",
+    "rules": {
+      "respect": {
+        "title": "Saygılı iletişim",
+        "body": "Başkalarıyla sıcaklık, sabır ve hüsnüzanla konuşun."
+      },
+      "modesty": {
+        "title": "Hayâ ve edep",
+        "body": "Dilinizi, üslubunuzu ve paylaşımlarınızı vakur tutun."
+      },
+      "constructive": {
+        "title": "Yapıcı katılım",
+        "body": "İbadette ve istikrarlı gelişimde birbirinizi teşvik edin."
+      },
+      "harassment": {
+        "title": "Tacize yer yok",
+        "body": "Kimseyle alay etmeyin, kimseyi utandırmayın veya hedef almayın."
+      }
+    }
   }
 }

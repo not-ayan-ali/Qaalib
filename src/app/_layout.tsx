@@ -77,6 +77,16 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen
+          name="new-post"
+          options={{
+            presentation: "formSheet",
+            sheetAllowedDetents: "fitToContents",
+            sheetCornerRadius: 8,
+            sheetGrabberVisible: true,
+            contentStyle: { backgroundColor: "#2e2925" },
+          }}
+        />
+        <Stack.Screen
           name="intention"
           options={{
             presentation: "transparentModal",

@@ -7,22 +7,12 @@ import { I18nManager, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle } from "react-native-svg";
 
-import { Checkbox, colors, SectionLabel, tactile, TextButton } from "@/components/ui";
+import { Checkbox, colors, SectionLabel, tactile, TextButton, useNow } from "@/components/ui";
 import { addDays, dayKey, streak } from "@/lib/days";
 import { toHijri } from "@/lib/hijri";
 import { locate } from "@/lib/location";
 import { formatTime, nextPrayer, PRAYERS, prayerTimes } from "@/lib/prayer";
 import { useStore } from "@/lib/store";
-
-/** Ticks once a minute so the countdown, "next prayer" and the date roll over on their own. */
-function useNow() {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 30_000);
-    return () => clearInterval(id);
-  }, []);
-  return now;
-}
 
 export default function Today() {
   const { t, i18n } = useTranslation();

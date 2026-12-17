@@ -309,5 +309,55 @@
     "errorTitle": "Algo salió mal",
     "errorBody": "Recarga para continuar. Tus datos están a salvo.",
     "reload": "Recargar"
+  },
+  "ummah": {
+    "write": "Escribir una publicación",
+    "emptyTitle": "Aún no hay nada",
+    "emptyBody": "Sé el primero en compartir algo beneficioso.",
+    "hadith": "«Quien cubra a un musulmán, Allah lo cubrirá.»",
+    "hadithSource": "Bujari",
+    "post": "Publicación",
+    "back": "Volver a Ummah",
+    "missing": "Esta publicación ya no existe.",
+    "you": "Tú",
+    "deleteComment": "Eliminar tu comentario",
+    "replyPlaceholder": "Escribe una respuesta amable…",
+    "send": "Enviar respuesta",
+    "postPlaceholder": "Comparte algo beneficioso…",
+    "share": "Publicar",
+    "justNow": "Ahora",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "days": "{{count}} d",
+    "like_one": "{{count}} me gusta",
+    "like_other": "{{count}} me gusta",
+    "commentCount_one": "{{count}} comentario",
+    "commentCount_other": "{{count}} comentarios",
+    "comments_one": "{{count}} comentario",
+    "comments_other": "{{count}} comentarios"
+  },
+  "adab": {
+    "title": "Antes de publicar",
+    "subtitle": "Nuestro adab en este espacio",
+    "dontShow": "No volver a mostrar",
+    "understand": "Entendido",
+    "rules": {
+      "respect": {
+        "title": "Trato respetuoso",
+        "body": "Habla con calidez, paciencia y buena opinión de los demás."
+      },
+      "modesty": {
+        "title": "Pudor y cortesía",
+        "body": "Mantén un lenguaje, tono y reflexiones dignos."
+      },
+      "constructive": {
+        "title": "Participación constructiva",
+        "body": "Anímense mutuamente en la adoración y el crecimiento constante."
+      },
+      "harassment": {
+        "title": "Sin acoso",
+        "body": "Nunca te burles, avergüences ni ataques a nadie."
+      }
+    }
   }
 }

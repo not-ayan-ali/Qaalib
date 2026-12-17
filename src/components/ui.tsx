@@ -1,5 +1,5 @@
 import { Check } from "lucide-react-native";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { I18nManager, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -153,4 +153,14 @@ export function SectionLabel({ children }: { children: string }) {
   return (
     <Text className="font-label text-label-caps text-on-surface-variant uppercase">{children}</Text>
   );
+}
+
+/** The current time, refreshed every 30 seconds so clocks, countdowns and ages roll over on their own. */
+export function useNow() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  return now;
 }

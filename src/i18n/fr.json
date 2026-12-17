@@ -309,5 +309,55 @@
     "errorTitle": "Un problème est survenu",
     "errorBody": "Rechargez pour continuer. Vos données sont en sécurité.",
     "reload": "Recharger"
+  },
+  "ummah": {
+    "write": "Écrire un message",
+    "emptyTitle": "Rien ici pour l'instant",
+    "emptyBody": "Soyez le premier à partager quelque chose de bénéfique.",
+    "hadith": "« Quiconque couvre un musulman, Allah le couvrira. »",
+    "hadithSource": "Bukhari",
+    "post": "Message",
+    "back": "Retour à Ummah",
+    "missing": "Ce message n'existe plus.",
+    "you": "Vous",
+    "deleteComment": "Supprimer votre commentaire",
+    "replyPlaceholder": "Écrivez une réponse bienveillante…",
+    "send": "Envoyer la réponse",
+    "postPlaceholder": "Partagez quelque chose de bénéfique…",
+    "share": "Publier",
+    "justNow": "À l'instant",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "days": "{{count}} j",
+    "like_one": "{{count}} j'aime",
+    "like_other": "{{count}} j'aime",
+    "commentCount_one": "{{count}} commentaire",
+    "commentCount_other": "{{count}} commentaires",
+    "comments_one": "{{count}} commentaire",
+    "comments_other": "{{count}} commentaires"
+  },
+  "adab": {
+    "title": "Avant de publier",
+    "subtitle": "Notre adab dans cet espace",
+    "dontShow": "Ne plus afficher",
+    "understand": "J'ai compris",
+    "rules": {
+      "respect": {
+        "title": "Interaction respectueuse",
+        "body": "Parlez aux autres avec chaleur, patience et bonne opinion."
+      },
+      "modesty": {
+        "title": "Pudeur et bienséance",
+        "body": "Gardez un langage, un ton et des réflexions dignes."
+      },
+      "constructive": {
+        "title": "Engagement constructif",
+        "body": "Encouragez-vous dans l'adoration et une croissance régulière."
+      },
+      "harassment": {
+        "title": "Pas de harcèlement",
+        "body": "Ne moquez, n'humiliez ni ne ciblez jamais personne."
+      }
+    }
   }
 }
