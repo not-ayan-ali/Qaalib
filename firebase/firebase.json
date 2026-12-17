@@ -1,0 +1,5 @@
+{
+  "firestore": { "rules": "firestore.rules" },
+  "functions": [{ "source": "functions", "predeploy": ["npm --prefix functions run build"] }],
+  "emulators": { "firestore": { "port": 8080 }, "singleProjectMode": true }
+}

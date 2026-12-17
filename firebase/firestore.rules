@@ -1,0 +1,103 @@
+rules_version = '2';
+
+// Qaalib. Users own their data; shared counters (likes, comments, joined, stats) are written only by
+// Cloud Functions, which bypass these rules. Admins carry the `admin` custom claim.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isUser(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() { return signedIn() && request.auth.token.get('admin', false) == true; }
+    function text(field, max) {
+      return request.resource.data[field] is string
+        && request.resource.data[field].size() > 0
+        && request.resource.data[field].size() <= max;
+    }
+    function only(fields) { return request.resource.data.keys().hasOnly(fields); }
+
+    // Profile, settings, habits, days, qada, conversations: private to the user.
+    match /users/{uid}/{document=**} {
+      allow read, write: if isUser(uid);
+    }
+
+    match /posts/{postId} {
+      allow read: if signedIn();
+      allow create: if isUser(request.resource.data.authorId)
+        && only(['authorId', 'authorName', 'text', 'createdAt', 'likes', 'comments'])
+        && text('text', 1000)
+        && request.resource.data.authorName is string
+        && request.resource.data.authorName.size() <= 40
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.likes == 0
+        && request.resource.data.comments == 0;
+      allow delete: if isUser(resource.data.authorId) || isAdmin();
+      // No client updates: the counts belong to the functions.
+
+      // One doc per user who liked the post, id = their uid.
+      match /likes/{uid} {
+        allow read: if signedIn();
+        allow create: if isUser(uid) && only([]);
+        allow delete: if isUser(uid);
+      }
+
+      match /comments/{commentId} {
+        allow read: if signedIn();
+        allow create: if isUser(request.resource.data.authorId)
+          && only(['authorId', 'authorName', 'text', 'createdAt'])
+          && text('text', 500)
+          && request.resource.data.authorName is string
+          && request.resource.data.authorName.size() <= 40
+          && request.resource.data.createdAt == request.time;
+        allow delete: if isUser(resource.data.authorId) || isAdmin();
+      }
+    }
+
+    match /challenges/{challengeId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+
+      // A user's progress; id = their uid. The restore can be used once and never given back.
+      match /members/{uid} {
+        allow read: if isUser(uid);
+        allow create: if isUser(uid)
+          && only(['start', 'done', 'restoreUsed'])
+          && request.resource.data.start is string
+          && request.resource.data.done is list
+          && request.resource.data.restoreUsed == false;
+        allow update: if isUser(uid)
+          && only(['start', 'done', 'restoreUsed'])
+          && request.resource.data.start == resource.data.start
+          && request.resource.data.done is list
+          && request.resource.data.done.size() <= 400
+          && (resource.data.restoreUsed == false || request.resource.data.restoreUsed == true);
+        allow delete: if isUser(uid);
+      }
+    }
+
+    // Moderation queues: anyone signed in can file, only admins can read or clear.
+    match /reports/{reportId} {
+      allow create: if isUser(request.resource.data.reporterId)
+        && only(['reporterId', 'postId', 'createdAt'])
+        && request.resource.data.postId is string
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+    }
+    match /suggestions/{suggestionId} {
+      allow create: if isUser(request.resource.data.authorId)
+        && only(['authorId', 'title', 'description', 'type', 'days', 'createdAt'])
+        && text('title', 60)
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 400
+        && request.resource.data.type in ['quran', 'hadith', 'dhikr', 'custom']
+        && request.resource.data.days is int
+        && request.resource.data.days >= 7
+        && request.resource.data.days <= 90
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+    }
+
+    // "The Ummah today" counters.
+    match /stats/{document=**} {
+      allow read: if signedIn();
+    }
+  }
+}
