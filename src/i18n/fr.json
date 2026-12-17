@@ -1,0 +1,120 @@
+{
+  "common": {
+    "continue": "Continuer",
+    "notNow": "Pas maintenant",
+    "comingSoon": "Dans une prochaine mise à jour"
+  },
+  "welcome": {
+    "salaam": "Assalamu alaikum",
+    "title": "Prier à l'heure.\nLire chaque jour.\nSe souvenir souvent.",
+    "body": "Un endroit calme pour rester régulier dans ta salah, ton Coran et ton dhikr.",
+    "google": "Continuer avec Google",
+    "googleSoon": "La connexion Google arrive bientôt. Continue en invité pour l'instant ; tes données restent sur ce téléphone.",
+    "guest": "Continuer en invité",
+    "terms": "En continuant, tu acceptes les Conditions et la Politique de confidentialité"
+  },
+  "language": {
+    "title": "Choisis ta langue",
+    "subtitle": "Tu pourras la changer plus tard dans les Réglages."
+  },
+  "keepTime": {
+    "title": "Laisse Qaalib garder l'heure pour toi",
+    "locationTitle": "Les horaires de prière là où tu es",
+    "locationBody": "Sert à calculer précisément les heures de salah et la direction de la Qibla. Jamais partagé.",
+    "locationDenied": "L'accès à la position n'a pas été accordé. Tu peux l'autoriser dans les réglages du téléphone.",
+    "remindersTitle": "Adhan et rappels",
+    "remindersBody": "Un rappel doux à chaque prière, et un adhan si tu le souhaites.",
+    "method": "Méthode de calcul",
+    "methods": {
+      "mwl": "Ligue islamique mondiale",
+      "isna": "ISNA (Amérique du Nord)",
+      "makkah": "Umm al-Qura (La Mecque)",
+      "egypt": "Autorité générale égyptienne",
+      "karachi": "Université des sciences islamiques, Karachi"
+    }
+  },
+  "practices": {
+    "title": "Que veux-tu garder ?",
+    "subtitle": "Choisis-en quelques-unes pour commencer. Tu peux ajouter les tiennes à tout moment.",
+    "salah": "Salah",
+    "fivePrayers": "Les cinq prières quotidiennes",
+    "fivePrayersHint": "Horaires calculés selon ta position",
+    "alwaysOn": "Toujours actif",
+    "daily": "Pratique quotidienne",
+    "asr": "Heure de l'Asr",
+    "standard": "Standard",
+    "hanafi": "Hanafite",
+    "quote": "« Les actes les plus aimés sont les plus réguliers, même s'ils sont petits. »",
+    "start": "Commencer ma journée",
+    "items": {
+      "quran": { "name": "Lecture du Coran", "hint": "Quelques pages chaque jour" },
+      "dhikr": { "name": "Dhikr du matin et du soir", "hint": "Rappel paisible après Fajr et Asr" },
+      "kahf": {
+        "name": "Sourate Al-Kahf le vendredi",
+        "hint": "Une lumière d'un vendredi à l'autre"
+      },
+      "tahajjud": { "name": "Tahajjud", "hint": "Prière de fin de nuit avant Fajr" },
+      "fasts": {
+        "name": "Jeûnes sunna du lundi et du jeudi",
+        "hint": "Jeûne surérogatoire deux fois par semaine"
+      }
+    }
+  },
+  "prayers": {
+    "fajr": "Fajr",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "today": {
+    "nextPrayer": "Prochaine prière",
+    "in": "dans {{time}}",
+    "hoursMinutes": "{{h}} h {{m}} min",
+    "minutes": "{{m}} min",
+    "progress": "{{done}} sur {{total}} accomplis aujourd'hui",
+    "salah": "Salah",
+    "practice": "Pratique quotidienne",
+    "streak": "{{count}} jours d'affilée",
+    "addHabit": "+ Ajouter une habitude",
+    "previousDay": "Jour précédent",
+    "nextDay": "Jour suivant",
+    "noLocation": "Indique ta position pour voir les horaires de prière",
+    "hijri": "{{day}} {{month}} {{year}} AH"
+  },
+  "categories": { "salah": "Salah", "quran": "Coran", "dhikr": "Dhikr", "custom": "Autre" },
+  "categoryTags": { "salah": "Salah", "quran": "Récitation", "dhikr": "Dhikr", "custom": "Autre" },
+  "hijriMonths": [
+    "Mouharram",
+    "Safar",
+    "Rabi al-Awwal",
+    "Rabi ath-Thani",
+    "Joumada al-Oula",
+    "Joumada ath-Thania",
+    "Rajab",
+    "Chaabane",
+    "Ramadan",
+    "Chawwal",
+    "Dhou al-Qi'da",
+    "Dhou al-Hijja"
+  ],
+  "newHabit": {
+    "title": "Nouvelle habitude",
+    "name": "Nom de l'habitude",
+    "category": "Catégorie",
+    "remind": "Me le rappeler",
+    "time": "Heure du rappel {{time}}",
+    "repeat": "Répéter",
+    "save": "Enregistrer",
+    "dayLetters": ["D", "L", "M", "M", "J", "V", "S"]
+  },
+  "intention": {
+    "label": "Niyya · {{day}}",
+    "title": "Quelle est ton intention pour aujourd'hui ?",
+    "input": "Intention du jour",
+    "suggestions": ["Patience", "Gratitude", "Quête du savoir"],
+    "set": "Poser mon intention",
+    "skip": "Passer aujourd'hui"
+  },
+  "tabs": { "today": "Aujourd'hui", "reflect": "Méditer", "ummah": "Oumma", "ask": "Demander" }
+}

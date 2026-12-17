@@ -4,7 +4,14 @@ import i18n, { changeLanguage } from "i18next";
 import { initReactI18next } from "react-i18next";
 import { I18nManager } from "react-native";
 
+import ar from "./ar.json";
+import bn from "./bn.json";
 import en from "./en.json";
+import es from "./es.json";
+import fr from "./fr.json";
+import id from "./id.json";
+import tr from "./tr.json";
+import ur from "./ur.json";
 
 /** Order and names as in the Choose language design. */
 export const LANGUAGES = [
@@ -27,7 +34,13 @@ export function deviceLanguage(): string {
 
 // eslint-disable-next-line import/no-named-as-default-member -- i18next documents the default instance this way
 i18n.use(initReactI18next).init({
-  resources: { en: { translation: en } },
+  // shortcut: machine translations, to be reviewed by native speakers in Sprint 6.
+  resources: Object.fromEntries(
+    Object.entries({ en, ar, ur, fr, es, id, tr, bn }).map(([code, translation]) => [
+      code,
+      { translation },
+    ]),
+  ),
   lng: "en",
   fallbackLng: "en",
   interpolation: { escapeValue: false },

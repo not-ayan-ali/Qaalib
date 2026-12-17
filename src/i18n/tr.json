@@ -1,0 +1,117 @@
+{
+  "common": {
+    "continue": "Devam",
+    "notNow": "Şimdi değil",
+    "comingSoon": "Sonraki bir güncellemede geliyor"
+  },
+  "welcome": {
+    "salaam": "Esselâmü aleyküm",
+    "title": "Namazını vaktinde kıl.\nHer gün oku.\nSık sık zikret.",
+    "body": "Namazında, Kur'an'ında ve zikrinde istikrarlı olman için sakin bir yer.",
+    "google": "Google ile devam et",
+    "googleSoon": "Google ile giriş yakında geliyor. Şimdilik misafir olarak devam et; verilerin bu telefonda kalır.",
+    "guest": "Misafir olarak devam et",
+    "terms": "Devam ederek Koşulları ve Gizlilik Politikasını kabul etmiş olursun"
+  },
+  "language": {
+    "title": "Dilini seç",
+    "subtitle": "Bunu daha sonra Ayarlar'dan değiştirebilirsin."
+  },
+  "keepTime": {
+    "title": "Vakitleri Qaalib takip etsin",
+    "locationTitle": "Bulunduğun yerin namaz vakitleri",
+    "locationBody": "Namaz vakitlerini ve kıble yönünü doğru hesaplamak için kullanılır. Asla paylaşılmaz.",
+    "locationDenied": "Konum izni verilmedi. Telefon ayarlarından izin verebilirsin.",
+    "remindersTitle": "Ezan ve hatırlatıcılar",
+    "remindersBody": "Her namazda nazik bir hatırlatma, istersen ezan da.",
+    "method": "Hesaplama yöntemi",
+    "methods": {
+      "mwl": "Dünya Müslüman Birliği",
+      "isna": "ISNA (Kuzey Amerika)",
+      "makkah": "Ümmü'l-Kurâ (Mekke)",
+      "egypt": "Mısır Genel Otoritesi",
+      "karachi": "İslami İlimler Üniversitesi, Karaçi"
+    }
+  },
+  "practices": {
+    "title": "Neleri sürdürmek istersin?",
+    "subtitle": "Başlamak için birkaç tane seç. Kendi alışkanlıklarını istediğin zaman ekleyebilirsin.",
+    "salah": "Namaz",
+    "fivePrayers": "Beş vakit namaz",
+    "fivePrayersHint": "Vakitler konumuna göre ayarlanır",
+    "alwaysOn": "Her zaman açık",
+    "daily": "Günlük ibadet",
+    "asr": "İkindi vakti",
+    "standard": "Standart",
+    "hanafi": "Hanefi",
+    "quote": "\"Amellerin en sevimlisi, az da olsa devamlı olanıdır.\"",
+    "start": "Günüme başla",
+    "items": {
+      "quran": { "name": "Kur'an okumak", "hint": "Her gün birkaç sayfa" },
+      "dhikr": { "name": "Sabah ve akşam zikri", "hint": "Sabah ve ikindiden sonra sessiz zikir" },
+      "kahf": { "name": "Cuma günü Kehf Suresi", "hint": "İki Cuma arası bir nur" },
+      "tahajjud": { "name": "Teheccüd", "hint": "Sabahtan önce gece namazı" },
+      "fasts": {
+        "name": "Pazartesi ve perşembe sünnet orucu",
+        "hint": "Haftada iki gün nafile oruç"
+      }
+    }
+  },
+  "prayers": {
+    "fajr": "Sabah",
+    "dhuhr": "Öğle",
+    "asr": "İkindi",
+    "maghrib": "Akşam",
+    "isha": "Yatsı"
+  },
+  "today": {
+    "nextPrayer": "Sıradaki namaz",
+    "in": "{{time}} sonra",
+    "hoursMinutes": "{{h}} sa {{m}} dk",
+    "minutes": "{{m}} dk",
+    "progress": "Bugün {{total}} içinden {{done}} tamamlandı",
+    "salah": "Namaz",
+    "practice": "Günlük ibadet",
+    "streak": "{{count}} gün üst üste",
+    "addHabit": "+ Alışkanlık ekle",
+    "previousDay": "Önceki gün",
+    "nextDay": "Sonraki gün",
+    "noLocation": "Namaz vakitlerini görmek için konumunu ayarla",
+    "hijri": "{{day}} {{month}} {{year}} H"
+  },
+  "categories": { "salah": "Namaz", "quran": "Kur'an", "dhikr": "Zikir", "custom": "Diğer" },
+  "categoryTags": { "salah": "Namaz", "quran": "Tilavet", "dhikr": "Zikir", "custom": "Diğer" },
+  "hijriMonths": [
+    "Muharrem",
+    "Safer",
+    "Rebiülevvel",
+    "Rebiülahir",
+    "Cemaziyelevvel",
+    "Cemaziyelahir",
+    "Recep",
+    "Şaban",
+    "Ramazan",
+    "Şevval",
+    "Zilkade",
+    "Zilhicce"
+  ],
+  "newHabit": {
+    "title": "Yeni alışkanlık",
+    "name": "Alışkanlık adı",
+    "category": "Kategori",
+    "remind": "Bana hatırlat",
+    "time": "Hatırlatma saati {{time}}",
+    "repeat": "Tekrarla",
+    "save": "Alışkanlığı kaydet",
+    "dayLetters": ["P", "P", "S", "Ç", "P", "C", "C"]
+  },
+  "intention": {
+    "label": "Niyet · {{day}}",
+    "title": "Bugün için niyetin ne?",
+    "input": "Bugünün niyeti",
+    "suggestions": ["Sabır", "Şükür", "İlim talebi"],
+    "set": "Niyet et",
+    "skip": "Bugün geç"
+  },
+  "tabs": { "today": "Bugün", "reflect": "Tefekkür", "ummah": "Ümmet", "ask": "Sor" }
+}

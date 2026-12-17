@@ -2,10 +2,8 @@
   "common": {
     "continue": "Continue",
     "notNow": "Not now",
-    "step": "Step {{n}} of 3",
     "comingSoon": "Coming in a later update"
   },
-  "splash": { "tagline": "your own companion", "loading": "Loading Qaalib" },
   "welcome": {
     "salaam": "Assalamu alaikum",
     "title": "Pray on time.\nRead daily.\nRemember often.",
@@ -49,13 +47,22 @@
     "quote": "\"The most beloved deeds are the consistent ones, even if small.\"",
     "start": "Start my day",
     "items": {
-      "quran": { "name": "Quran reading", "hint": "A few pages each day" },
+      "quran": {
+        "name": "Quran reading",
+        "hint": "A few pages each day"
+      },
       "dhikr": {
         "name": "Morning and evening dhikr",
         "hint": "Quiet remembrance after Fajr and Asr"
       },
-      "kahf": { "name": "Surah Al-Kahf on Friday", "hint": "Weekly light between two Fridays" },
-      "tahajjud": { "name": "Tahajjud", "hint": "Late-night prayer before Fajr" },
+      "kahf": {
+        "name": "Surah Al-Kahf on Friday",
+        "hint": "Weekly light between two Fridays"
+      },
+      "tahajjud": {
+        "name": "Tahajjud",
+        "hint": "Late-night prayer before Fajr"
+      },
       "fasts": {
         "name": "Sunnah fasts, Monday and Thursday",
         "hint": "Voluntary fasting twice a week"
@@ -84,8 +91,18 @@
     "noLocation": "Set your location to see prayer times",
     "hijri": "{{day}} {{month}} {{year}} AH"
   },
-  "categories": { "salah": "Salah", "quran": "Quran", "dhikr": "Dhikr", "custom": "Custom" },
-  "categoryTags": { "salah": "Salah", "quran": "Recitation", "dhikr": "Dhikr", "custom": "Custom" },
+  "categories": {
+    "salah": "Salah",
+    "quran": "Quran",
+    "dhikr": "Dhikr",
+    "custom": "Custom"
+  },
+  "categoryTags": {
+    "salah": "Salah",
+    "quran": "Recitation",
+    "dhikr": "Dhikr",
+    "custom": "Custom"
+  },
   "hijriMonths": [
     "Muharram",
     "Safar",
@@ -118,5 +135,10 @@
     "set": "Set intention",
     "skip": "Skip today"
   },
-  "tabs": { "today": "Today", "reflect": "Reflect", "ummah": "Ummah", "ask": "Ask" }
+  "tabs": {
+    "today": "Today",
+    "reflect": "Reflect",
+    "ummah": "Ummah",
+    "ask": "Ask"
+  }
 }

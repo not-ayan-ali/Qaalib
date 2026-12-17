@@ -1,0 +1,114 @@
+{
+  "common": {
+    "continue": "Lanjutkan",
+    "notNow": "Nanti saja",
+    "comingSoon": "Hadir di pembaruan berikutnya"
+  },
+  "welcome": {
+    "salaam": "Assalamu'alaikum",
+    "title": "Salat tepat waktu.\nMengaji setiap hari.\nBanyak berzikir.",
+    "body": "Tempat yang tenang untuk menjaga konsistensi salat, Al-Qur'an, dan zikirmu.",
+    "google": "Lanjutkan dengan Google",
+    "googleSoon": "Masuk dengan Google segera hadir. Untuk sekarang lanjutkan sebagai tamu; datamu tetap di ponsel ini.",
+    "guest": "Lanjutkan sebagai tamu",
+    "terms": "Dengan melanjutkan, kamu menyetujui Ketentuan dan Kebijakan Privasi"
+  },
+  "language": {
+    "title": "Pilih bahasamu",
+    "subtitle": "Kamu bisa mengubahnya nanti di Pengaturan."
+  },
+  "keepTime": {
+    "title": "Biarkan Qaalib menjaga waktumu",
+    "locationTitle": "Jadwal salat sesuai lokasimu",
+    "locationBody": "Dipakai untuk menghitung waktu salat dan arah kiblat secara akurat. Tidak pernah dibagikan.",
+    "locationDenied": "Izin lokasi tidak diberikan. Kamu bisa mengizinkannya di pengaturan ponsel.",
+    "remindersTitle": "Azan dan pengingat",
+    "remindersBody": "Pengingat lembut di setiap waktu salat, dan azan jika kamu mau.",
+    "method": "Metode perhitungan",
+    "methods": {
+      "mwl": "Liga Muslim Dunia",
+      "isna": "ISNA (Amerika Utara)",
+      "makkah": "Umm al-Qura (Makkah)",
+      "egypt": "Otoritas Umum Survei Mesir",
+      "karachi": "Universitas Ilmu Islam, Karachi"
+    }
+  },
+  "practices": {
+    "title": "Apa yang ingin kamu jaga?",
+    "subtitle": "Pilih beberapa untuk memulai. Kamu bisa menambah sendiri kapan saja.",
+    "salah": "Salat",
+    "fivePrayers": "Salat lima waktu",
+    "fivePrayersHint": "Waktu diatur dari lokasimu",
+    "alwaysOn": "Selalu aktif",
+    "daily": "Amalan harian",
+    "asr": "Waktu Asar",
+    "standard": "Standar",
+    "hanafi": "Hanafi",
+    "quote": "\"Amalan yang paling dicintai adalah yang terus-menerus, meskipun sedikit.\"",
+    "start": "Mulai hariku",
+    "items": {
+      "quran": { "name": "Membaca Al-Qur'an", "hint": "Beberapa halaman setiap hari" },
+      "dhikr": { "name": "Zikir pagi dan petang", "hint": "Zikir tenang setelah Subuh dan Asar" },
+      "kahf": { "name": "Surah Al-Kahfi di hari Jumat", "hint": "Cahaya di antara dua Jumat" },
+      "tahajjud": { "name": "Tahajud", "hint": "Salat malam sebelum Subuh" },
+      "fasts": { "name": "Puasa sunah Senin dan Kamis", "hint": "Puasa sunah dua kali seminggu" }
+    }
+  },
+  "prayers": {
+    "fajr": "Subuh",
+    "dhuhr": "Zuhur",
+    "asr": "Asar",
+    "maghrib": "Magrib",
+    "isha": "Isya"
+  },
+  "today": {
+    "nextPrayer": "Salat berikutnya",
+    "in": "dalam {{time}}",
+    "hoursMinutes": "{{h}} j {{m}} m",
+    "minutes": "{{m}} m",
+    "progress": "{{done}} dari {{total}} selesai hari ini",
+    "salah": "Salat",
+    "practice": "Amalan harian",
+    "streak": "{{count}} hari berturut-turut",
+    "addHabit": "+ Tambah kebiasaan",
+    "previousDay": "Hari sebelumnya",
+    "nextDay": "Hari berikutnya",
+    "noLocation": "Atur lokasimu untuk melihat jadwal salat",
+    "hijri": "{{day}} {{month}} {{year}} H"
+  },
+  "categories": { "salah": "Salat", "quran": "Al-Qur'an", "dhikr": "Zikir", "custom": "Lainnya" },
+  "categoryTags": { "salah": "Salat", "quran": "Tilawah", "dhikr": "Zikir", "custom": "Lainnya" },
+  "hijriMonths": [
+    "Muharram",
+    "Safar",
+    "Rabiul Awal",
+    "Rabiul Akhir",
+    "Jumadil Awal",
+    "Jumadil Akhir",
+    "Rajab",
+    "Syakban",
+    "Ramadan",
+    "Syawal",
+    "Zulkaidah",
+    "Zulhijah"
+  ],
+  "newHabit": {
+    "title": "Kebiasaan baru",
+    "name": "Nama kebiasaan",
+    "category": "Kategori",
+    "remind": "Ingatkan aku",
+    "time": "Waktu pengingat {{time}}",
+    "repeat": "Ulangi",
+    "save": "Simpan kebiasaan",
+    "dayLetters": ["M", "S", "S", "R", "K", "J", "S"]
+  },
+  "intention": {
+    "label": "Niat · {{day}}",
+    "title": "Apa niatmu hari ini?",
+    "input": "Niat hari ini",
+    "suggestions": ["Sabar", "Syukur", "Menuntut ilmu"],
+    "set": "Tetapkan niat",
+    "skip": "Lewati hari ini"
+  },
+  "tabs": { "today": "Hari ini", "reflect": "Renungan", "ummah": "Umat", "ask": "Tanya" }
+}
