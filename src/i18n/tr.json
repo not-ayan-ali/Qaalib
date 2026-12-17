@@ -34,7 +34,8 @@
       "makkah": "Ümmü'l-Kurâ (Mekke)",
       "egypt": "Mısır Genel Otoritesi",
       "karachi": "İslami İlimler Üniversitesi, Karaçi"
-    }
+    },
+    "methodHint": "Vakitler telefonunda hesaplanır. Yerel camindeki vakitlerden farklıysa başka bir yöntem dene."
   },
   "practices": {
     "title": "Neleri sürdürmek istersin?",
@@ -171,7 +172,8 @@
     "suhoor": "İmsak",
     "iftar": "İftar",
     "findQibla": "Kıbleyi bul",
-    "year": "{{year}} H"
+    "year": "{{year}} H",
+    "changeMethod": "Yöntemi değiştir"
   },
   "qibla": {
     "label": "Kıble",

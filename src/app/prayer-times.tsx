@@ -153,6 +153,18 @@ export default function PrayerTimes() {
             ))}
           </View>
         ) : null}
+
+        <View className="gap-1">
+          <Text className="font-body text-on-surface-variant text-[13px] leading-5">
+            {t(`keepTime.methods.${method}`)} · {t("keepTime.methodHint")}
+          </Text>
+          <View className="items-start">
+            <TextButton
+              label={t("prayerTimes.changeMethod")}
+              onPress={() => router.push("/settings")}
+            />
+          </View>
+        </View>
       </View>
     </Screen>
   );

@@ -34,7 +34,8 @@
       "makkah": "Umm al-Qura (La Mecque)",
       "egypt": "Autorité générale égyptienne",
       "karachi": "Université des sciences islamiques, Karachi"
-    }
+    },
+    "methodHint": "Les horaires sont calculés sur ton téléphone. S'ils diffèrent de ta mosquée, essaie une autre méthode."
   },
   "practices": {
     "title": "Que veux-tu garder ?",
@@ -171,7 +172,8 @@
     "suhoor": "Fin du suhoor",
     "iftar": "Iftar",
     "findQibla": "Trouver la Qibla",
-    "year": "{{year}} AH"
+    "year": "{{year}} AH",
+    "changeMethod": "Changer de méthode"
   },
   "qibla": {
     "label": "Qibla",

@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Bell, ChevronDown, MapPin } from "@/components/icons";
+import { Bell, ChevronDown, ChevronRight, MapPin } from "@/components/icons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
@@ -16,12 +16,12 @@ import {
 } from "@/components/ui";
 import { locate } from "@/lib/location";
 import { METHODS, type Method } from "@/lib/prayer";
-import { enableNotifications } from "@/lib/reminders";
+import { ADHAN_VOICES, enableNotifications } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
 
 export default function KeepTime() {
   const { t } = useTranslation();
-  const { coords, notifications, method, set } = useStore();
+  const { coords, notifications, method, adhanVoice, set } = useStore();
   const [denied, setDenied] = useState(false);
   const [methodsOpen, setMethodsOpen] = useState(false);
 
@@ -75,6 +75,22 @@ export default function KeepTime() {
             value={notifications}
             onChange={toggleNotifications}
           />
+          {notifications ? (
+            // Ask for the Adhan right after reminders are turned on.
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push("/adhan-voice")}
+              className="active:bg-surface-container min-h-11 flex-row items-center justify-between gap-3 rounded px-1 py-2"
+            >
+              <View className="min-w-0 flex-1 gap-0.5">
+                <SectionLabel>{t("settings.adhanSound")}</SectionLabel>
+                <Text numberOfLines={1} className="font-body text-body-md text-on-surface">
+                  {ADHAN_VOICES.find((v) => v.id === adhanVoice)?.name ?? t("adhanVoice.default")}
+                </Text>
+              </View>
+              <ChevronRight size={18} strokeWidth={1.5} color={colors.onSurfaceVariant} />
+            </Pressable>
+          ) : null}
         </View>
 
         <View className="gap-1.5 pt-1">
@@ -114,6 +130,9 @@ export default function KeepTime() {
               ))}
             </View>
           ) : null}
+          <Text className="font-body text-on-surface-variant pt-1 text-[13px] leading-5">
+            {t("keepTime.methodHint")}
+          </Text>
         </View>
       </View>
     </Screen>

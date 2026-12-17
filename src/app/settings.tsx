@@ -121,6 +121,11 @@ export default function Settings() {
               }}
             />
           ) : null}
+          {open === "method" ? (
+            <Text className="font-body text-on-surface-variant px-1 text-[13px] leading-5">
+              {t("keepTime.methodHint")}
+            </Text>
+          ) : null}
           <Row label={t("settings.location")}>
             <View className="min-w-0 shrink flex-row items-center gap-1">
               <Text

@@ -34,7 +34,8 @@
       "makkah": "Umm al-Qura (Makkah)",
       "egypt": "Otoritas Umum Survei Mesir",
       "karachi": "Universitas Ilmu Islam, Karachi"
-    }
+    },
+    "methodHint": "Waktu dihitung di ponselmu. Jika berbeda dengan masjid setempat, coba metode lain."
   },
   "practices": {
     "title": "Apa yang ingin kamu jaga?",
@@ -171,7 +172,8 @@
     "suhoor": "Akhir sahur",
     "iftar": "Berbuka",
     "findQibla": "Cari kiblat",
-    "year": "{{year}} H"
+    "year": "{{year}} H",
+    "changeMethod": "Ganti metode"
   },
   "qibla": {
     "label": "Kiblat",
