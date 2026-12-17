@@ -34,20 +34,24 @@ export function streak(
 }
 
 /**
- * Counts, per prayer, the finished days after `lastChecked` (a day key) up to yesterday
- * on which the prayer was not ticked.
+ * Counts, per prayer, the times that ended after `since` (ms) and by `now` without being ticked.
+ * `endOf` gives when a prayer's time ends on a day, so a prayer becomes qada only once its time is over.
  */
-export function missedPrayers(
-  lastChecked: string,
+export function missedPrayers<P extends string>(
+  since: number,
   now: Date,
-  prayers: readonly string[],
-  doneOn: (key: string, prayer: string) => boolean,
-): Record<string, number> {
-  const counts = Object.fromEntries(prayers.map((p) => [p, 0]));
-  for (let i = 1; i <= 3660; i++) {
-    const key = dayKey(addDays(now, -i));
-    if (key <= lastChecked) break;
-    for (const p of prayers) if (!doneOn(key, p)) counts[p]++;
+  prayers: readonly P[],
+  endOf: (day: Date, prayer: P) => Date,
+  doneOn: (key: string, prayer: P) => boolean,
+): Record<P, number> {
+  const counts = Object.fromEntries(prayers.map((p) => [p, 0])) as Record<P, number>;
+  for (let i = 0; i <= 3660; i++) {
+    const day = addDays(now, -i);
+    if (addDays(day, 1).setHours(0, 0, 0, 0) <= since) break; // every prayer of this day ended before `since`
+    for (const p of prayers) {
+      const end = endOf(day, p).getTime();
+      if (end > since && end <= now.getTime() && !doneOn(dayKey(day), p)) counts[p]++;
+    }
   }
   return counts;
 }

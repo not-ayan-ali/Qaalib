@@ -22,6 +22,24 @@ export function prayerTimes(date: Date, coords: Coords, method: Method, madhab: 
   return new PrayerTimes(new Coordinates(coords.latitude, coords.longitude), date, params);
 }
 
+/**
+ * When a prayer's time ends on `day`: Fajr at sunrise, Dhuhr at Asr, Asr at Maghrib, Maghrib at Isha,
+ * Isha at midnight (the app's day ends then, so it can't be ticked later). Without a location every
+ * prayer ends at midnight.
+ */
+export function prayerEnd(
+  day: Date,
+  prayer: Prayer,
+  coords: Coords | null,
+  method: Method,
+  madhab: Madhab,
+): Date {
+  const midnight = new Date(addDays(day, 1).setHours(0, 0, 0, 0));
+  if (!coords || prayer === "isha") return midnight;
+  const t = prayerTimes(day, coords, method, madhab);
+  return { fajr: t.sunrise, dhuhr: t.asr, asr: t.maghrib, maghrib: t.isha }[prayer];
+}
+
 /** The next of the five prayers after `now`, rolling over to tomorrow's Fajr after Isha. */
 export function nextPrayer(now: Date, coords: Coords, method: Method, madhab: Madhab) {
   const today = prayerTimes(now, coords, method, madhab);

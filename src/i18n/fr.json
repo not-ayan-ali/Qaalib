@@ -134,13 +134,25 @@
     "time": "Heure du rappel {{time}}",
     "repeat": "Répéter",
     "save": "Enregistrer",
-    "dayLetters": ["D", "L", "M", "M", "J", "V", "S"]
+    "dayLetters": [
+      "D",
+      "L",
+      "M",
+      "M",
+      "J",
+      "V",
+      "S"
+    ]
   },
   "intention": {
     "label": "Niyya · {{day}}",
     "title": "Quelle est ton intention pour aujourd'hui ?",
     "input": "Intention du jour",
-    "suggestions": ["Patience", "Gratitude", "Quête du savoir"],
+    "suggestions": [
+      "Patience",
+      "Gratitude",
+      "Quête du savoir"
+    ],
     "set": "Poser mon intention",
     "skip": "Passer aujourd'hui"
   },
@@ -190,7 +202,7 @@
     "total": "Restant au total",
     "decrease": "Diminuer {{prayer}}",
     "increase": "Augmenter {{prayer}}",
-    "footer": "Les prières manquées sont ajoutées automatiquement chaque nuit",
+    "footer": "Une prière s'ajoute ici quand son heure est passée sans être cochée",
     "note_one": "Une de plus avec chaque prière et c'est rattrapé en un jour.",
     "note_other": "Une de plus avec chaque prière et c'est rattrapé en {{count}} jours.",
     "clear": "Rien à rattraper. Alhamdulillah."

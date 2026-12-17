@@ -134,13 +134,25 @@
     "time": "Reminder time {{time}}",
     "repeat": "Repeat",
     "save": "Save habit",
-    "dayLetters": ["S", "M", "T", "W", "T", "F", "S"]
+    "dayLetters": [
+      "S",
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S"
+    ]
   },
   "intention": {
     "label": "Niyyah · {{day}}",
     "title": "What is your intention for today?",
     "input": "Today's intention",
-    "suggestions": ["Patience", "Gratitude", "Seeking knowledge"],
+    "suggestions": [
+      "Patience",
+      "Gratitude",
+      "Seeking knowledge"
+    ],
     "set": "Set intention",
     "skip": "Skip today"
   },
@@ -190,7 +202,7 @@
     "total": "Remaining in total",
     "decrease": "Decrease {{prayer}}",
     "increase": "Increase {{prayer}}",
-    "footer": "Missed prayers are added automatically each night",
+    "footer": "A prayer is added here when its time ends and it isn't ticked",
     "note_one": "One extra with each prayer clears this in a day.",
     "note_other": "One extra with each prayer clears this in {{count}} days.",
     "clear": "Nothing to make up. Alhamdulillah."

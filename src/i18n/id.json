@@ -134,13 +134,25 @@
     "time": "Waktu pengingat {{time}}",
     "repeat": "Ulangi",
     "save": "Simpan kebiasaan",
-    "dayLetters": ["M", "S", "S", "R", "K", "J", "S"]
+    "dayLetters": [
+      "M",
+      "S",
+      "S",
+      "R",
+      "K",
+      "J",
+      "S"
+    ]
   },
   "intention": {
     "label": "Niat · {{day}}",
     "title": "Apa niatmu hari ini?",
     "input": "Niat hari ini",
-    "suggestions": ["Sabar", "Syukur", "Menuntut ilmu"],
+    "suggestions": [
+      "Sabar",
+      "Syukur",
+      "Menuntut ilmu"
+    ],
     "set": "Tetapkan niat",
     "skip": "Lewati hari ini"
   },
@@ -190,7 +202,7 @@
     "total": "Sisa keseluruhan",
     "decrease": "Kurangi {{prayer}}",
     "increase": "Tambah {{prayer}}",
-    "footer": "Salat yang terlewat ditambahkan otomatis setiap malam",
+    "footer": "Shalat ditambahkan di sini saat waktunya habis dan belum dicentang",
     "note_one": "Satu tambahan di tiap salat, selesai dalam sehari.",
     "note_other": "Satu tambahan di tiap salat, selesai dalam {{count}} hari.",
     "clear": "Tidak ada yang perlu diganti. Alhamdulillah."

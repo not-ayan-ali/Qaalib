@@ -3,8 +3,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { deviceLanguage } from "../i18n";
-import { addDays, dayKey, missedPrayers } from "./days";
-import { type Coords, type Madhab, type Method, PRAYERS } from "./prayer";
+import { fromKey, missedPrayers } from "./days";
+import { type Coords, type Madhab, type Method, prayerEnd, PRAYERS } from "./prayer";
 
 export type Category = "salah" | "quran" | "dhikr" | "custom";
 export type Habit = {
@@ -61,7 +61,8 @@ type State = {
   days: Record<string, DayRecord>;
   qada: Record<string, number>;
   /** Last day already counted into the Qada ledger. */
-  qadaCheckedThrough: string | null;
+  /** When missed prayers were last counted (ms). Older installs stored a day key: counted through that day. */
+  qadaCheckedThrough: number | string | null;
   set: (patch: Partial<State>) => void;
   toggleDone: (day: string, id: string) => void;
   updateDay: (day: string, patch: Partial<DayRecord>) => void;
@@ -116,19 +117,23 @@ export const useStore = create<State>()(
       catchUpQada: (now) =>
         set((s) => {
           if (s.onboardingStep < 4) return {}; // the ledger starts once the user has set up the app
-          const yesterday = dayKey(addDays(now, -1));
-          // First run: start counting from today, never backfill days before the app was used.
-          if (!s.qadaCheckedThrough) return { qadaCheckedThrough: yesterday };
-          if (yesterday <= s.qadaCheckedThrough) return {}; // already counted (or the clock moved back)
+          // First run: start counting from now, never backfill time before the app was used.
+          if (!s.qadaCheckedThrough) return { qadaCheckedThrough: now.getTime() };
+          const since =
+            typeof s.qadaCheckedThrough === "string"
+              ? fromKey(s.qadaCheckedThrough).setHours(24, 0, 0, 0)
+              : s.qadaCheckedThrough;
+          if (now.getTime() <= since) return {}; // already counted (or the clock moved back)
           const missed = missedPrayers(
-            s.qadaCheckedThrough,
+            since,
             now,
             PRAYERS,
+            (day, p) => prayerEnd(day, p, s.coords, s.method, s.madhab),
             (k, p) => !!s.days[k]?.done.includes(p),
           );
           const qada = { ...s.qada };
           for (const p of PRAYERS) qada[p] = (qada[p] ?? 0) + missed[p];
-          return { qada, qadaCheckedThrough: yesterday };
+          return { qada, qadaCheckedThrough: now.getTime() };
         }),
     }),
     { name: "qaalib", storage: createJSONStorage(() => syncStorage) },

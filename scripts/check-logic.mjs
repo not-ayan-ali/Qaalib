@@ -52,13 +52,21 @@ assert.equal(
   2,
 );
 
-// Qada: unticked prayers on finished days after the last check are counted; today is not.
+// Qada: a prayer counts once its time has ended unticked, and only if it ended after the last check.
+// Test ends: fajr at 06:00, isha at midnight. `d` is 16 Dec 12:00.
+const endOf = (day, p) =>
+  p === "fajr"
+    ? new Date(new Date(day).setHours(6, 0, 0, 0))
+    : new Date(addDays(day, 1).setHours(0, 0, 0, 0));
 const ticked = new Set(["2026-12-15:fajr", "2026-12-15:isha"]);
-const missed = missedPrayers("2026-12-13", d, ["fajr", "isha"], (k, p) => ticked.has(`${k}:${p}`));
-assert.deepEqual(missed, { fajr: 1, isha: 1 }); // 14th missed both, 15th prayed both
+const since = new Date(2026, 11, 14, 0).getTime();
+const missed = missedPrayers(since, d, ["fajr", "isha"], endOf, (k, p) => ticked.has(`${k}:${p}`));
+// 14th missed both, 15th prayed both, 16th: Fajr is over (missed), Isha hasn't ended yet.
+assert.deepEqual(missed, { fajr: 2, isha: 1 });
+// Nothing ended between 07:00 and noon.
 assert.deepEqual(
-  missedPrayers("2026-12-15", d, ["fajr"], () => false),
-  { fajr: 0 },
+  missedPrayers(new Date(2026, 11, 16, 7).getTime(), d, ["fajr", "isha"], endOf, () => false),
+  { fajr: 0, isha: 0 },
 );
 
 // Progress: share of the day's due items, and lifetime ticks by category.

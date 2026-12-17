@@ -134,13 +134,25 @@
     "time": "Hatırlatma saati {{time}}",
     "repeat": "Tekrarla",
     "save": "Alışkanlığı kaydet",
-    "dayLetters": ["P", "P", "S", "Ç", "P", "C", "C"]
+    "dayLetters": [
+      "P",
+      "P",
+      "S",
+      "Ç",
+      "P",
+      "C",
+      "C"
+    ]
   },
   "intention": {
     "label": "Niyet · {{day}}",
     "title": "Bugün için niyetin ne?",
     "input": "Bugünün niyeti",
-    "suggestions": ["Sabır", "Şükür", "İlim talebi"],
+    "suggestions": [
+      "Sabır",
+      "Şükür",
+      "İlim talebi"
+    ],
     "set": "Niyet et",
     "skip": "Bugün geç"
   },
@@ -190,7 +202,7 @@
     "total": "Toplam kalan",
     "decrease": "{{prayer}} azalt",
     "increase": "{{prayer}} artır",
-    "footer": "Kaçırılan namazlar her gece otomatik eklenir",
+    "footer": "Vakti çıkan ve işaretlenmeyen namaz buraya eklenir",
     "note_one": "Her namazla bir kaza kılarsan bir günde biter.",
     "note_other": "Her namazla bir kaza kılarsan {{count}} günde biter.",
     "clear": "Kaza borcu yok. Elhamdülillah."

@@ -42,10 +42,11 @@ export default function RootLayout() {
     scheduleReminders().catch(() => {});
   }, [language, ...reminderInputs]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Each time the app comes to the front: count yesterday's missed prayers, check notifications
-  // are still allowed, and refill reminders.
+  // Each time the app comes to the front (and each minute while open): count prayers whose time
+  // ended unticked, check notifications are still allowed, and refill reminders.
   useEffect(() => {
     useStore.getState().catchUpQada(new Date());
+    const tick = setInterval(() => useStore.getState().catchUpQada(new Date()), 60_000);
     syncNotificationPermission().catch(() => {});
     const sub = AppState.addEventListener("change", (state) => {
       if (state !== "active") return;
@@ -53,7 +54,10 @@ export default function RootLayout() {
       syncNotificationPermission().catch(() => {});
       scheduleReminders().catch(() => {});
     });
-    return () => sub.remove();
+    return () => {
+      clearInterval(tick);
+      sub.remove();
+    };
   }, []);
 
   // Tapping a prayer alarm opens the Adhan screen (also when the tap launched the app).
