@@ -153,7 +153,9 @@
     "qibla": "Kıble",
     "qada": "Kaza",
     "adhan": "Ezan",
-    "test": "Dene"
+    "test": "Dene",
+    "journal": "Günlük",
+    "progress": "İlerlemen"
   },
   "prayerTimes": {
     "title": "Namaz vakitleri",
@@ -202,5 +204,74 @@
     "subtitle": "Her namaz alarmında çalar. Dinlemek için menüde Dene'ye dokunun.",
     "default": "Telefonun bildirim sesi",
     "credits": "Emeği geçenler"
+  },
+  "reflect": {
+    "title": "Tefekkür",
+    "intention": "Bugünün niyeti",
+    "setIntention": "Bugünün niyetini belirle",
+    "hideIntention": "Bugünün niyetini gizle",
+    "ayah": "Ayet · {{theme}}",
+    "reflection": "Tefekkür",
+    "themes": {
+      "patience": {
+        "name": "Sabır",
+        "reflection": "Burada sabır namazla birlikte anılır: yalnız beklemek değil, beklerken Allah'a yönelmek."
+      },
+      "smallDeeds": {
+        "name": "Küçük ameller",
+        "reflection": "Hiçbir iyilik sayılmayacak kadar küçük değildir. Birkaç sayfa, bir zikir, güzel bir söz: hepsi görülür."
+      },
+      "gratitude": {
+        "name": "Şükür",
+        "reflection": "Şükür yalnızca bir duygu değil, bir amel. Bugün bir nimeti an ve onu güzelce kullan."
+      },
+      "intention": {
+        "name": "Niyet",
+        "reflection": "Hayatın her parçası Allah için yapıldığında ibadet olabilir. Bugünün sıradan işlerini bu niyetle yap."
+      },
+      "trust": {
+        "name": "Tevekkül",
+        "reflection": "Üzerine düşeni yap, sonucu Allah'a bırak. Kalbi dinlendiren tevekküldür."
+      },
+      "forgiveness": {
+        "name": "Bağışlanma",
+        "reflection": "Hiçbir hata Allah'ın rahmetinden büyük değildir. O'na dönüş yolu açıktır, bugün de."
+      },
+      "ease": {
+        "name": "Kolaylık",
+        "reflection": "Kolaylık yalnızca zorluktan sonra gelmez; aynı anda onunla birliktedir."
+      },
+      "knowledge": {
+        "name": "İlim",
+        "reflection": "İndirilen ilk kelime okumaya bir davetti. Bugün küçük bir şey öğrenmek ona verilen cevabın parçasıdır."
+      },
+      "kindness": {
+        "name": "İyilik",
+        "reflection": "Nasıl verdiğimiz, ne verdiğimiz kadar önemlidir. Güzel bir söz, başa kakılan bir sadakadan daha hayırlı olabilir."
+      },
+      "remembrance": {
+        "name": "Zikir",
+        "reflection": "Kalpler Allah'ı anmakla huzur bulur. Birkaç sessiz zikir anı yoğun bir günü dengeleyebilir."
+      }
+    }
+  },
+  "journal": {
+    "title": "Günlük",
+    "habit": "Alışkanlık",
+    "note": "Not",
+    "done": "Tamam",
+    "addNote": "Not ekle…",
+    "noteFor": "{{item}} için not",
+    "markDone": "{{item}} tamamlandı olarak işaretle",
+    "back": "Geri",
+    "saved": "Notlar bu telefonda kaydedilir"
+  },
+  "progress": {
+    "title": "İlerlemen",
+    "lastWeek": "Son 7 gün",
+    "streak": "Gün serisi",
+    "total": "Toplam",
+    "byCategory": "Kategoriye göre",
+    "bar": "{{day}}: {{percent}}%"
   }
 }

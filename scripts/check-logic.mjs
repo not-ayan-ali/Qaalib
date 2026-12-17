@@ -1,7 +1,14 @@
 // Self-check for the date logic. Run: npm run check:logic (Node 23+ runs the .ts files directly).
 import assert from "node:assert/strict";
 
-import { addDays, dayKey, missedPrayers, streak } from "../src/lib/days.ts";
+import {
+  addDays,
+  categoryTotals,
+  dayKey,
+  dayShare,
+  missedPrayers,
+  streak,
+} from "../src/lib/days.ts";
 import { tabularHijri, toHijri } from "../src/lib/hijri.ts";
 
 const d = new Date(2026, 11, 16, 12);
@@ -49,6 +56,22 @@ assert.deepEqual(missed, { fajr: 1, isha: 1 }); // 14th missed both, 15th prayed
 assert.deepEqual(
   missedPrayers("2026-12-15", d, ["fajr"], () => false),
   { fajr: 0 },
+);
+
+// Progress: share of the day's due items, and lifetime ticks by category.
+const habits = [
+  { id: "quran", category: "quran", days: [0, 1, 2, 3, 4, 5, 6] },
+  { id: "kahf", category: "quran", days: [5] }, // Fridays only; 16 Dec 2026 is a Wednesday
+];
+assert.equal(dayShare(["fajr", "quran"], d, ["fajr", "isha"], habits), 2 / 3);
+assert.equal(dayShare(undefined, d, ["fajr"], habits), 0);
+assert.deepEqual(
+  categoryTotals(
+    { a: { done: ["fajr", "quran", "gone"] }, b: { done: ["fajr", "kahf"] } },
+    ["fajr"],
+    habits,
+  ),
+  { salah: 2, quran: 2, dhikr: 0, custom: 0 },
 );
 
 console.log("logic checks passed");

@@ -9,12 +9,14 @@ import { nextPrayer } from "@/lib/prayer";
 import { ADHAN_VOICES, enableNotifications, schedulePrayer } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
 
-// shortcut: Stats, Journal, Settings, Moderation and Send feedback join this list in their sprints.
+// shortcut: Settings, Moderation and Send feedback join this list in their sprints.
 const ITEMS: { label: string; href: Href }[] = [
   { label: "menu.today", href: "/" },
   { label: "menu.prayerTimes", href: "/prayer-times" },
   { label: "menu.qibla", href: "/qibla" },
   { label: "menu.qada", href: "/qada" },
+  { label: "menu.progress", href: "/progress" },
+  { label: "menu.journal", href: "/journal" },
   { label: "tabs.reflect", href: "/reflect" },
   { label: "tabs.ummah", href: "/ummah" },
   { label: "tabs.ask", href: "/ask" },

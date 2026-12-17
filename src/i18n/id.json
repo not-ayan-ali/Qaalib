@@ -153,7 +153,9 @@
     "qibla": "Kiblat",
     "qada": "Qada",
     "adhan": "Azan",
-    "test": "Uji"
+    "test": "Uji",
+    "journal": "Jurnal",
+    "progress": "Kemajuanmu"
   },
   "prayerTimes": {
     "title": "Jadwal salat",
@@ -202,5 +204,74 @@
     "subtitle": "Diputar pada setiap alarm salat. Ketuk Uji di menu untuk mendengarnya.",
     "default": "Suara notifikasi ponsel",
     "credits": "Kredit"
+  },
+  "reflect": {
+    "title": "Renungan",
+    "intention": "Niat hari ini",
+    "setIntention": "Tetapkan niat hari ini",
+    "hideIntention": "Sembunyikan niat hari ini",
+    "ayah": "Ayat · {{theme}}",
+    "reflection": "Renungan",
+    "themes": {
+      "patience": {
+        "name": "Sabar",
+        "reflection": "Di sini sabar disandingkan dengan shalat: bukan menunggu sendirian, tetapi kembali kepada Allah sambil menunggu."
+      },
+      "smallDeeds": {
+        "name": "Amal kecil",
+        "reflection": "Tidak ada kebaikan yang terlalu kecil untuk dihitung. Beberapa halaman, satu dzikir, satu kata baik: semuanya terlihat."
+      },
+      "gratitude": {
+        "name": "Syukur",
+        "reflection": "Syukur adalah amalan, bukan sekadar perasaan. Sebutkan satu nikmat hari ini dan gunakan dengan baik."
+      },
+      "intention": {
+        "name": "Niat",
+        "reflection": "Setiap bagian hidup bisa menjadi ibadah bila dilakukan karena Allah. Niatkan tugas-tugas biasa hari ini untuk-Nya."
+      },
+      "trust": {
+        "name": "Tawakal",
+        "reflection": "Lakukan bagianmu, lalu serahkan hasilnya kepada Allah. Tawakal membuat hati tenang."
+      },
+      "forgiveness": {
+        "name": "Ampunan",
+        "reflection": "Tidak ada kesalahan yang lebih besar dari rahmat Allah. Jalan kembali kepada-Nya terbuka, termasuk hari ini."
+      },
+      "ease": {
+        "name": "Kemudahan",
+        "reflection": "Kemudahan tidak hanya datang setelah kesulitan; ia ada bersamanya, pada saat yang sama."
+      },
+      "knowledge": {
+        "name": "Ilmu",
+        "reflection": "Kata pertama yang diturunkan adalah ajakan membaca. Mempelajari satu hal kecil hari ini adalah bagian dari menjawabnya."
+      },
+      "kindness": {
+        "name": "Kebaikan",
+        "reflection": "Cara memberi sama pentingnya dengan apa yang diberi. Kata yang lembut bisa lebih baik daripada sedekah yang diiringi celaan."
+      },
+      "remembrance": {
+        "name": "Dzikir",
+        "reflection": "Dengan mengingat Allah hati menjadi tenang. Beberapa saat dzikir dapat menenangkan hari yang sibuk."
+      }
+    }
+  },
+  "journal": {
+    "title": "Jurnal",
+    "habit": "Kebiasaan",
+    "note": "Catatan",
+    "done": "Selesai",
+    "addNote": "Tambah catatan…",
+    "noteFor": "Catatan untuk {{item}}",
+    "markDone": "Tandai {{item}} selesai",
+    "back": "Kembali",
+    "saved": "Catatan disimpan di ponsel ini"
+  },
+  "progress": {
+    "title": "Kemajuanmu",
+    "lastWeek": "7 hari terakhir",
+    "streak": "Hari berturut-turut",
+    "total": "Total selesai",
+    "byCategory": "Per kategori",
+    "bar": "{{day}}: {{percent}}%"
   }
 }

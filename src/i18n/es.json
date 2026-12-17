@@ -153,7 +153,9 @@
     "qibla": "Qibla",
     "qada": "Qada",
     "adhan": "Adhan",
-    "test": "Probar"
+    "test": "Probar",
+    "journal": "Diario",
+    "progress": "Tu progreso"
   },
   "prayerTimes": {
     "title": "Horarios de oración",
@@ -202,5 +204,74 @@
     "subtitle": "Suena con cada alarma de oración. Toca Probar en el menú para escucharla.",
     "default": "Sonido de notificación del teléfono",
     "credits": "Créditos"
+  },
+  "reflect": {
+    "title": "Reflexionar",
+    "intention": "Intención de hoy",
+    "setIntention": "Fijar la intención de hoy",
+    "hideIntention": "Ocultar la intención de hoy",
+    "ayah": "Aleya · {{theme}}",
+    "reflection": "Reflexión",
+    "themes": {
+      "patience": {
+        "name": "Paciencia",
+        "reflection": "Aquí la paciencia va unida a la oración: no esperar a solas, sino volverse a Alá mientras se espera."
+      },
+      "smallDeeds": {
+        "name": "Pequeñas obras",
+        "reflection": "Ninguna buena obra es demasiado pequeña para contar. Unas páginas, un dhikr, una palabra amable: todo se ve."
+      },
+      "gratitude": {
+        "name": "Gratitud",
+        "reflection": "La gratitud es una práctica, no solo un sentimiento. Nombra hoy una bendición y úsala bien."
+      },
+      "intention": {
+        "name": "Intención",
+        "reflection": "Cualquier parte de la vida puede ser adoración si se hace por Alá. Pon las tareas comunes de hoy bajo esa intención."
+      },
+      "trust": {
+        "name": "Confianza",
+        "reflection": "Haz tu parte y deja el resultado a Alá. La confianza es lo que da descanso al corazón."
+      },
+      "forgiveness": {
+        "name": "Perdón",
+        "reflection": "Ningún error es mayor que la misericordia de Alá. El camino de regreso a Él está abierto, también hoy."
+      },
+      "ease": {
+        "name": "Facilidad",
+        "reflection": "La facilidad no solo llega después de la dificultad; está junto a ella, en el mismo momento."
+      },
+      "knowledge": {
+        "name": "Conocimiento",
+        "reflection": "La primera palabra revelada fue una llamada a leer. Aprender hoy algo pequeño es parte de responderla."
+      },
+      "kindness": {
+        "name": "Bondad",
+        "reflection": "Cómo damos importa tanto como lo que damos. Una palabra amable puede valer más que un regalo con reproche."
+      },
+      "remembrance": {
+        "name": "Recuerdo",
+        "reflection": "Con el recuerdo de Alá se sosiegan los corazones. Unos momentos de dhikr pueden serenar un día ajetreado."
+      }
+    }
+  },
+  "journal": {
+    "title": "Diario",
+    "habit": "Hábito",
+    "note": "Nota",
+    "done": "Hecho",
+    "addNote": "Añadir nota…",
+    "noteFor": "Nota para {{item}}",
+    "markDone": "Marcar {{item}} como hecho",
+    "back": "Volver",
+    "saved": "Las notas se guardan en este teléfono"
+  },
+  "progress": {
+    "title": "Tu progreso",
+    "lastWeek": "Últimos 7 días",
+    "streak": "Días seguidos",
+    "total": "Total hecho",
+    "byCategory": "Por categoría",
+    "bar": "{{day}}: {{percent}}%"
   }
 }

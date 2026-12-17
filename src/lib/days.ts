@@ -45,3 +45,35 @@ export function missedPrayers(
   }
   return counts;
 }
+
+type Scheduled = { id: string; category: string; days: number[] };
+
+/** Share (0 to 1) of a day's items, the prayers plus practices due that weekday, that were ticked. */
+export function dayShare(
+  done: string[] = [],
+  date: Date,
+  prayers: readonly string[],
+  habits: Scheduled[],
+): number {
+  const due = [
+    ...prayers,
+    ...habits.filter((h) => h.days.includes(date.getDay())).map((h) => h.id),
+  ];
+  return due.filter((id) => done.includes(id)).length / due.length;
+}
+
+/** Lifetime ticks per category; prayers count as salah. */
+export function categoryTotals(
+  days: Record<string, { done: string[] }>,
+  prayers: readonly string[],
+  habits: Scheduled[],
+): Record<string, number> {
+  const totals: Record<string, number> = { salah: 0, quran: 0, dhikr: 0, custom: 0 };
+  const category = new Map(habits.map((h) => [h.id, h.category]));
+  for (const { done } of Object.values(days))
+    for (const id of done) {
+      const c = prayers.includes(id) ? "salah" : category.get(id);
+      if (c) totals[c]++;
+    }
+  return totals;
+}

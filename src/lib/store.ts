@@ -16,7 +16,15 @@ export type Habit = {
   time: string; // "HH:mm"
   days: number[]; // 0 = Sunday
 };
-export type DayRecord = { done: string[]; intention?: string; intentionSkipped?: boolean };
+export type DayRecord = {
+  done: string[];
+  intention?: string;
+  intentionSkipped?: boolean;
+  /** The user closed the intention note on Reflect for this day. */
+  intentionHidden?: boolean;
+  /** Journal notes, by prayer or habit id. */
+  notes?: Record<string, string>;
+};
 
 const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
 export const PRESET_PRACTICES: Habit[] = [

@@ -153,7 +153,9 @@
     "qibla": "Qibla",
     "qada": "Qada",
     "adhan": "Adhan",
-    "test": "Test"
+    "test": "Test",
+    "journal": "Journal",
+    "progress": "Your progress"
   },
   "prayerTimes": {
     "title": "Prayer times",
@@ -202,5 +204,74 @@
     "subtitle": "Plays with each prayer alarm. Tap Test in the menu to hear it.",
     "default": "Phone's notification sound",
     "credits": "Credits"
+  },
+  "reflect": {
+    "title": "Reflect",
+    "intention": "Today's intention",
+    "setIntention": "Set today's intention",
+    "hideIntention": "Hide today's intention",
+    "ayah": "Ayah · {{theme}}",
+    "reflection": "Reflection",
+    "themes": {
+      "patience": {
+        "name": "Patience",
+        "reflection": "Patience here is paired with prayer: not waiting alone, but turning to Allah while you wait."
+      },
+      "smallDeeds": {
+        "name": "Small deeds",
+        "reflection": "No good deed is too small to count. A few pages, one dhikr, a kind word: all of it is seen."
+      },
+      "gratitude": {
+        "name": "Gratitude",
+        "reflection": "Gratitude is a practice, not only a feeling. Name one blessing today and use it well."
+      },
+      "intention": {
+        "name": "Intention",
+        "reflection": "Any part of a life can be worship when it is done for Allah. Bring today's ordinary tasks under that intention."
+      },
+      "trust": {
+        "name": "Trust",
+        "reflection": "Do your part, then leave the outcome with Allah. Trust is what lets the heart rest."
+      },
+      "forgiveness": {
+        "name": "Forgiveness",
+        "reflection": "No mistake is bigger than Allah's mercy. The way back to Him is open, today included."
+      },
+      "ease": {
+        "name": "Ease",
+        "reflection": "Ease is not something that merely follows hardship; it is placed alongside it, in the same moment."
+      },
+      "knowledge": {
+        "name": "Knowledge",
+        "reflection": "The first word revealed was a call to read. Learning one small thing today is part of answering it."
+      },
+      "kindness": {
+        "name": "Kindness",
+        "reflection": "How we give matters as much as what we give. A gentle word can be worth more than a gift with a reminder attached."
+      },
+      "remembrance": {
+        "name": "Remembrance",
+        "reflection": "Hearts settle in the remembrance of Allah. A few quiet moments of dhikr can steady a busy day."
+      }
+    }
+  },
+  "journal": {
+    "title": "Journal",
+    "habit": "Habit",
+    "note": "Note",
+    "done": "Done",
+    "addNote": "Add note…",
+    "noteFor": "Note for {{item}}",
+    "markDone": "Mark {{item}} done",
+    "back": "Go back",
+    "saved": "Notes are saved on this phone"
+  },
+  "progress": {
+    "title": "Your progress",
+    "lastWeek": "Last 7 days",
+    "streak": "Day streak",
+    "total": "Total done",
+    "byCategory": "By category",
+    "bar": "{{day}}: {{percent}}%"
   }
 }

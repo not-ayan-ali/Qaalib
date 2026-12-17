@@ -153,7 +153,9 @@
     "qibla": "Qibla",
     "qada": "Qada",
     "adhan": "Adhan",
-    "test": "Tester"
+    "test": "Tester",
+    "journal": "Journal",
+    "progress": "Vos progrès"
   },
   "prayerTimes": {
     "title": "Horaires de prière",
@@ -202,5 +204,74 @@
     "subtitle": "Joue à chaque alarme de prière. Touchez Tester dans le menu pour l'écouter.",
     "default": "Son de notification du téléphone",
     "credits": "Crédits"
+  },
+  "reflect": {
+    "title": "Méditer",
+    "intention": "Intention du jour",
+    "setIntention": "Fixer l'intention du jour",
+    "hideIntention": "Masquer l'intention du jour",
+    "ayah": "Verset · {{theme}}",
+    "reflection": "Réflexion",
+    "themes": {
+      "patience": {
+        "name": "Patience",
+        "reflection": "Ici, la patience va de pair avec la prière : ne pas attendre seul, mais se tourner vers Allah pendant l'attente."
+      },
+      "smallDeeds": {
+        "name": "Petites actions",
+        "reflection": "Aucune bonne action n'est trop petite pour compter. Quelques pages, un dhikr, un mot gentil : tout est vu."
+      },
+      "gratitude": {
+        "name": "Gratitude",
+        "reflection": "La gratitude est une pratique, pas seulement un sentiment. Nommez un bienfait aujourd'hui et faites-en bon usage."
+      },
+      "intention": {
+        "name": "Intention",
+        "reflection": "Chaque part de la vie peut devenir adoration quand elle est faite pour Allah. Placez les tâches ordinaires du jour sous cette intention."
+      },
+      "trust": {
+        "name": "Confiance",
+        "reflection": "Faites votre part, puis laissez le résultat à Allah. La confiance apaise le cœur."
+      },
+      "forgiveness": {
+        "name": "Pardon",
+        "reflection": "Aucune faute n'est plus grande que la miséricorde d'Allah. Le chemin du retour vers Lui est ouvert, aujourd'hui aussi."
+      },
+      "ease": {
+        "name": "Facilité",
+        "reflection": "La facilité ne vient pas seulement après la difficulté ; elle l'accompagne, dans le même instant."
+      },
+      "knowledge": {
+        "name": "Savoir",
+        "reflection": "Le premier mot révélé était un appel à lire. Apprendre une petite chose aujourd'hui, c'est y répondre."
+      },
+      "kindness": {
+        "name": "Bonté",
+        "reflection": "La manière de donner compte autant que le don. Une parole douce peut valoir mieux qu'un don suivi d'un reproche."
+      },
+      "remembrance": {
+        "name": "Rappel",
+        "reflection": "C'est par le rappel d'Allah que les cœurs s'apaisent. Quelques instants de dhikr peuvent apaiser une journée chargée."
+      }
+    }
+  },
+  "journal": {
+    "title": "Journal",
+    "habit": "Habitude",
+    "note": "Note",
+    "done": "Fait",
+    "addNote": "Ajouter une note…",
+    "noteFor": "Note pour {{item}}",
+    "markDone": "Marquer {{item}} comme fait",
+    "back": "Retour",
+    "saved": "Les notes sont enregistrées sur ce téléphone"
+  },
+  "progress": {
+    "title": "Vos progrès",
+    "lastWeek": "7 derniers jours",
+    "streak": "Jours de suite",
+    "total": "Total accompli",
+    "byCategory": "Par catégorie",
+    "bar": "{{day}}: {{percent}}%"
   }
 }
