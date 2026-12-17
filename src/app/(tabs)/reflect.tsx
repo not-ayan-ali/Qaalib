@@ -9,7 +9,7 @@ import { AYAT } from "@/lib/ayat";
 import { dayKey } from "@/lib/days";
 import { useStore } from "@/lib/store";
 
-// shortcut: "The Ummah today" counters from the design need the shared backend, add them with Ummah in Sprint 4.
+// shortcut: "The Ummah today" counters from the design need the shared backend (stats/ in Firestore), not built yet.
 export default function Reflect() {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();

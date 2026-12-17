@@ -82,6 +82,7 @@ export type UmmahRepo = {
   useChallenges: () => Challenge[];
   useChallenge: (id: string) => Challenge | undefined;
   useMembership: (challengeId: string) => Membership | undefined;
+  /** Starts the challenge from `today`, or starts it again, dropping earlier progress. */
   join: (challengeId: string, today: string) => Promise<void>;
   /** Marks a day done, or undoes it. */
   toggleDay: (challengeId: string, day: string) => Promise<void>;
@@ -221,7 +222,7 @@ const localRepo: UmmahRepo = {
     useLocal.setState((s) => ({
       memberships: {
         ...s.memberships,
-        [challengeId]: s.memberships[challengeId] ?? { start: today, done: [], restoreUsed: false },
+        [challengeId]: { start: today, done: [], restoreUsed: false },
       },
     }));
   },

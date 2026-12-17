@@ -94,7 +94,11 @@
     "hijri": "{{day}} {{month}} {{year}} হিজরি",
     "openMenu": "মেনু খুলুন",
     "bellOn": "{{prayer}} রিমাইন্ডার চালু",
-    "bellOff": "{{prayer}} রিমাইন্ডার বন্ধ"
+    "bellOff": "{{prayer}} রিমাইন্ডার বন্ধ",
+    "removeHabitTitle": "এই অভ্যাসটি সরাবেন?",
+    "removeHabitBody": "এটি আর আজকের তালিকায় দেখাবে না বা মনে করাবে না।",
+    "removeHabit": "সরান",
+    "removeHabitHint": "সরাতে দীর্ঘক্ষণ চাপুন"
   },
   "categories": {
     "salah": "নামাজ",
@@ -388,6 +392,7 @@
     "restoreUsed": "ইতিমধ্যে ব্যবহৃত",
     "restoreNone": "ফেরানোর কিছু নেই",
     "ended": "এই চ্যালেঞ্জ শেষ হয়েছে।",
+    "restart": "আবার শুরু করুন",
     "seeSummary": "আপনার সারাংশ দেখুন",
     "progress": "{{days}} দিনের {{done}} দিন",
     "streak_one": "{{count}} দিনের ধারা",

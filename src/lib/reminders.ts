@@ -73,6 +73,13 @@ export async function enableNotifications() {
   return granted;
 }
 
+/** Turns reminders off in the app when notifications were blocked in the phone's settings, so the toggle tells the truth. */
+export async function syncNotificationPermission() {
+  const { granted } = await Notifications.getPermissionsAsync();
+  if (!granted && useStore.getState().notifications)
+    useStore.getState().set({ notifications: false });
+}
+
 /**
  * Replaces all scheduled reminders with the next week of prayer and habit alarms.
  * Called on every launch and whenever a setting they depend on changes, so the week keeps refilling.

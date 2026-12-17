@@ -9,7 +9,7 @@ import { AppState, I18nManager } from "react-native";
 import { useShallow } from "zustand/react/shallow";
 
 import { applyLanguage } from "@/i18n";
-import { scheduleReminders } from "@/lib/reminders";
+import { scheduleReminders, syncNotificationPermission } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
 
 // Any crash while rendering a screen shows the Error design instead of a blank app.
@@ -42,12 +42,15 @@ export default function RootLayout() {
     scheduleReminders().catch(() => {});
   }, [language, ...reminderInputs]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Each time the app comes to the front: count yesterday's missed prayers and refill reminders.
+  // Each time the app comes to the front: count yesterday's missed prayers, check notifications
+  // are still allowed, and refill reminders.
   useEffect(() => {
     useStore.getState().catchUpQada(new Date());
+    syncNotificationPermission().catch(() => {});
     const sub = AppState.addEventListener("change", (state) => {
       if (state !== "active") return;
       useStore.getState().catchUpQada(new Date());
+      syncNotificationPermission().catch(() => {});
       scheduleReminders().catch(() => {});
     });
     return () => sub.remove();

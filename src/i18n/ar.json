@@ -94,7 +94,11 @@
     "hijri": "{{day}} {{month}} {{year}} هـ",
     "openMenu": "فتح القائمة",
     "bellOn": "تذكير {{prayer}} مفعّل",
-    "bellOff": "تذكير {{prayer}} متوقف"
+    "bellOff": "تذكير {{prayer}} متوقف",
+    "removeHabitTitle": "إزالة هذه العادة؟",
+    "removeHabitBody": "لن تظهر بعد الآن في اليوم ولن تذكّرك.",
+    "removeHabit": "إزالة",
+    "removeHabitHint": "اضغط مطولًا للإزالة"
   },
   "categories": {
     "salah": "صلاة",
@@ -388,6 +392,7 @@
     "restoreUsed": "استُخدم بالفعل",
     "restoreNone": "لا شيء لاستعادته",
     "ended": "انتهى هذا التحدي.",
+    "restart": "ابدأ من جديد",
     "seeSummary": "اعرض ملخصك",
     "progress": "{{done}} من {{days}} يومًا",
     "streak_one": "سلسلة {{count}} يوم",

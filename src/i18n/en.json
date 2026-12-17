@@ -94,7 +94,11 @@
     "hijri": "{{day}} {{month}} {{year}} AH",
     "openMenu": "Open menu",
     "bellOn": "{{prayer}} reminder on",
-    "bellOff": "{{prayer}} reminder off"
+    "bellOff": "{{prayer}} reminder off",
+    "removeHabitTitle": "Remove this habit?",
+    "removeHabitBody": "It will no longer show on Today or remind you.",
+    "removeHabit": "Remove",
+    "removeHabitHint": "Long press to remove"
   },
   "categories": {
     "salah": "Salah",
@@ -388,6 +392,7 @@
     "restoreUsed": "Already used",
     "restoreNone": "Nothing to restore",
     "ended": "This challenge has ended.",
+    "restart": "Start again",
     "seeSummary": "See your summary",
     "progress": "{{done}} of {{days}} days",
     "streak_one": "{{count}} day streak",

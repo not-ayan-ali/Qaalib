@@ -94,7 +94,11 @@
     "hijri": "{{day}} {{month}} {{year}} H",
     "openMenu": "Menüyü aç",
     "bellOn": "{{prayer}} hatırlatıcısı açık",
-    "bellOff": "{{prayer}} hatırlatıcısı kapalı"
+    "bellOff": "{{prayer}} hatırlatıcısı kapalı",
+    "removeHabitTitle": "Bu alışkanlık kaldırılsın mı?",
+    "removeHabitBody": "Artık Bugün'de görünmeyecek ve size hatırlatmayacak.",
+    "removeHabit": "Kaldır",
+    "removeHabitHint": "Kaldırmak için uzun basın"
   },
   "categories": {
     "salah": "Namaz",
@@ -388,6 +392,7 @@
     "restoreUsed": "Zaten kullanıldı",
     "restoreNone": "Geri getirilecek gün yok",
     "ended": "Bu görev sona erdi.",
+    "restart": "Yeniden başla",
     "seeSummary": "Özetini gör",
     "progress": "{{days}} günün {{done}}. günü",
     "streak_one": "{{count}} günlük seri",

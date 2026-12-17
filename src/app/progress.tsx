@@ -8,7 +8,7 @@ import { useStore } from "@/lib/store";
 
 const CATEGORIES = ["salah", "quran", "dhikr", "custom"];
 
-// shortcut: "Share to Ummah" from the design needs the community feed, add it with Ummah in Sprint 4.
+// shortcut: no "Share to Ummah" button from the design yet; the challenge screen shares progress instead.
 export default function Progress() {
   const { t, i18n } = useTranslation();
   const { days, habits } = useStore();

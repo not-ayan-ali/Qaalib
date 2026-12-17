@@ -94,7 +94,11 @@
     "hijri": "{{day}} {{month}} {{year}} H",
     "openMenu": "Abrir menú",
     "bellOn": "Recordatorio de {{prayer}} activado",
-    "bellOff": "Recordatorio de {{prayer}} desactivado"
+    "bellOff": "Recordatorio de {{prayer}} desactivado",
+    "removeHabitTitle": "¿Quitar este hábito?",
+    "removeHabitBody": "Ya no aparecerá en Hoy ni te lo recordará.",
+    "removeHabit": "Quitar",
+    "removeHabitHint": "Mantén pulsado para quitar"
   },
   "categories": {
     "salah": "Salah",
@@ -388,6 +392,7 @@
     "restoreUsed": "Ya usado",
     "restoreNone": "Nada que recuperar",
     "ended": "Este reto ha terminado.",
+    "restart": "Empezar de nuevo",
     "seeSummary": "Ver tu resumen",
     "progress": "{{done}} de {{days}} días",
     "streak_one": "Racha de {{count}} día",

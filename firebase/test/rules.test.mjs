@@ -62,7 +62,8 @@ test("likes: only your own", async () => {
   await assertFails(deleteDoc(doc(as("amina"), "posts/p1/likes/bilal")));
 });
 
-test("comments: own author, bounded text", async () => {
+test("comments: own author, bounded text, existing post", async () => {
+  await seed("posts/p1", { ...post("amina"), createdAt: new Date() });
   const comment = (authorId, text = "MashaAllah") => ({
     authorId,
     authorName: "Bilal",
@@ -75,6 +76,7 @@ test("comments: own author, bounded text", async () => {
     setDoc(doc(as("bilal"), "posts/p1/comments/c3"), comment("bilal", "x".repeat(501))),
   );
   await assertFails(deleteDoc(doc(as("amina"), "posts/p1/comments/c1")));
+  await assertFails(setDoc(doc(as("bilal"), "posts/gone/comments/c4"), comment("bilal")));
 });
 
 test("challenges: admin writes; members keep the restore one-way", async () => {
@@ -86,10 +88,13 @@ test("challenges: admin writes; members keep the restore one-way", async () => {
   await assertSucceeds(updateDoc(member, { done: ["2026-12-16"], restoreUsed: true }));
   await assertFails(updateDoc(member, { restoreUsed: false }));
   await assertFails(updateDoc(member, { start: "2026-12-01" }));
+  // Starting again: a new start with nothing done, which also gives the restore back.
+  await assertSucceeds(updateDoc(member, { start: "2027-01-20", done: [], restoreUsed: false }));
   await assertFails(getDoc(doc(as("bilal"), "challenges/h40/members/amina")));
 });
 
 test("reports and suggestions: anyone files, only admins read", async () => {
+  await seed("posts/p1", { ...post("amina"), text: "Buy my mats", createdAt: new Date() });
   const report = {
     reporterId: "bilal",
     reporterName: "Bilal",
@@ -103,6 +108,10 @@ test("reports and suggestions: anyone files, only admins read", async () => {
   await assertFails(getDoc(doc(as("bilal"), "reports/r1")));
   await assertSucceeds(getDoc(doc(as("mod", { admin: true }), "reports/r1")));
   await assertFails(setDoc(doc(as("bilal"), "reports/r3"), { ...report, status: "resolved" }));
+  // A report must quote the post as it is.
+  await assertFails(
+    setDoc(doc(as("bilal"), "reports/r4"), { ...report, postText: "Something ugly" }),
+  );
   await assertFails(updateDoc(doc(as("bilal"), "reports/r1"), { status: "dismissed" }));
   const mod = as("mod", { admin: true });
   await assertFails(updateDoc(doc(mod, "reports/r1"), { postText: "edited" }));

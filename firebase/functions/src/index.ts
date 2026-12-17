@@ -81,20 +81,28 @@ export const ask = onCall(
 
     const key = GEMINI_API_KEY.value();
     if (emulator && !key) return MOCK;
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-      {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify(buildRequest(input.question, input.history, input.language)),
-      },
-    );
-    if (!response.ok) {
-      console.error("Gemini error", response.status, await response.text());
-      throw new HttpsError("unavailable", "Ask is busy. Try again in a moment.");
+    try {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify(buildRequest(input.question, input.history, input.language)),
+        },
+      );
+      if (!response.ok) {
+        console.error("Gemini error", response.status, await response.text());
+        throw new HttpsError("unavailable", "Ask is busy. Try again in a moment.");
+      }
+      const answer = parseResponse(await response.json());
+      if (!answer.text) throw new HttpsError("unavailable", "No answer came back. Try rephrasing.");
+      return answer;
+    } catch (e) {
+      // No answer, so the question does not count against the day's limit.
+      await usage.update({ count: FieldValue.increment(-1) }).catch(() => {});
+      throw e instanceof HttpsError
+        ? e
+        : new HttpsError("unavailable", "Ask is busy. Try again in a moment.");
     }
-    const answer = parseResponse(await response.json());
-    if (!answer.text) throw new HttpsError("unavailable", "No answer came back. Try rephrasing.");
-    return answer;
   },
 );

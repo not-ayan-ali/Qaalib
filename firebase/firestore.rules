@@ -42,6 +42,7 @@ service cloud.firestore {
       match /comments/{commentId} {
         allow read: if signedIn();
         allow create: if isUser(request.resource.data.authorId)
+          && exists(/databases/$(database)/documents/posts/$(postId))
           && only(['authorId', 'authorName', 'text', 'createdAt'])
           && text('text', 500)
           && request.resource.data.authorName is string
@@ -63,12 +64,17 @@ service cloud.firestore {
           && request.resource.data.start is string
           && request.resource.data.done is list
           && request.resource.data.restoreUsed == false;
+        // Either progress on the same run, or starting again from scratch (a new start, nothing done).
         allow update: if isUser(uid)
           && only(['start', 'done', 'restoreUsed'])
-          && request.resource.data.start == resource.data.start
+          && request.resource.data.start is string
           && request.resource.data.done is list
           && request.resource.data.done.size() <= 400
-          && (resource.data.restoreUsed == false || request.resource.data.restoreUsed == true);
+          && ((request.resource.data.start == resource.data.start
+                && (resource.data.restoreUsed == false || request.resource.data.restoreUsed == true))
+            || (request.resource.data.start != resource.data.start
+                && request.resource.data.done.size() == 0
+                && request.resource.data.restoreUsed == false));
         allow delete: if isUser(uid);
       }
     }
@@ -83,8 +89,9 @@ service cloud.firestore {
         && request.resource.data.reporterName is string
         && request.resource.data.reporterName.size() <= 40
         && request.resource.data.postId is string
-        && request.resource.data.postText is string
-        && request.resource.data.postText.size() <= 1000
+        // The copy must be the real post's text, so a report cannot misquote a post.
+        && request.resource.data.postText
+          == get(/databases/$(database)/documents/posts/$(request.resource.data.postId)).data.text
         && request.resource.data.createdAt == request.time
         && request.resource.data.status == 'pending';
       allow read, delete: if isAdmin();

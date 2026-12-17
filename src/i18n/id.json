@@ -94,7 +94,11 @@
     "hijri": "{{day}} {{month}} {{year}} H",
     "openMenu": "Buka menu",
     "bellOn": "Pengingat {{prayer}} aktif",
-    "bellOff": "Pengingat {{prayer}} nonaktif"
+    "bellOff": "Pengingat {{prayer}} nonaktif",
+    "removeHabitTitle": "Hapus kebiasaan ini?",
+    "removeHabitBody": "Kebiasaan ini tidak akan tampil lagi di Hari ini atau mengingatkan Anda.",
+    "removeHabit": "Hapus",
+    "removeHabitHint": "Tekan lama untuk menghapus"
   },
   "categories": {
     "salah": "Salat",
@@ -388,6 +392,7 @@
     "restoreUsed": "Sudah dipakai",
     "restoreNone": "Tidak ada yang dipulihkan",
     "ended": "Tantangan ini sudah berakhir.",
+    "restart": "Mulai lagi",
     "seeSummary": "Lihat ringkasan",
     "progress": "{{done}} dari {{days}} hari",
     "streak_one": "Runtunan {{count}} hari",

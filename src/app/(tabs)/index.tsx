@@ -3,7 +3,7 @@ import { Bell, BellOff, ChevronLeft, ChevronRight, Menu } from "@/components/ico
 import { useEffect, useState } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import { I18nManager, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, I18nManager, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle } from "react-native-svg";
 
@@ -44,6 +44,15 @@ export default function Today() {
 
   const hijri = toHijri(date, hijriOffset);
   const months = t("hijriMonths", { returnObjects: true }) as string[];
+  const removeHabit = (id: string, name: string) =>
+    Alert.alert(t("today.removeHabitTitle"), `${name}\n${t("today.removeHabitBody")}`, [
+      { text: t("settings.cancel"), style: "cancel" },
+      {
+        text: t("today.removeHabit"),
+        style: "destructive",
+        onPress: () => set({ habits: habits.filter((h) => h.id !== id) }),
+      },
+    ]);
   const Prev = I18nManager.isRTL ? ChevronRight : ChevronLeft;
   const Next = I18nManager.isRTL ? ChevronLeft : ChevronRight;
 
@@ -69,6 +78,7 @@ export default function Today() {
         </View>
         <View className="flex-row items-center gap-2">
           <Pressable
+            hitSlop={10}
             accessibilityRole="button"
             accessibilityLabel={t("today.previousDay")}
             onPress={() => setOffset(offset - 1)}
@@ -84,6 +94,7 @@ export default function Today() {
             {date.toLocaleDateString(locale, { day: "numeric", month: "long" })}
           </Text>
           <Pressable
+            hitSlop={10}
             accessibilityRole="button"
             accessibilityLabel={t("today.nextDay")}
             onPress={() => setOffset(offset + 1)}
@@ -206,6 +217,7 @@ export default function Today() {
           <SectionLabel>{t("today.practice")}</SectionLabel>
           {practices.map((h, i) => {
             const checked = isDone(h.id);
+            const name = h.name || t(`practices.items.${h.id}.name`);
             return (
               <View
                 key={h.id}
@@ -216,15 +228,17 @@ export default function Today() {
                 <Pressable
                   accessibilityRole="checkbox"
                   accessibilityState={{ checked, disabled: isFuture }}
+                  accessibilityHint={t("today.removeHabitHint")}
                   disabled={isFuture}
                   onPress={() => toggleDone(key, h.id)}
+                  onLongPress={() => removeHabit(h.id, name)}
                   className="min-h-11 flex-1 flex-row items-center gap-3"
                 >
                   <Checkbox checked={checked} />
                   <Text
                     className={`font-body text-body-lg flex-1 ${checked ? "text-on-surface-variant line-through" : "text-on-surface"}`}
                   >
-                    {h.name || t(`practices.items.${h.id}.name`)}
+                    {name}
                   </Text>
                 </Pressable>
                 <Text className="bg-on-tertiary-fixed-variant font-label text-label-caps text-tertiary rounded px-2.5 py-0.5 uppercase">

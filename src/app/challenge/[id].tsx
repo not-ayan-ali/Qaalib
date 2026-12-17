@@ -83,9 +83,16 @@ export default function ChallengeScreen() {
               </Text>
             </Pressable>
           ) : (
-            <Text className="font-body text-body-md text-on-surface-variant text-center">
-              {t("challenges.ended")}
-            </Text>
+            <View className="w-full items-center gap-3">
+              <Text className="font-body text-body-md text-on-surface-variant text-center">
+                {t("challenges.ended")}
+              </Text>
+              <PrimaryButton
+                square
+                label={t("challenges.restart")}
+                onPress={() => ummah.join(id, today)}
+              />
+            </View>
           )}
           {member && !complete && inWindow ? (
             <View className="items-center">

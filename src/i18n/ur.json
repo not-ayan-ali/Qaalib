@@ -94,7 +94,11 @@
     "hijri": "{{day}} {{month}} {{year}} ھ",
     "openMenu": "مینو کھولیں",
     "bellOn": "{{prayer}} کی یاد دہانی آن",
-    "bellOff": "{{prayer}} کی یاد دہانی آف"
+    "bellOff": "{{prayer}} کی یاد دہانی آف",
+    "removeHabitTitle": "یہ عادت ہٹائیں؟",
+    "removeHabitBody": "یہ اب آج میں نظر نہیں آئے گی اور یاد نہیں دلائے گی۔",
+    "removeHabit": "ہٹائیں",
+    "removeHabitHint": "ہٹانے کے لیے دیر تک دبائیں"
   },
   "categories": {
     "salah": "نماز",
@@ -388,6 +392,7 @@
     "restoreUsed": "استعمال ہو چکا",
     "restoreNone": "بحال کرنے کو کچھ نہیں",
     "ended": "یہ چیلنج ختم ہو گیا۔",
+    "restart": "دوبارہ شروع کریں",
     "seeSummary": "اپنا خلاصہ دیکھیں",
     "progress": "{{days}} میں سے {{done}} دن",
     "streak_one": "{{count}} دن کا تسلسل",
