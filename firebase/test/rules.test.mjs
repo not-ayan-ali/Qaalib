@@ -109,6 +109,11 @@ test("reports and suggestions: anyone files, only admins read", async () => {
   await assertFails(setDoc(doc(as("bilal"), "suggestions/s3"), { ...suggestion, type: "x" }));
 });
 
+test("Ask usage counters are server-only", async () => {
+  await assertFails(getDoc(doc(as("amina"), "usage/amina")));
+  await assertFails(setDoc(doc(as("amina"), "usage/amina"), { day: "2026-12-17", count: 0 }));
+});
+
 test("stats are read-only for clients", async () => {
   await assertSucceeds(getDoc(doc(as("amina"), "stats/2026-12-17")));
   await assertFails(setDoc(doc(as("amina"), "stats/2026-12-17"), { fajr: 1 }));

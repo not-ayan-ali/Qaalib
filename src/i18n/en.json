@@ -436,5 +436,41 @@
     "review": "Suggestions are reviewed before going live.",
     "submit": "Submit for review",
     "thanks": "Thank you"
+  },
+  "ask": {
+    "kicker": "Islamic knowledge",
+    "title": "What would you like to learn today?",
+    "subtitle": "Answers cite trusted sources like Sunnah.com and IslamQA.",
+    "placeholder": "Ask a question…",
+    "send": "Send question",
+    "history": "Conversation history",
+    "back": "Back to Ask",
+    "thinking": "Thinking…",
+    "references": "References",
+    "scholarNote": "Check important rulings with a qualified scholar.",
+    "share": "Share answer",
+    "conversations": "Conversations",
+    "new": "+ New",
+    "noHistory": "Your questions will appear here.",
+    "yesterday": "Yesterday",
+    "rename": "Rename conversation",
+    "saveTitle": "Save title",
+    "delete": "Delete conversation",
+    "deleteTitle": "Delete this conversation?",
+    "groups": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "earlier": "Earlier"
+    },
+    "starters": {
+      "pillars": "What are the five pillars of Islam?",
+      "wudu": "How do I perform wudu?",
+      "seerah": "Tell me about the life of the Prophet ﷺ",
+      "fast": "What breaks a fast in Ramadan?"
+    },
+    "errors": {
+      "notConnected": "Ask isn't connected yet. It will answer once Qaalib's server is set up, inshaAllah.",
+      "busy": "Ask couldn't answer right now. Try again in a moment."
+    }
   }
 }

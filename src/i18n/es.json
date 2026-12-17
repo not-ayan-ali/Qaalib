@@ -436,5 +436,41 @@
     "review": "Las sugerencias se revisan antes de publicarse.",
     "submit": "Enviar a revisión",
     "thanks": "Gracias"
+  },
+  "ask": {
+    "kicker": "Conocimiento islámico",
+    "title": "¿Qué te gustaría aprender hoy?",
+    "subtitle": "Las respuestas citan fuentes fiables como Sunnah.com e IslamQA.",
+    "placeholder": "Haz una pregunta…",
+    "send": "Enviar pregunta",
+    "history": "Historial de conversaciones",
+    "back": "Volver a Preguntar",
+    "thinking": "Pensando…",
+    "references": "Referencias",
+    "scholarNote": "Consulta los dictámenes importantes con un sabio cualificado.",
+    "share": "Compartir respuesta",
+    "conversations": "Conversaciones",
+    "new": "+ Nueva",
+    "noHistory": "Tus preguntas aparecerán aquí.",
+    "yesterday": "Ayer",
+    "rename": "Renombrar conversación",
+    "saveTitle": "Guardar título",
+    "delete": "Eliminar conversación",
+    "deleteTitle": "¿Eliminar esta conversación?",
+    "groups": {
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "earlier": "Antes"
+    },
+    "starters": {
+      "pillars": "¿Cuáles son los cinco pilares del islam?",
+      "wudu": "¿Cómo hago el wudu?",
+      "seerah": "Háblame de la vida del Profeta ﷺ",
+      "fast": "¿Qué rompe el ayuno en Ramadán?"
+    },
+    "errors": {
+      "notConnected": "Preguntar aún no está conectado. Responderá cuando el servidor de Qaalib esté listo, inshaAllah.",
+      "busy": "No se pudo responder ahora. Inténtalo en un momento."
+    }
   }
 }

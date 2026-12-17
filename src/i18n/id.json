@@ -436,5 +436,41 @@
     "review": "Usulan ditinjau sebelum tayang.",
     "submit": "Kirim untuk ditinjau",
     "thanks": "Terima kasih"
+  },
+  "ask": {
+    "kicker": "Ilmu Islam",
+    "title": "Apa yang ingin Anda pelajari hari ini?",
+    "subtitle": "Jawaban mengutip sumber tepercaya seperti Sunnah.com dan IslamQA.",
+    "placeholder": "Ajukan pertanyaan…",
+    "send": "Kirim pertanyaan",
+    "history": "Riwayat percakapan",
+    "back": "Kembali ke Tanya",
+    "thinking": "Sedang berpikir…",
+    "references": "Referensi",
+    "scholarNote": "Tanyakan hukum penting kepada ulama yang berkompeten.",
+    "share": "Bagikan jawaban",
+    "conversations": "Percakapan",
+    "new": "+ Baru",
+    "noHistory": "Pertanyaan Anda akan tampil di sini.",
+    "yesterday": "Kemarin",
+    "rename": "Ganti nama percakapan",
+    "saveTitle": "Simpan judul",
+    "delete": "Hapus percakapan",
+    "deleteTitle": "Hapus percakapan ini?",
+    "groups": {
+      "today": "Hari ini",
+      "yesterday": "Kemarin",
+      "earlier": "Sebelumnya"
+    },
+    "starters": {
+      "pillars": "Apa saja rukun Islam yang lima?",
+      "wudu": "Bagaimana cara berwudu?",
+      "seerah": "Ceritakan tentang kehidupan Nabi ﷺ",
+      "fast": "Apa yang membatalkan puasa Ramadan?"
+    },
+    "errors": {
+      "notConnected": "Tanya belum terhubung. Akan menjawab setelah server Qaalib siap, insyaAllah.",
+      "busy": "Belum bisa menjawab sekarang. Coba lagi sebentar."
+    }
   }
 }

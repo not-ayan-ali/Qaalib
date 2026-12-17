@@ -105,6 +105,14 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen
+          name="conversations"
+          options={{
+            presentation: "transparentModal",
+            animation: "fade",
+            contentStyle: { backgroundColor: "transparent" },
+          }}
+        />
+        <Stack.Screen
           name="menu"
           options={{
             presentation: "transparentModal",

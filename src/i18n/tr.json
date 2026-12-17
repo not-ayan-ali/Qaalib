@@ -436,5 +436,41 @@
     "review": "Öneriler yayına girmeden önce incelenir.",
     "submit": "İncelemeye gönder",
     "thanks": "Teşekkürler"
+  },
+  "ask": {
+    "kicker": "İslami bilgi",
+    "title": "Bugün ne öğrenmek istersiniz?",
+    "subtitle": "Cevaplar Sunnah.com ve IslamQA gibi güvenilir kaynaklara dayanır.",
+    "placeholder": "Bir soru sorun…",
+    "send": "Soruyu gönder",
+    "history": "Sohbet geçmişi",
+    "back": "Sor'a dön",
+    "thinking": "Düşünüyor…",
+    "references": "Kaynaklar",
+    "scholarNote": "Önemli hükümleri ehil bir âlime danışın.",
+    "share": "Cevabı paylaş",
+    "conversations": "Sohbetler",
+    "new": "+ Yeni",
+    "noHistory": "Sorularınız burada görünecek.",
+    "yesterday": "Dün",
+    "rename": "Sohbeti yeniden adlandır",
+    "saveTitle": "Başlığı kaydet",
+    "delete": "Sohbeti sil",
+    "deleteTitle": "Bu sohbet silinsin mi?",
+    "groups": {
+      "today": "Bugün",
+      "yesterday": "Dün",
+      "earlier": "Daha önce"
+    },
+    "starters": {
+      "pillars": "İslam'ın beş şartı nedir?",
+      "wudu": "Abdest nasıl alınır?",
+      "seerah": "Peygamber ﷺ'in hayatını anlat",
+      "fast": "Ramazan orucunu ne bozar?"
+    },
+    "errors": {
+      "notConnected": "Sor henüz bağlı değil. Qaalib sunucusu kurulunca cevap verecek, inşallah.",
+      "busy": "Şu an cevap verilemedi. Birazdan tekrar deneyin."
+    }
   }
 }

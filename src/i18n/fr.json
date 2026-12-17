@@ -436,5 +436,41 @@
     "review": "Les propositions sont vérifiées avant publication.",
     "submit": "Envoyer pour vérification",
     "thanks": "Merci"
+  },
+  "ask": {
+    "kicker": "Savoir islamique",
+    "title": "Qu'aimeriez-vous apprendre aujourd'hui ?",
+    "subtitle": "Les réponses citent des sources fiables comme Sunnah.com et IslamQA.",
+    "placeholder": "Posez une question…",
+    "send": "Envoyer la question",
+    "history": "Historique des conversations",
+    "back": "Retour à Demander",
+    "thinking": "Réflexion…",
+    "references": "Références",
+    "scholarNote": "Vérifiez les avis importants auprès d'un savant qualifié.",
+    "share": "Partager la réponse",
+    "conversations": "Conversations",
+    "new": "+ Nouvelle",
+    "noHistory": "Vos questions apparaîtront ici.",
+    "yesterday": "Hier",
+    "rename": "Renommer la conversation",
+    "saveTitle": "Enregistrer le titre",
+    "delete": "Supprimer la conversation",
+    "deleteTitle": "Supprimer cette conversation ?",
+    "groups": {
+      "today": "Aujourd'hui",
+      "yesterday": "Hier",
+      "earlier": "Plus tôt"
+    },
+    "starters": {
+      "pillars": "Quels sont les cinq piliers de l'islam ?",
+      "wudu": "Comment faire les ablutions ?",
+      "seerah": "Parle-moi de la vie du Prophète ﷺ",
+      "fast": "Qu'est-ce qui rompt le jeûne du Ramadan ?"
+    },
+    "errors": {
+      "notConnected": "Demander n'est pas encore connecté. Il répondra quand le serveur de Qaalib sera prêt, inshaAllah.",
+      "busy": "Impossible de répondre pour l'instant. Réessayez dans un moment."
+    }
   }
 }
