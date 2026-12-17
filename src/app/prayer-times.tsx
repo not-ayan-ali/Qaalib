@@ -14,10 +14,10 @@ const ROWS = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 
 export default function PrayerTimes() {
   const { t } = useTranslation();
-  const { coords, place, method, madhab, set } = useStore();
+  const { coords, place, method, madhab, hijriOffset, set } = useStore();
   const [syncing, setSyncing] = useState(false);
   const now = new Date();
-  const hijri = toHijri(now);
+  const hijri = toHijri(now, hijriOffset);
   const months = t("hijriMonths", { returnObjects: true }) as string[];
   const times = coords ? prayerTimes(now, coords, method, madhab) : null;
   const nextIndex = times ? ROWS.findIndex((r) => times[r] > now) : -1;

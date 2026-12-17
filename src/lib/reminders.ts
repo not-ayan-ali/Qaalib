@@ -84,8 +84,17 @@ export function scheduleReminders() {
   return queue;
 }
 async function reschedule() {
-  const { notifications, coords, method, madhab, mutedPrayers, habits, adhanVoice } =
-    useStore.getState();
+  const {
+    notifications,
+    coords,
+    method,
+    madhab,
+    mutedPrayers,
+    habits,
+    adhanVoice,
+    qadaReminder,
+    qada,
+  } = useStore.getState();
   // Keep snoozes: they are one-off and would be lost if the app opened within the 10 minutes.
   const scheduled = await Notifications.getAllScheduledNotificationsAsync();
   await Promise.all(
@@ -118,8 +127,24 @@ async function reschedule() {
 
   const now = new Date();
   const jobs: Promise<string>[] = [];
+  const qadaLeft = Object.values(qada).reduce((a, b) => a + b, 0);
+  const remind = (title: string, body: string, at: Date) =>
+    jobs.push(
+      Notifications.scheduleNotificationAsync({
+        content: { title, body },
+        trigger: {
+          type: Notifications.SchedulableTriggerInputTypes.DATE,
+          date: at,
+          channelId: HABIT_CHANNEL,
+        },
+      }),
+    );
   for (let i = 0; i < DAYS_AHEAD; i++) {
     const day = addDays(now, i);
+    const qadaAt = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 10);
+    // The count is today's; the ledger changes reschedule this, and each launch refreshes it.
+    if (qadaReminder && qadaLeft > 0 && qadaAt > now)
+      remind(t("qada.title"), t("reminders.qadaBody", { count: qadaLeft }), qadaAt);
     if (coords) {
       const times = prayerTimes(day, coords, method, madhab);
       for (const prayer of PRAYERS) {
@@ -132,19 +157,7 @@ async function reschedule() {
       const [h, m] = habit.time.split(":").map(Number);
       const at = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
       if (at <= now) continue;
-      jobs.push(
-        Notifications.scheduleNotificationAsync({
-          content: {
-            title: habit.name || t(`practices.items.${habit.id}.name`),
-            body: t("reminders.habitBody"),
-          },
-          trigger: {
-            type: Notifications.SchedulableTriggerInputTypes.DATE,
-            date: at,
-            channelId: HABIT_CHANNEL,
-          },
-        }),
-      );
+      remind(habit.name || t(`practices.items.${habit.id}.name`), t("reminders.habitBody"), at);
     }
   }
   await Promise.all(jobs);

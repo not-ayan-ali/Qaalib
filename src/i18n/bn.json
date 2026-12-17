@@ -2,7 +2,8 @@
   "common": {
     "continue": "চালিয়ে যান",
     "notNow": "এখন নয়",
-    "comingSoon": "পরবর্তী আপডেটে আসছে"
+    "comingSoon": "পরবর্তী আপডেটে আসছে",
+    "done": "সম্পন্ন"
   },
   "welcome": {
     "salaam": "আসসালামু আলাইকুম",
@@ -155,7 +156,8 @@
     "adhan": "আজান",
     "test": "পরীক্ষা",
     "journal": "জার্নাল",
-    "progress": "আপনার অগ্রগতি"
+    "progress": "আপনার অগ্রগতি",
+    "settings": "সেটিংস"
   },
   "prayerTimes": {
     "title": "নামাজের সময়",
@@ -197,7 +199,9 @@
     "prayerChannel": "নামাজের সময়",
     "habitChannel": "অভ্যাসের রিমাইন্ডার",
     "prayerTitle": "{{prayer}}-এর সময়",
-    "habitBody": "কালিবের পক্ষ থেকে একটি কোমল রিমাইন্ডার"
+    "habitBody": "কালিবের পক্ষ থেকে একটি কোমল রিমাইন্ডার",
+    "qadaBody_one": "১টি নামাজ কাযা বাকি",
+    "qadaBody_other": "{{count}}টি নামাজ কাযা বাকি"
   },
   "adhanVoice": {
     "title": "আজানের কণ্ঠ",
@@ -273,5 +277,29 @@
     "total": "মোট সম্পন্ন",
     "byCategory": "বিভাগ অনুযায়ী",
     "bar": "{{day}}: {{percent}}%"
+  },
+  "settings": {
+    "guestNote": "অতিথি, এই ফোনে সংরক্ষিত",
+    "prayer": "নামাজ",
+    "adhanSound": "আযানের শব্দ",
+    "location": "অবস্থান",
+    "notSet": "সেট করা নেই",
+    "reminders": "রিমাইন্ডার",
+    "prayerNotifications": "নামাজের নোটিফিকেশন",
+    "qadaReminder": "সকাল ১০:০০টায় কাযার রিমাইন্ডার",
+    "app": "অ্যাপ",
+    "language": "ভাষা",
+    "hijri": "হিজরি তারিখ সমন্বয়",
+    "days_one": "{{value}} দিন",
+    "days_other": "{{value}} দিন",
+    "account": "অ্যাকাউন্ট",
+    "editProfile": "প্রোফাইল সম্পাদনা",
+    "namePlaceholder": "আপনার নাম",
+    "signOut": "সাইন আউট",
+    "signOutTitle": "সাইন আউট করবেন?",
+    "signOutBody": "অতিথি হিসেবে আপনার নামাজ, অভ্যাস, জার্নাল ও কাযা শুধু এই ফোনে সংরক্ষিত। সাইন আউট করলে এগুলো মুছে যাবে।",
+    "cancel": "বাতিল",
+    "version": "Qaalib 2.0",
+    "quote": "জেনে রাখো, আল্লাহর স্মরণেই অন্তর প্রশান্ত হয়। ১৩:২৮"
   }
 }

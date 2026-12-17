@@ -2,7 +2,8 @@
   "common": {
     "continue": "متابعة",
     "notNow": "ليس الآن",
-    "comingSoon": "قريبًا في تحديث لاحق"
+    "comingSoon": "قريبًا في تحديث لاحق",
+    "done": "تم"
   },
   "welcome": {
     "salaam": "السلام عليكم",
@@ -155,7 +156,8 @@
     "adhan": "الأذان",
     "test": "تجربة",
     "journal": "اليوميات",
-    "progress": "تقدّمك"
+    "progress": "تقدّمك",
+    "settings": "الإعدادات"
   },
   "prayerTimes": {
     "title": "مواقيت الصلاة",
@@ -197,7 +199,9 @@
     "prayerChannel": "مواقيت الصلاة",
     "habitChannel": "تذكيرات العادات",
     "prayerTitle": "حان وقت {{prayer}}",
-    "habitBody": "تذكير لطيف من قالب"
+    "habitBody": "تذكير لطيف من قالب",
+    "qadaBody_one": "صلاة واحدة للقضاء",
+    "qadaBody_other": "{{count}} صلوات للقضاء"
   },
   "adhanVoice": {
     "title": "صوت الأذان",
@@ -273,5 +277,29 @@
     "total": "المجموع",
     "byCategory": "حسب الفئة",
     "bar": "{{day}}: {{percent}}%"
+  },
+  "settings": {
+    "guestNote": "ضيف، محفوظ على هذا الهاتف",
+    "prayer": "الصلاة",
+    "adhanSound": "صوت الأذان",
+    "location": "الموقع",
+    "notSet": "غير محدد",
+    "reminders": "التذكيرات",
+    "prayerNotifications": "إشعارات الصلاة",
+    "qadaReminder": "تذكير القضاء الساعة 10:00",
+    "app": "التطبيق",
+    "language": "اللغة",
+    "hijri": "تعديل التاريخ الهجري",
+    "days_one": "{{value}} يوم",
+    "days_other": "{{value}} أيام",
+    "account": "الحساب",
+    "editProfile": "تعديل الملف الشخصي",
+    "namePlaceholder": "اسمك",
+    "signOut": "تسجيل الخروج",
+    "signOutTitle": "تسجيل الخروج؟",
+    "signOutBody": "بصفتك ضيفًا، صلواتك وعاداتك ويومياتك وقضاؤك محفوظة على هذا الهاتف فقط. تسجيل الخروج يمحوها.",
+    "cancel": "إلغاء",
+    "version": "قالب 2.0",
+    "quote": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ١٣:٢٨"
   }
 }

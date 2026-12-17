@@ -2,7 +2,8 @@
   "common": {
     "continue": "Devam",
     "notNow": "Şimdi değil",
-    "comingSoon": "Sonraki bir güncellemede geliyor"
+    "comingSoon": "Sonraki bir güncellemede geliyor",
+    "done": "Tamam"
   },
   "welcome": {
     "salaam": "Esselâmü aleyküm",
@@ -155,7 +156,8 @@
     "adhan": "Ezan",
     "test": "Dene",
     "journal": "Günlük",
-    "progress": "İlerlemen"
+    "progress": "İlerlemen",
+    "settings": "Ayarlar"
   },
   "prayerTimes": {
     "title": "Namaz vakitleri",
@@ -197,7 +199,9 @@
     "prayerChannel": "Namaz vakitleri",
     "habitChannel": "Alışkanlık hatırlatıcıları",
     "prayerTitle": "{{prayer}} vakti",
-    "habitBody": "Qaalib'den nazik bir hatırlatma"
+    "habitBody": "Qaalib'den nazik bir hatırlatma",
+    "qadaBody_one": "Kaza edilecek 1 namaz",
+    "qadaBody_other": "Kaza edilecek {{count}} namaz"
   },
   "adhanVoice": {
     "title": "Ezan sesi",
@@ -273,5 +277,29 @@
     "total": "Toplam",
     "byCategory": "Kategoriye göre",
     "bar": "{{day}}: {{percent}}%"
+  },
+  "settings": {
+    "guestNote": "Misafir, bu telefonda kayıtlı",
+    "prayer": "Namaz",
+    "adhanSound": "Ezan sesi",
+    "location": "Konum",
+    "notSet": "Ayarlanmadı",
+    "reminders": "Hatırlatıcılar",
+    "prayerNotifications": "Namaz bildirimleri",
+    "qadaReminder": "Saat 10:00'da kaza hatırlatıcısı",
+    "app": "Uygulama",
+    "language": "Dil",
+    "hijri": "Hicri tarih düzeltmesi",
+    "days_one": "{{value}} gün",
+    "days_other": "{{value}} gün",
+    "account": "Hesap",
+    "editProfile": "Profili düzenle",
+    "namePlaceholder": "Adınız",
+    "signOut": "Çıkış yap",
+    "signOutTitle": "Çıkış yapılsın mı?",
+    "signOutBody": "Misafir olarak namazlarınız, alışkanlıklarınız, günlüğünüz ve kazalarınız yalnızca bu telefonda kayıtlı. Çıkış yapmak bunları siler.",
+    "cancel": "İptal",
+    "version": "Qaalib 2.0",
+    "quote": "Bilin ki kalpler ancak Allah'ı anmakla huzur bulur. 13:28"
   }
 }

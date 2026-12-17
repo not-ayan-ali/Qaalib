@@ -9,7 +9,7 @@ import { nextPrayer } from "@/lib/prayer";
 import { ADHAN_VOICES, enableNotifications, schedulePrayer } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
 
-// shortcut: Settings, Moderation and Send feedback join this list in their sprints.
+// shortcut: Moderation and Send feedback join this list in their sprints.
 const ITEMS: { label: string; href: Href }[] = [
   { label: "menu.today", href: "/" },
   { label: "menu.prayerTimes", href: "/prayer-times" },
@@ -20,13 +20,15 @@ const ITEMS: { label: string; href: Href }[] = [
   { label: "tabs.reflect", href: "/reflect" },
   { label: "tabs.ummah", href: "/ummah" },
   { label: "tabs.ask", href: "/ask" },
+  { label: "menu.settings", href: "/settings" },
 ];
 
 /** Right-side drawer from the Menu design, opened from Today's header. */
 export default function Menu() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { notifications, coords, method, madhab, adhanVoice, set } = useStore();
+  const { notifications, coords, method, madhab, adhanVoice, name, set } = useStore();
+  const displayName = name || t("menu.guest");
   const voice = ADHAN_VOICES.find((v) => v.id === adhanVoice)?.name ?? t("adhanVoice.default");
 
   const go = (href: Href) => {
@@ -56,12 +58,10 @@ export default function Menu() {
           <View className="flex-row items-center gap-3">
             <View className="bg-surface-container-high border-outline-variant h-9 w-9 items-center justify-center rounded-full border">
               <Text className="font-headline text-body-lg text-on-surface">
-                {t("menu.guest").charAt(0)}
+                {displayName.charAt(0).toUpperCase()}
               </Text>
             </View>
-            <Text className="font-label text-on-surface text-[15px] leading-5">
-              {t("menu.guest")}
-            </Text>
+            <Text className="font-label text-on-surface text-[15px] leading-5">{displayName}</Text>
           </View>
           <Pressable
             accessibilityRole="button"

@@ -38,6 +38,8 @@ export const PRESET_PRACTICES: Habit[] = [
 type State = {
   /** 0 welcome, 1 language, 2 keep time, 3 practices, 4 done. Lets onboarding resume after a reload. */
   onboardingStep: number;
+  /** Display name from Edit profile; empty shows "Guest". */
+  name: string;
   language: string;
   coords: Coords | null;
   /** City name for the Prayer times header, when the phone could look it up. */
@@ -47,6 +49,10 @@ type State = {
   mutedPrayers: string[];
   /** An id from ADHAN_VOICES, or "default" for the phone's notification sound. */
   adhanVoice: string;
+  /** Daily 10:00 nudge while the Qada ledger is not empty. */
+  qadaReminder: boolean;
+  /** Days added to the Umm al-Qura date to match local moon sighting (-2 to 2). */
+  hijriOffset: number;
   method: Method;
   madhab: Madhab;
   habits: Habit[];
@@ -75,12 +81,15 @@ export const useStore = create<State>()(
   persist(
     (set) => ({
       onboardingStep: 0,
+      name: "",
       language: deviceLanguage(),
       coords: null,
       place: null,
       notifications: false,
       mutedPrayers: [],
       adhanVoice: "default",
+      qadaReminder: false,
+      hijriOffset: 0,
       method: "mwl",
       madhab: "shafi",
       habits: PRESET_PRACTICES.slice(0, 2),

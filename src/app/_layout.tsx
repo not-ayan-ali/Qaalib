@@ -31,6 +31,8 @@ export default function RootLayout() {
       s.mutedPrayers,
       s.habits,
       s.adhanVoice,
+      s.qadaReminder,
+      s.qada,
     ]),
   );
   useEffect(() => {

@@ -29,7 +29,8 @@ export default function Today() {
   const insets = useSafeAreaInsets();
   const now = useNow();
   const [offset, setOffset] = useState(0); // days from today being viewed
-  const { coords, method, madhab, habits, days, mutedPrayers, toggleDone, set } = useStore();
+  const { coords, method, madhab, habits, days, mutedPrayers, hijriOffset, toggleDone, set } =
+    useStore();
 
   const date = addDays(now, offset);
   const key = dayKey(date);
@@ -51,7 +52,7 @@ export default function Today() {
   const done = [...PRAYERS, ...practices.map((h) => h.id)].filter(isDone).length;
   const isFuture = offset > 0;
 
-  const hijri = toHijri(date);
+  const hijri = toHijri(date, hijriOffset);
   const months = t("hijriMonths", { returnObjects: true }) as string[];
   const Prev = I18nManager.isRTL ? ChevronRight : ChevronLeft;
   const Next = I18nManager.isRTL ? ChevronLeft : ChevronRight;

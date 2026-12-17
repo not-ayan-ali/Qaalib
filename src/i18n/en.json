@@ -2,7 +2,8 @@
   "common": {
     "continue": "Continue",
     "notNow": "Not now",
-    "comingSoon": "Coming in a later update"
+    "comingSoon": "Coming in a later update",
+    "done": "Done"
   },
   "welcome": {
     "salaam": "Assalamu alaikum",
@@ -155,7 +156,8 @@
     "adhan": "Adhan",
     "test": "Test",
     "journal": "Journal",
-    "progress": "Your progress"
+    "progress": "Your progress",
+    "settings": "Settings"
   },
   "prayerTimes": {
     "title": "Prayer times",
@@ -197,7 +199,9 @@
     "prayerChannel": "Prayer times",
     "habitChannel": "Habit reminders",
     "prayerTitle": "Time for {{prayer}}",
-    "habitBody": "A gentle reminder from Qaalib"
+    "habitBody": "A gentle reminder from Qaalib",
+    "qadaBody_one": "1 prayer to make up",
+    "qadaBody_other": "{{count}} prayers to make up"
   },
   "adhanVoice": {
     "title": "Adhan voice",
@@ -273,5 +277,29 @@
     "total": "Total done",
     "byCategory": "By category",
     "bar": "{{day}}: {{percent}}%"
+  },
+  "settings": {
+    "guestNote": "Guest, saved on this phone",
+    "prayer": "Prayer",
+    "adhanSound": "Adhan sound",
+    "location": "Location",
+    "notSet": "Not set",
+    "reminders": "Reminders",
+    "prayerNotifications": "Prayer notifications",
+    "qadaReminder": "Qada reminder at 10:00",
+    "app": "App",
+    "language": "Language",
+    "hijri": "Hijri date adjustment",
+    "days_one": "{{value}} day",
+    "days_other": "{{value}} days",
+    "account": "Account",
+    "editProfile": "Edit profile",
+    "namePlaceholder": "Your name",
+    "signOut": "Sign out",
+    "signOutTitle": "Sign out?",
+    "signOutBody": "As a guest, your prayers, habits, journal and Qada are saved only on this phone. Signing out erases them.",
+    "cancel": "Cancel",
+    "version": "Qaalib 2.0",
+    "quote": "Verily, in the remembrance of Allah do hearts find rest. 13:28"
   }
 }

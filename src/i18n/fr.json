@@ -2,7 +2,8 @@
   "common": {
     "continue": "Continuer",
     "notNow": "Pas maintenant",
-    "comingSoon": "Dans une prochaine mise à jour"
+    "comingSoon": "Dans une prochaine mise à jour",
+    "done": "Terminé"
   },
   "welcome": {
     "salaam": "Assalamu alaikum",
@@ -155,7 +156,8 @@
     "adhan": "Adhan",
     "test": "Tester",
     "journal": "Journal",
-    "progress": "Vos progrès"
+    "progress": "Vos progrès",
+    "settings": "Paramètres"
   },
   "prayerTimes": {
     "title": "Horaires de prière",
@@ -197,7 +199,9 @@
     "prayerChannel": "Horaires de prière",
     "habitChannel": "Rappels d'habitudes",
     "prayerTitle": "C'est l'heure de {{prayer}}",
-    "habitBody": "Un doux rappel de Qaalib"
+    "habitBody": "Un doux rappel de Qaalib",
+    "qadaBody_one": "1 prière à rattraper",
+    "qadaBody_other": "{{count}} prières à rattraper"
   },
   "adhanVoice": {
     "title": "Voix de l'adhan",
@@ -273,5 +277,29 @@
     "total": "Total accompli",
     "byCategory": "Par catégorie",
     "bar": "{{day}}: {{percent}}%"
+  },
+  "settings": {
+    "guestNote": "Invité, enregistré sur ce téléphone",
+    "prayer": "Prière",
+    "adhanSound": "Son de l'Adhan",
+    "location": "Lieu",
+    "notSet": "Non défini",
+    "reminders": "Rappels",
+    "prayerNotifications": "Notifications de prière",
+    "qadaReminder": "Rappel Qada à 10:00",
+    "app": "Application",
+    "language": "Langue",
+    "hijri": "Ajustement de la date hégirienne",
+    "days_one": "{{value}} jour",
+    "days_other": "{{value}} jours",
+    "account": "Compte",
+    "editProfile": "Modifier le profil",
+    "namePlaceholder": "Votre nom",
+    "signOut": "Se déconnecter",
+    "signOutTitle": "Se déconnecter ?",
+    "signOutBody": "En tant qu'invité, vos prières, habitudes, journal et Qada sont enregistrés uniquement sur ce téléphone. La déconnexion les efface.",
+    "cancel": "Annuler",
+    "version": "Qaalib 2.0",
+    "quote": "C'est par l'évocation d'Allah que les cœurs se tranquillisent. 13:28"
   }
 }

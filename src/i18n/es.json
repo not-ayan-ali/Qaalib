@@ -2,7 +2,8 @@
   "common": {
     "continue": "Continuar",
     "notNow": "Ahora no",
-    "comingSoon": "Llegará en una próxima actualización"
+    "comingSoon": "Llegará en una próxima actualización",
+    "done": "Listo"
   },
   "welcome": {
     "salaam": "Assalamu alaikum",
@@ -155,7 +156,8 @@
     "adhan": "Adhan",
     "test": "Probar",
     "journal": "Diario",
-    "progress": "Tu progreso"
+    "progress": "Tu progreso",
+    "settings": "Ajustes"
   },
   "prayerTimes": {
     "title": "Horarios de oración",
@@ -197,7 +199,9 @@
     "prayerChannel": "Horarios de oración",
     "habitChannel": "Recordatorios de hábitos",
     "prayerTitle": "Es la hora de {{prayer}}",
-    "habitBody": "Un recordatorio suave de Qaalib"
+    "habitBody": "Un recordatorio suave de Qaalib",
+    "qadaBody_one": "1 oración por recuperar",
+    "qadaBody_other": "{{count}} oraciones por recuperar"
   },
   "adhanVoice": {
     "title": "Voz del adhan",
@@ -273,5 +277,29 @@
     "total": "Total hecho",
     "byCategory": "Por categoría",
     "bar": "{{day}}: {{percent}}%"
+  },
+  "settings": {
+    "guestNote": "Invitado, guardado en este teléfono",
+    "prayer": "Oración",
+    "adhanSound": "Sonido del Adhan",
+    "location": "Ubicación",
+    "notSet": "Sin definir",
+    "reminders": "Recordatorios",
+    "prayerNotifications": "Notificaciones de oración",
+    "qadaReminder": "Recordatorio de Qada a las 10:00",
+    "app": "Aplicación",
+    "language": "Idioma",
+    "hijri": "Ajuste de la fecha hégira",
+    "days_one": "{{value}} día",
+    "days_other": "{{value}} días",
+    "account": "Cuenta",
+    "editProfile": "Editar perfil",
+    "namePlaceholder": "Tu nombre",
+    "signOut": "Cerrar sesión",
+    "signOutTitle": "¿Cerrar sesión?",
+    "signOutBody": "Como invitado, tus oraciones, hábitos, diario y Qada se guardan solo en este teléfono. Cerrar sesión los borra.",
+    "cancel": "Cancelar",
+    "version": "Qaalib 2.0",
+    "quote": "Ciertamente, con el recuerdo de Allah se sosiegan los corazones. 13:28"
   }
 }

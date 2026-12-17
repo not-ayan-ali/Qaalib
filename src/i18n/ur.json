@@ -2,7 +2,8 @@
   "common": {
     "continue": "جاری رکھیں",
     "notNow": "ابھی نہیں",
-    "comingSoon": "اگلی اپ ڈیٹ میں آ رہا ہے"
+    "comingSoon": "اگلی اپ ڈیٹ میں آ رہا ہے",
+    "done": "ہو گیا"
   },
   "welcome": {
     "salaam": "السلام علیکم",
@@ -155,7 +156,8 @@
     "adhan": "اذان",
     "test": "آزمائیں",
     "journal": "روزنامچہ",
-    "progress": "آپ کی پیش رفت"
+    "progress": "آپ کی پیش رفت",
+    "settings": "ترتیبات"
   },
   "prayerTimes": {
     "title": "نماز کے اوقات",
@@ -197,7 +199,9 @@
     "prayerChannel": "نماز کے اوقات",
     "habitChannel": "عادتوں کی یاد دہانی",
     "prayerTitle": "{{prayer}} کا وقت",
-    "habitBody": "قالب کی طرف سے ایک نرم یاد دہانی"
+    "habitBody": "قالب کی طرف سے ایک نرم یاد دہانی",
+    "qadaBody_one": "ایک نماز قضا باقی",
+    "qadaBody_other": "{{count}} نمازیں قضا باقی"
   },
   "adhanVoice": {
     "title": "اذان کی آواز",
@@ -273,5 +277,29 @@
     "total": "کل مکمل",
     "byCategory": "زمرے کے لحاظ سے",
     "bar": "{{day}}: {{percent}}%"
+  },
+  "settings": {
+    "guestNote": "مہمان، اس فون پر محفوظ",
+    "prayer": "نماز",
+    "adhanSound": "اذان کی آواز",
+    "location": "مقام",
+    "notSet": "مقرر نہیں",
+    "reminders": "یاد دہانیاں",
+    "prayerNotifications": "نماز کی اطلاعات",
+    "qadaReminder": "قضا کی یاد دہانی 10:00 بجے",
+    "app": "ایپ",
+    "language": "زبان",
+    "hijri": "ہجری تاریخ میں تبدیلی",
+    "days_one": "{{value}} دن",
+    "days_other": "{{value}} دن",
+    "account": "اکاؤنٹ",
+    "editProfile": "پروفائل میں ترمیم",
+    "namePlaceholder": "آپ کا نام",
+    "signOut": "سائن آؤٹ",
+    "signOutTitle": "سائن آؤٹ کریں؟",
+    "signOutBody": "مہمان کے طور پر آپ کی نمازیں، عادتیں، روزنامچہ اور قضا صرف اس فون پر محفوظ ہیں۔ سائن آؤٹ کرنے سے یہ مٹ جائیں گی۔",
+    "cancel": "منسوخ",
+    "version": "Qaalib 2.0",
+    "quote": "سن لو، اللہ کے ذکر ہی سے دلوں کو اطمینان ملتا ہے۔ 13:28"
   }
 }

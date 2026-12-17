@@ -2,7 +2,8 @@
   "common": {
     "continue": "Lanjutkan",
     "notNow": "Nanti saja",
-    "comingSoon": "Hadir di pembaruan berikutnya"
+    "comingSoon": "Hadir di pembaruan berikutnya",
+    "done": "Selesai"
   },
   "welcome": {
     "salaam": "Assalamu'alaikum",
@@ -155,7 +156,8 @@
     "adhan": "Azan",
     "test": "Uji",
     "journal": "Jurnal",
-    "progress": "Kemajuanmu"
+    "progress": "Kemajuanmu",
+    "settings": "Pengaturan"
   },
   "prayerTimes": {
     "title": "Jadwal salat",
@@ -197,7 +199,9 @@
     "prayerChannel": "Jadwal salat",
     "habitChannel": "Pengingat kebiasaan",
     "prayerTitle": "Waktunya {{prayer}}",
-    "habitBody": "Pengingat lembut dari Qaalib"
+    "habitBody": "Pengingat lembut dari Qaalib",
+    "qadaBody_one": "1 salat untuk diqada",
+    "qadaBody_other": "{{count}} salat untuk diqada"
   },
   "adhanVoice": {
     "title": "Suara azan",
@@ -273,5 +277,29 @@
     "total": "Total selesai",
     "byCategory": "Per kategori",
     "bar": "{{day}}: {{percent}}%"
+  },
+  "settings": {
+    "guestNote": "Tamu, disimpan di ponsel ini",
+    "prayer": "Salat",
+    "adhanSound": "Suara azan",
+    "location": "Lokasi",
+    "notSet": "Belum diatur",
+    "reminders": "Pengingat",
+    "prayerNotifications": "Notifikasi salat",
+    "qadaReminder": "Pengingat qada pukul 10:00",
+    "app": "Aplikasi",
+    "language": "Bahasa",
+    "hijri": "Penyesuaian tanggal Hijriah",
+    "days_one": "{{value}} hari",
+    "days_other": "{{value}} hari",
+    "account": "Akun",
+    "editProfile": "Ubah profil",
+    "namePlaceholder": "Nama Anda",
+    "signOut": "Keluar",
+    "signOutTitle": "Keluar?",
+    "signOutBody": "Sebagai tamu, salat, kebiasaan, jurnal, dan qada Anda hanya tersimpan di ponsel ini. Keluar akan menghapusnya.",
+    "cancel": "Batal",
+    "version": "Qaalib 2.0",
+    "quote": "Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram. 13:28"
   }
 }

@@ -11,17 +11,24 @@ export default function Language() {
   const { t } = useTranslation();
   const language = useStore((s) => s.language);
   const set = useStore((s) => s.set);
+  // Also opened from Settings once onboarding is done: then it just goes back.
+  const fromSettings = useStore((s) => s.onboardingStep >= 4);
 
   const next = () => {
+    if (fromSettings) return router.back();
     set({ onboardingStep: 2 });
     router.push("/keep-time");
   };
 
   return (
-    <Screen footer={<PrimaryButton label={t("common.continue")} onPress={next} />}>
+    <Screen
+      footer={
+        <PrimaryButton label={t(fromSettings ? "common.done" : "common.continue")} onPress={next} />
+      }
+    >
       <View className="gap-8">
         <View className="gap-5">
-          <StepDots step={1} />
+          {fromSettings ? null : <StepDots step={1} />}
           <View className="gap-1.5">
             <Text
               accessibilityRole="header"
