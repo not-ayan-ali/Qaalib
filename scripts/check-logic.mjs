@@ -109,4 +109,10 @@ assert.equal(hadithFor(45).n, 40);
   assert.equal(LEGAL.privacy, doc("privacy-policy.md"), "run node scripts/build-legal.mjs");
   assert.equal(LEGAL.terms, doc("terms-of-use.md"), "run node scripts/build-legal.mjs");
 }
+// Reflect's Arabic is the ayah alone: no Basmala added by the API, no ۞ hizb mark.
+{
+  const { AYAT } = await import("../src/lib/ayat.ts");
+  for (const a of AYAT) assert.ok(!/^بِسْمِ|۞/.test(a.ar), `ayah ${a.ref}`);
+}
+
 console.log("logic checks passed");

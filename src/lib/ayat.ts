@@ -1,5 +1,7 @@
 // The meaning lines are published translations, fetched once from api.alquran.cloud (Tanzil text):
 // quran-simple, en.sahih, ur.jalandhry, bn.bengali, tr.diyanet, id.indonesian, fr.hamidullah, es.cortes.
+// The API prepends the Basmala to each surah's first ayah and keeps the ۞ hizb marks; both are removed
+// here so the Arabic matches the meaning line.
 // shortcut: Tanzil allows these translations for non-commercial use only; check each licence before a paid release.
 export type Ayah = { theme: string; ref: string; surah: string } & Record<string, string>;
 
@@ -74,7 +76,7 @@ export const AYAT: Ayah[] = [
     theme: "forgiveness",
     ref: "39:53",
     surah: "Az-Zumar",
-    ar: "۞ قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ",
+    ar: "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ",
     en: 'Say, "O My servants who have transgressed against themselves [by sinning], do not despair of the mercy of Allah. Indeed, Allah forgives all sins. Indeed, it is He who is the Forgiving, the Merciful.',
     ur: "(اے پیغمبر میری طرف سے لوگوں کو) کہہ دو کہ اے میرے بندو جنہوں نے اپنی جانوں پر زیادتی کی ہے خدا کی رحمت سے ناامید نہ ہونا۔ خدا تو سب گناہوں کو بخش دیتا ہے۔ (اور) وہ تو بخشنے والا مہربان ہے",
     bn: "বলুন, হে আমার বান্দাগণ যারা নিজেদের উপর যুলুম করেছ তোমরা আল্লাহর রহমত থেকে নিরাশ হয়ো না। নিশ্চয় আল্লাহ সমস্ত গোনাহ মাফ করেন। তিনি ক্ষমাশীল, পরম দয়ালু।",
@@ -100,7 +102,7 @@ export const AYAT: Ayah[] = [
     theme: "knowledge",
     ref: "96:1",
     surah: "Al-Alaq",
-    ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+    ar: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
     en: "Recite in the name of your Lord who created",
     ur: "(اے محمدﷺ) اپنے پروردگار کا نام لے کر پڑھو جس نے (عالم کو) پیدا کیا",
     bn: "পাঠ করুন আপনার পালনকর্তার নামে যিনি সৃষ্টি করেছেন",
@@ -113,7 +115,7 @@ export const AYAT: Ayah[] = [
     theme: "kindness",
     ref: "2:263",
     surah: "Al-Baqara",
-    ar: "۞ قَوْلٌ مَعْرُوفٌ وَمَغْفِرَةٌ خَيْرٌ مِنْ صَدَقَةٍ يَتْبَعُهَا أَذًى ۗ وَاللَّهُ غَنِيٌّ حَلِيمٌ",
+    ar: "قَوْلٌ مَعْرُوفٌ وَمَغْفِرَةٌ خَيْرٌ مِنْ صَدَقَةٍ يَتْبَعُهَا أَذًى ۗ وَاللَّهُ غَنِيٌّ حَلِيمٌ",
     en: "Kind speech and forgiveness are better than charity followed by injury. And Allah is Free of need and Forbearing.",
     ur: "جس خیرات دینے کے بعد (لینے والے کو) ایذا دی جائے اس سے تو نرم بات کہہ دینی اور (اس کی بے ادبی سے) درگزر کرنا بہتر ہے اور خدا بےپروا اور بردبار ہے",
     bn: "নম্র কথা বলে দেয়া এবং ক্ষমা প্রদর্শন করা ঐ দান খয়রাত অপেক্ষা উত্তম, যার পরে কষ্ট দেয়া হয়। আল্লাহ তা’আলা সম্পদশালী, সহিঞ্চু।",
