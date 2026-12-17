@@ -11,6 +11,7 @@ import {
   missedPrayers,
   streak,
 } from "../src/lib/days.ts";
+import { HADITH40, hadithFor } from "../src/lib/hadith40.ts";
 import { tabularHijri, toHijri } from "../src/lib/hijri.ts";
 
 const d = new Date(2026, 11, 16, 12);
@@ -88,5 +89,15 @@ assert.equal(age(t0 + 60e3, t0).key, "ummah.justNow"); // clock skew: a future t
 assert.equal(bestStreak([]), 0);
 assert.equal(bestStreak(["2026-12-03", "2026-12-01", "2026-12-02", "2026-12-02", "2026-12-05"]), 3);
 assert.equal(bestStreak(["2026-11-30", "2026-12-01", "2026-12-03"]), 2);
+
+// The forty hadith: all 40 present, in order, with Arabic, English and Urdu; days outside 0..39 clamp.
+assert.deepEqual(
+  HADITH40.map((h) => h.n),
+  Array.from({ length: 40 }, (_, i) => i + 1),
+);
+for (const h of HADITH40) assert.ok(h.ar && h.text.en && h.text.ur && h.grade.ar, `hadith ${h.n}`);
+assert.equal(new Set(HADITH40.map((h) => h.id)).size, 40);
+assert.equal(hadithFor(-1).n, 1);
+assert.equal(hadithFor(45).n, 40);
 
 console.log("logic checks passed");

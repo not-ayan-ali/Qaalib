@@ -2,17 +2,18 @@ import { router, useLocalSearchParams } from "expo-router";
 import { ArrowLeft, ArrowRight } from "@/components/icons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { I18nManager, Pressable, Text, View } from "react-native";
+import { I18nManager, Linking, Pressable, Text, View } from "react-native";
 
 import { challengeTitle } from "@/components/challenges";
 import { colors, PrimaryButton, Screen, tactile, TextButton, useNow } from "@/components/ui";
 import { addDays, dayKey, fromKey, streak } from "@/lib/days";
+import { hadithFor } from "@/lib/hadith40";
 import { ummah } from "@/lib/ummah";
 
 /** A challenge's day grid, today's content, and mark done / restore (the 40 Days 40 Hadith design). */
 export default function ChallengeScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const now = useNow();
   const challenge = ummah.useChallenge(id);
   const member = ummah.useMembership(id);
@@ -29,6 +30,11 @@ export default function ChallengeScreen() {
   const done = member?.done ?? [];
   const doneToday = done.includes(today);
   const complete = done.length >= challenge.days;
+  // Day 1 shows hadith 1, day 40 hadith 40; after the window, the last one reached.
+  const hadith =
+    challenge.type === "hadith" ? hadithFor(inWindow ? days.indexOf(today) : done.length) : null;
+  // Fall back to English where HadeethEnc has no translation in the app's language.
+  const lang = hadith?.text[i18n.language] || i18n.language === "ar" ? i18n.language : "en";
   const canRestore =
     !!member && !member.restoreUsed && days.includes(yesterday) && !done.includes(yesterday);
 
@@ -162,12 +168,37 @@ export default function ChallengeScreen() {
           </View>
         </View>
 
-        {challenge.type === "hadith" ? (
-          // shortcut: no openly licensed English translation of the forty hadith found yet; add the texts when one is chosen.
-          <View className="bg-surface-container gap-3 rounded-lg p-6" style={tactile}>
-            <Text className="font-note text-primary-container text-[20px] leading-6">
-              {t("challenges.hadithSoon")}
+        {hadith ? (
+          <View className="bg-surface-container gap-4 rounded-lg p-6" style={tactile}>
+            <Text className="font-label text-label-caps text-tertiary uppercase">
+              {t("challenges.hadithNumber", { n: hadith.n })}
             </Text>
+            <Text
+              className="font-arabic text-on-surface text-right text-[22px] leading-[40px]"
+              style={{ writingDirection: "rtl" }}
+            >
+              {hadith.ar}
+            </Text>
+            {lang !== "ar" && hadith.text[lang] ? (
+              <Text className="font-body text-body-md text-on-surface">{hadith.text[lang]}</Text>
+            ) : null}
+            <Text className="font-body text-body-md text-on-surface-variant">
+              {[hadith.grade[lang] ?? hadith.grade.ar, hadith.source[lang] ?? hadith.source.ar]
+                .filter(Boolean)
+                .join(" · ")}
+            </Text>
+            <Pressable
+              hitSlop={8}
+              accessibilityRole="link"
+              onPress={() =>
+                Linking.openURL(`https://hadeethenc.com/${lang}/browse/hadith/${hadith.id}`)
+              }
+              className="self-start"
+            >
+              <Text className="font-label text-body-md text-primary-container underline">
+                {t("challenges.hadithSource")}
+              </Text>
+            </Pressable>
           </View>
         ) : null}
 

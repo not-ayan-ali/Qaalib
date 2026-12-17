@@ -30,8 +30,8 @@ Everything below needs an account, a secret or a decision, so it was left out of
 
 ## Content and assets
 
-- **40 Hadith:** no openly licensed English translation was found, so the challenge shows placeholder text. Get a
-  licensed translation (and the other 7 languages) and add the texts where `challenges.hadithSoon` is shown in `src/app/challenge/[id].tsx`.
+- **40 Hadith:** done. Texts, grades and sources come from HadeethEnc.com, unchanged, with a credit link on each
+  hadith. Their terms need the app to stay free, keep the credit and carry no inappropriate ads.
 - **App icon:** the current icon is a generated "Q" on the dark background. Swap in a designed one if you want.
 - **Crash reporting:** not added (it needs an account). Firebase Crashlytics fits once Firebase exists; update the
   Data safety form when it goes in.
