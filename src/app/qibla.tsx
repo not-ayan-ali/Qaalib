@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Circle, G, Line, Polygon, Rect, Text as SvgText } from "react-native-svg";
+import Svg, { Circle, G, Line, Polygon, Rect } from "react-native-svg";
 
 import { qiblaBearing } from "@/lib/prayer";
 import { useStore } from "@/lib/store";
@@ -68,47 +68,38 @@ export default function Qibla() {
         className="items-center"
         accessibilityLabel={`${t("qibla.label")} ${Math.round(qibla)}°`}
       >
+        {/* The dial stays still with the phone; only the needle turns to point at the Qibla. */}
         <Svg width={300} height={300} viewBox="0 0 300 300">
           {/* Phone's forward direction */}
           <Polygon points="150,12 145,3 155,3" fill={OCHRE} />
-          <G rotation={-(heading?.degrees ?? 0)} origin="150, 150">
-            <Circle cx={150} cy={150} r={134} stroke="#9c8e82" strokeWidth={1} fill="none" />
-            {Array.from({ length: 72 }, (_, i) => (
-              <Line
-                key={i}
-                x1={150}
-                y1={16}
-                x2={150}
-                y2={i % 6 === 0 ? 28 : 22}
-                stroke={i % 6 === 0 ? "#d4c4b7" : "#50453b"}
-                strokeWidth={1}
-                rotation={i * 5}
-                origin="150, 150"
-              />
-            ))}
-            {(["N", "E", "S", "W"] as const).map((label, i) => (
-              <G key={label} rotation={i * 90} origin="150, 150">
-                <SvgText
-                  x={150}
-                  y={42}
-                  textAnchor="middle"
-                  fill="#d4c4b7"
-                  fontFamily="SourceSans3_600SemiBold"
-                  fontSize={12}
-                  rotation={-i * 90 + (heading?.degrees ?? 0)}
-                  origin="150, 38"
-                >
-                  {label}
-                </SvgText>
-              </G>
-            ))}
-          </G>
-          <G rotation={turn} origin="150, 150" stroke={OCHRE} strokeWidth={1.5}>
-            <Line x1={150} y1={150} x2={150} y2={50} />
-            <Rect x={144} y={38} width={12} height={12} rx={1} fill="none" />
-            <Circle cx={150} cy={150} r={4} fill="#17130f" />
-          </G>
+          <Circle cx={150} cy={150} r={134} stroke="#9c8e82" strokeWidth={1} fill="none" />
+          {Array.from({ length: 72 }, (_, i) => (
+            <Line
+              key={i}
+              x1={150}
+              y1={16}
+              x2={150}
+              y2={i % 6 === 0 ? 28 : 22}
+              stroke={i % 6 === 0 ? "#d4c4b7" : "#50453b"}
+              strokeWidth={1}
+              transform={`rotate(${i * 5} 150 150)`}
+            />
+          ))}
         </Svg>
+        {/* A native transform, so the needle follows every heading update. */}
+        <View
+          pointerEvents="none"
+          className="absolute h-[300px] w-[300px]"
+          style={{ transform: [{ rotate: `${turn}deg` }] }}
+        >
+          <Svg width={300} height={300} viewBox="0 0 300 300">
+            <G stroke={OCHRE} strokeWidth={1.5}>
+              <Line x1={150} y1={150} x2={150} y2={50} />
+              <Rect x={144} y={38} width={12} height={12} rx={1} fill="none" />
+              <Circle cx={150} cy={150} r={4} fill="#17130f" />
+            </G>
+          </Svg>
+        </View>
       </View>
 
       <View className="items-center gap-4">
