@@ -44,3 +44,6 @@ example
 
 # source recordings for bundled sounds (assets/sounds)
 /audio/
+
+# local Expo module build output
+modules/*/android/build/
