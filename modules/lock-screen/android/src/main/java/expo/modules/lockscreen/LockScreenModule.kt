@@ -17,7 +17,7 @@ class LockScreenModule : Module() {
 
     // Only while the Adhan screen is open, so the rest of the app never shows over the lock screen.
     Function("showOverLockScreen") { on: Boolean ->
-      val activity = appContext.currentActivity ?: return@Function
+      val activity = appContext.currentActivity ?: return@Function null
       activity.runOnUiThread {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
           activity.setShowWhenLocked(on)
@@ -38,7 +38,7 @@ class LockScreenModule : Module() {
     }
 
     Function("openFullScreenSettings") {
-      val context = appContext.reactContext ?: return@Function
+      val context = appContext.reactContext ?: return@Function null
       val intent = if (Build.VERSION.SDK_INT >= 34) {
         Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:${context.packageName}"))
       } else {
