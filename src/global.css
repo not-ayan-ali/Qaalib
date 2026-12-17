@@ -53,6 +53,8 @@
   --color-background: #17130f;
   --color-on-background: #eae1db;
   --color-surface-variant: #393430;
+  /* Ruled-notebook line: on-surface at 5% (DESIGN.md "Layout & Spacing"). */
+  --color-rule: rgba(234, 225, 219, 0.05);
 
   --radius-sm: 0.125rem;
 

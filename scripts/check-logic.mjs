@@ -1,0 +1,45 @@
+// Self-check for the date logic. Run: npm run check:logic (Node 23+ runs the .ts files directly).
+import assert from "node:assert/strict";
+
+import { addDays, dayKey, streak } from "../src/lib/days.ts";
+import { tabularHijri, toHijri } from "../src/lib/hijri.ts";
+
+const d = new Date(2026, 11, 16, 12);
+assert.equal(dayKey(d), "2026-12-16");
+assert.equal(dayKey(addDays(d, 16)), "2027-01-01");
+
+// Umm al-Qura: 16 Dec 2026 is 7 Rajab 1448; 1 Ramadan 1447 fell on 18 Feb 2026.
+assert.deepEqual(toHijri(d), { day: 7, month: 7, year: 1448 });
+assert.deepEqual(toHijri(new Date(2026, 1, 18)), { day: 1, month: 9, year: 1447 });
+assert.deepEqual(toHijri(d, 1), { day: 8, month: 7, year: 1448 });
+// The arithmetic fallback stays within a couple of days of Umm al-Qura.
+for (let i = 0; i < 400; i += 7) {
+  const day = addDays(d, i);
+  const a = toHijri(day);
+  const b = tabularHijri(day);
+  assert.ok(a.year === b.year || Math.abs(a.month - b.month) === 11, `year ${dayKey(day)}`);
+  assert.ok(Math.abs(a.day - b.day) <= 2 || a.month !== b.month, `day ${dayKey(day)}`);
+}
+
+// Streaks: today unticked does not break it; a missed day does; unscheduled days are skipped.
+const done = new Set(["2026-12-13", "2026-12-14", "2026-12-15"]);
+assert.equal(
+  streak((k) => done.has(k), d),
+  3,
+);
+done.add("2026-12-16");
+assert.equal(
+  streak((k) => done.has(k), d),
+  4,
+);
+assert.equal(
+  streak((k) => done.has(k), addDays(d, 2)),
+  0,
+);
+const fridays = new Set(["2026-12-04", "2026-12-11"]);
+assert.equal(
+  streak((k) => fridays.has(k), d, [5]),
+  2,
+);
+
+console.log("logic checks passed");

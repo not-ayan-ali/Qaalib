@@ -26,9 +26,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#17130f",
+          "image": "./assets/images/splash-wordmark.png",
+          "imageWidth": 200
         }
       ],
       [
@@ -46,11 +46,22 @@
             "./node_modules/@expo-google-fonts/amiri/700Bold/Amiri_700Bold.ttf"
           ]
         }
-      ]
+      ],
+      "expo-localization",
+      "expo-sqlite",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Qaalib uses your location to calculate prayer times and the Qibla direction."
+        }
+      ],
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "backgroundColor": "#17130f"
   }
 }

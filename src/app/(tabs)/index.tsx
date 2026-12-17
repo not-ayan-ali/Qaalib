@@ -1,0 +1,256 @@
+import { router } from "expo-router";
+import { Bell, ChevronLeft, ChevronRight } from "lucide-react-native";
+import { useEffect, useState } from "react";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
+import { I18nManager, Pressable, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Svg, { Circle } from "react-native-svg";
+
+import { Checkbox, colors, SectionLabel, tactile, TextButton } from "@/components/ui";
+import { addDays, dayKey, streak } from "@/lib/days";
+import { toHijri } from "@/lib/hijri";
+import { locate } from "@/lib/location";
+import { formatTime, nextPrayer, PRAYERS, prayerTimes } from "@/lib/prayer";
+import { useStore } from "@/lib/store";
+
+/** Ticks once a minute so the countdown, "next prayer" and the date roll over on their own. */
+function useNow() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  return now;
+}
+
+export default function Today() {
+  const { t, i18n } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const now = useNow();
+  const [offset, setOffset] = useState(0); // days from today being viewed
+  const { coords, method, madhab, habits, days, toggleDone, set } = useStore();
+
+  const date = addDays(now, offset);
+  const key = dayKey(date);
+  const todayKey = dayKey(now);
+  const record = days[key];
+  const isDone = (id: string) => !!record?.done.includes(id);
+  const locale = i18n.language === "en" ? "en-GB" : i18n.language;
+
+  // Ask for today's niyyah once a day, the first time Today opens.
+  const todayRecord = days[todayKey];
+  useEffect(() => {
+    if (!todayRecord?.intention && !todayRecord?.intentionSkipped) router.push("/intention");
+  }, [todayKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const times = coords ? prayerTimes(date, coords, method, madhab) : null;
+  const next = coords ? nextPrayer(now, coords, method, madhab) : null;
+  const practices = habits.filter((h) => h.days.includes(date.getDay()));
+  const total = PRAYERS.length + practices.length;
+  const done = [...PRAYERS, ...practices.map((h) => h.id)].filter(isDone).length;
+  const isFuture = offset > 0;
+
+  const hijri = toHijri(date);
+  const months = t("hijriMonths", { returnObjects: true }) as string[];
+  const Prev = I18nManager.isRTL ? ChevronRight : ChevronLeft;
+  const Next = I18nManager.isRTL ? ChevronLeft : ChevronRight;
+
+  return (
+    <ScrollView
+      className="bg-surface flex-1"
+      contentContainerStyle={{ paddingTop: insets.top + 32, paddingBottom: insets.bottom + 112 }}
+    >
+      <View className="gap-1 px-6 pb-6">
+        <Text className="font-note text-note-sm text-primary-container">
+          {date.toLocaleDateString(locale, { weekday: "long" })}
+        </Text>
+        <View className="flex-row items-center gap-2">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("today.previousDay")}
+            onPress={() => setOffset(offset - 1)}
+            className="-ml-1.5 h-7 w-7 items-center justify-center rounded"
+          >
+            <Prev size={16} strokeWidth={1.5} color={colors.onSurfaceVariant} />
+          </Pressable>
+          <Text
+            accessibilityRole="header"
+            numberOfLines={1}
+            className="font-display text-display-lg-mobile text-on-surface shrink"
+          >
+            {date.toLocaleDateString(locale, { day: "numeric", month: "long" })}
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("today.nextDay")}
+            onPress={() => setOffset(offset + 1)}
+            className="h-7 w-7 items-center justify-center rounded"
+          >
+            <Next size={16} strokeWidth={1.5} color={colors.onSurfaceVariant} />
+          </Pressable>
+        </View>
+        <Text className="font-label text-label-caps text-on-surface-variant pt-1 uppercase">
+          {t("today.hijri", { day: hijri.day, month: months[hijri.month - 1], year: hijri.year })}
+        </Text>
+      </View>
+
+      <View className="gap-8 px-6">
+        <View
+          className="bg-surface-container flex-row items-center justify-between gap-4 rounded-lg p-6"
+          style={tactile}
+        >
+          {next ? (
+            <View className="flex-1 gap-1">
+              <SectionLabel>{t("today.nextPrayer")}</SectionLabel>
+              <Text className="font-headline text-headline-md text-on-surface">
+                {t(`prayers.${next.name}`)}
+              </Text>
+              <View className="flex-row flex-wrap items-baseline gap-3 pt-1">
+                <Text className="font-headline text-display-lg-mobile text-primary-container tabular-nums">
+                  {formatTime(next.time)}
+                </Text>
+                <Text className="font-body text-body-md text-on-surface-variant tabular-nums">
+                  {t("today.in", { time: countdown(next.time.getTime() - now.getTime(), t) })}
+                </Text>
+              </View>
+            </View>
+          ) : (
+            <Pressable
+              accessibilityRole="button"
+              onPress={async () => {
+                const found = await locate().catch(() => null);
+                if (found) set({ coords: found });
+              }}
+              className="flex-1"
+            >
+              <Text className="font-body text-body-lg text-tertiary">{t("today.noLocation")}</Text>
+            </Pressable>
+          )}
+          <ProgressRing done={done} total={total} label={t("today.progress", { done, total })} />
+        </View>
+
+        <View className="gap-2">
+          <SectionLabel>{t("today.salah")}</SectionLabel>
+          {PRAYERS.map((p, i) => {
+            const checked = isDone(p);
+            const active = key === todayKey && next?.name === p && !checked;
+            const count = streak((k) => !!days[k]?.done.includes(p), date);
+            return (
+              <View
+                key={p}
+                className={`min-h-16 flex-row items-center justify-between gap-3 pr-2 ${active ? "border-l-primary-container border-l-[3px] pl-3" : "pl-2"} ${
+                  i < PRAYERS.length - 1 ? "border-rule border-b" : ""
+                }`}
+              >
+                <Pressable
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked, disabled: isFuture }}
+                  disabled={isFuture}
+                  onPress={() => toggleDone(key, p)}
+                  className="min-h-11 flex-1 flex-row items-center gap-3"
+                >
+                  <Checkbox checked={checked} highlight={active} />
+                  <Text
+                    className={`font-body text-body-lg ${checked ? "text-on-surface-variant line-through" : "text-on-surface"}`}
+                  >
+                    {t(`prayers.${p}`)}
+                  </Text>
+                  {checked && count > 1 ? (
+                    <Text className="bg-secondary-container font-label text-label-caps text-secondary rounded-full px-2 py-0.5 uppercase">
+                      {t("today.streak", { count })}
+                    </Text>
+                  ) : null}
+                </Pressable>
+                <View className="flex-row items-center gap-2">
+                  <Text
+                    className={`font-body text-body-md tabular-nums ${active ? "text-primary-container" : "text-on-surface-variant"}`}
+                  >
+                    {times ? formatTime(times[p]) : "--:--"}
+                  </Text>
+                  <Bell
+                    size={16}
+                    strokeWidth={1.5}
+                    color={active ? colors.primaryContainer : colors.onSurfaceVariant}
+                  />
+                </View>
+              </View>
+            );
+          })}
+        </View>
+
+        <View className="gap-2">
+          <SectionLabel>{t("today.practice")}</SectionLabel>
+          {practices.map((h, i) => {
+            const checked = isDone(h.id);
+            return (
+              <View
+                key={h.id}
+                className={`min-h-16 flex-row items-center justify-between gap-3 px-2 ${
+                  i < practices.length - 1 ? "border-rule border-b" : ""
+                }`}
+              >
+                <Pressable
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked, disabled: isFuture }}
+                  disabled={isFuture}
+                  onPress={() => toggleDone(key, h.id)}
+                  className="min-h-11 flex-1 flex-row items-center gap-3"
+                >
+                  <Checkbox checked={checked} />
+                  <Text
+                    className={`font-body text-body-lg flex-1 ${checked ? "text-on-surface-variant line-through" : "text-on-surface"}`}
+                  >
+                    {h.name || t(`practices.items.${h.id}.name`)}
+                  </Text>
+                </Pressable>
+                <Text className="bg-on-tertiary-fixed-variant font-label text-label-caps text-tertiary rounded px-2.5 py-0.5 uppercase">
+                  {t(`categoryTags.${h.category}`)}
+                </Text>
+              </View>
+            );
+          })}
+          <View className="items-start pt-2">
+            <TextButton label={t("today.addHabit")} onPress={() => router.push("/new-habit")} />
+          </View>
+        </View>
+      </View>
+    </ScrollView>
+  );
+}
+
+function countdown(ms: number, t: TFunction) {
+  const minutes = Math.max(0, Math.ceil(ms / 60_000));
+  const h = Math.floor(minutes / 60);
+  return h ? t("today.hoursMinutes", { h, m: minutes % 60 }) : t("today.minutes", { m: minutes });
+}
+
+function ProgressRing({ done, total, label }: { done: number; total: number; label: string }) {
+  const circumference = 2 * Math.PI * 28;
+  return (
+    <View accessibilityLabel={label} className="h-16 w-16 items-center justify-center">
+      <Svg
+        width={64}
+        height={64}
+        viewBox="0 0 64 64"
+        style={{ position: "absolute", transform: [{ rotate: "-90deg" }] }}
+      >
+        <Circle cx={32} cy={32} r={28} stroke="#393430" strokeWidth={2} fill="none" />
+        <Circle
+          cx={32}
+          cy={32}
+          r={28}
+          stroke={colors.primaryContainer}
+          strokeWidth={2}
+          fill="none"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - (total ? done / total : 0))}
+        />
+      </Svg>
+      <Text className="font-headline text-body-lg text-on-surface tabular-nums">
+        {done}/{total}
+      </Text>
+    </View>
+  );
+}
