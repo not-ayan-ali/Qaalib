@@ -134,25 +134,13 @@
     "time": "Reminder time {{time}}",
     "repeat": "Repeat",
     "save": "Save habit",
-    "dayLetters": [
-      "S",
-      "M",
-      "T",
-      "W",
-      "T",
-      "F",
-      "S"
-    ]
+    "dayLetters": ["S", "M", "T", "W", "T", "F", "S"]
   },
   "intention": {
     "label": "Niyyah · {{day}}",
     "title": "What is your intention for today?",
     "input": "Today's intention",
-    "suggestions": [
-      "Patience",
-      "Gratitude",
-      "Seeking knowledge"
-    ],
+    "suggestions": ["Patience", "Gratitude", "Seeking knowledge"],
     "set": "Set intention",
     "skip": "Skip today"
   },

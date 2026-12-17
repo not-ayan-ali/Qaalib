@@ -12,6 +12,14 @@ const formatter = (() => {
   }
 })();
 
+// shortcut: a fixed regional lag behind Umm al-Qura, not real moon-sighting. Right most months in these
+// countries; the user's own adjustment in Settings overrides it.
+const LOCAL_SIGHTING_LAG: Record<string, number> = { PK: -1, IN: -1, BD: -1, MA: -1 };
+
+/** Default day adjustment for a country (ISO code), from where local moon sighting usually lands. */
+export const hijriOffsetFor = (country: string | null | undefined) =>
+  (country && LOCAL_SIGHTING_LAG[country.toUpperCase()]) || 0;
+
 /** Umm al-Qura date for a local day, shifted by the user's day adjustment. */
 export function toHijri(date: Date, offsetDays = 0): HijriDate {
   const d = new Date(date.getFullYear(), date.getMonth(), date.getDate() + offsetDays, 12);

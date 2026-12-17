@@ -134,25 +134,13 @@
     "time": "Hora del recordatorio {{time}}",
     "repeat": "Repetir",
     "save": "Guardar hábito",
-    "dayLetters": [
-      "D",
-      "L",
-      "M",
-      "X",
-      "J",
-      "V",
-      "S"
-    ]
+    "dayLetters": ["D", "L", "M", "X", "J", "V", "S"]
   },
   "intention": {
     "label": "Niyyah · {{day}}",
     "title": "¿Cuál es tu intención para hoy?",
     "input": "Intención de hoy",
-    "suggestions": [
-      "Paciencia",
-      "Gratitud",
-      "Buscar conocimiento"
-    ],
+    "suggestions": ["Paciencia", "Gratitud", "Buscar conocimiento"],
     "set": "Fijar intención",
     "skip": "Omitir hoy"
   },

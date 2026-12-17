@@ -134,25 +134,13 @@
     "time": "Hatırlatma saati {{time}}",
     "repeat": "Tekrarla",
     "save": "Alışkanlığı kaydet",
-    "dayLetters": [
-      "P",
-      "P",
-      "S",
-      "Ç",
-      "P",
-      "C",
-      "C"
-    ]
+    "dayLetters": ["P", "P", "S", "Ç", "P", "C", "C"]
   },
   "intention": {
     "label": "Niyet · {{day}}",
     "title": "Bugün için niyetin ne?",
     "input": "Bugünün niyeti",
-    "suggestions": [
-      "Sabır",
-      "Şükür",
-      "İlim talebi"
-    ],
+    "suggestions": ["Sabır", "Şükür", "İlim talebi"],
     "set": "Niyet et",
     "skip": "Bugün geç"
   },

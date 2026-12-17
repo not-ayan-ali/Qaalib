@@ -179,7 +179,7 @@ export default function Settings() {
               options={HIJRI_OFFSETS.map((n) => ({ key: String(n), label: days(n) }))}
               selected={String(s.hijriOffset)}
               onPick={(n) => {
-                s.set({ hijriOffset: Number(n) });
+                s.set({ hijriOffset: Number(n), hijriAuto: false });
                 setOpen(null);
               }}
             />

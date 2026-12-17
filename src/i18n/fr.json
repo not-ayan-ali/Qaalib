@@ -134,25 +134,13 @@
     "time": "Heure du rappel {{time}}",
     "repeat": "Répéter",
     "save": "Enregistrer",
-    "dayLetters": [
-      "D",
-      "L",
-      "M",
-      "M",
-      "J",
-      "V",
-      "S"
-    ]
+    "dayLetters": ["D", "L", "M", "M", "J", "V", "S"]
   },
   "intention": {
     "label": "Niyya · {{day}}",
     "title": "Quelle est ton intention pour aujourd'hui ?",
     "input": "Intention du jour",
-    "suggestions": [
-      "Patience",
-      "Gratitude",
-      "Quête du savoir"
-    ],
+    "suggestions": ["Patience", "Gratitude", "Quête du savoir"],
     "set": "Poser mon intention",
     "skip": "Passer aujourd'hui"
   },

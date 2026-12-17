@@ -12,7 +12,7 @@ import {
   streak,
 } from "../src/lib/days.ts";
 import { HADITH40, hadithFor } from "../src/lib/hadith40.ts";
-import { tabularHijri, toHijri } from "../src/lib/hijri.ts";
+import { hijriOffsetFor, tabularHijri, toHijri } from "../src/lib/hijri.ts";
 
 const d = new Date(2026, 11, 16, 12);
 assert.equal(dayKey(d), "2026-12-16");
@@ -122,5 +122,10 @@ assert.equal(hadithFor(45).n, 40);
   const { AYAT } = await import("../src/lib/ayat.ts");
   for (const a of AYAT) assert.ok(!/^بِسْمِ|۞/.test(a.ar), `ayah ${a.ref}`);
 }
+
+// Hijri: South Asia defaults a day behind Umm al-Qura; unknown or other countries keep it.
+assert.equal(hijriOffsetFor("pk"), -1);
+assert.equal(hijriOffsetFor("SA"), 0);
+assert.equal(hijriOffsetFor(null), 0);
 
 console.log("logic checks passed");

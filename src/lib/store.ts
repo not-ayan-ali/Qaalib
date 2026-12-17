@@ -53,6 +53,8 @@ type State = {
   qadaReminder: boolean;
   /** Days added to the Umm al-Qura date to match local moon sighting (-2 to 2). */
   hijriOffset: number;
+  /** True until the user picks the Hijri adjustment; then location no longer changes it. */
+  hijriAuto: boolean;
   /** The user ticked "Don't show this again" on the Ummah adab rules. */
   adabSeen: boolean;
   method: Method;
@@ -93,6 +95,7 @@ export const useStore = create<State>()(
       adhanVoice: "default",
       qadaReminder: false,
       hijriOffset: 0,
+      hijriAuto: true,
       adabSeen: false,
       method: "mwl",
       madhab: "shafi",
