@@ -37,6 +37,8 @@ type State = {
   notifications: boolean;
   /** Prayers whose reminder the user turned off with the bell on Today. */
   mutedPrayers: string[];
+  /** An id from ADHAN_VOICES, or "default" for the phone's notification sound. */
+  adhanVoice: string;
   method: Method;
   madhab: Madhab;
   habits: Habit[];
@@ -70,6 +72,7 @@ export const useStore = create<State>()(
       place: null,
       notifications: false,
       mutedPrayers: [],
+      adhanVoice: "default",
       method: "mwl",
       madhab: "shafi",
       habits: PRESET_PRACTICES.slice(0, 2),

@@ -23,7 +23,15 @@ export default function RootLayout() {
 
   // Refill the week of reminders whenever anything they depend on changes.
   const reminderInputs = useStore(
-    useShallow((s) => [s.notifications, s.coords, s.method, s.madhab, s.mutedPrayers, s.habits]),
+    useShallow((s) => [
+      s.notifications,
+      s.coords,
+      s.method,
+      s.madhab,
+      s.mutedPrayers,
+      s.habits,
+      s.adhanVoice,
+    ]),
   );
   useEffect(() => {
     scheduleReminders().catch(() => {});

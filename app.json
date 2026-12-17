@@ -57,7 +57,18 @@
           "locationWhenInUsePermission": "Qaalib uses your location to calculate prayer times and the Qibla direction."
         }
       ],
-      "expo-notifications"
+      [
+        "expo-notifications",
+        {
+          "sounds": [
+            "./assets/sounds/adhan_makkah.mp3",
+            "./assets/sounds/adhan_makkah_maghrib.mp3",
+            "./assets/sounds/adhan_malmo_fajr.mp3",
+            "./assets/sounds/adhan_aaqib_azeez.mp3",
+            "./assets/sounds/adhan_beautiful.mp3"
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

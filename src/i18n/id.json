@@ -196,5 +196,11 @@
     "habitChannel": "Pengingat kebiasaan",
     "prayerTitle": "Waktunya {{prayer}}",
     "habitBody": "Pengingat lembut dari Qaalib"
+  },
+  "adhanVoice": {
+    "title": "Suara azan",
+    "subtitle": "Diputar pada setiap alarm salat. Ketuk Uji di menu untuk mendengarnya.",
+    "default": "Suara notifikasi ponsel",
+    "credits": "Kredit"
   }
 }

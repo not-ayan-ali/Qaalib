@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { colors, Toggle } from "@/components/ui";
 import { nextPrayer } from "@/lib/prayer";
-import { enableNotifications, schedulePrayer } from "@/lib/reminders";
+import { ADHAN_VOICES, enableNotifications, schedulePrayer } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
 
 // shortcut: Stats, Journal, Settings, Moderation and Send feedback join this list in their sprints.
@@ -24,7 +24,8 @@ const ITEMS: { label: string; href: Href }[] = [
 export default function Menu() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { notifications, coords, method, madhab, set } = useStore();
+  const { notifications, coords, method, madhab, adhanVoice, set } = useStore();
+  const voice = ADHAN_VOICES.find((v) => v.id === adhanVoice)?.name ?? t("adhanVoice.default");
 
   const go = (href: Href) => {
     router.back();
@@ -90,7 +91,19 @@ export default function Menu() {
         </View>
 
         <View className="border-t-outline-variant mt-auto flex-row items-center justify-between gap-3 border-t pt-4">
-          <Text className="font-body text-body-md text-on-surface">{t("menu.adhan")}</Text>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => go("/adhan-voice")}
+            className="min-h-11 flex-1 justify-center"
+          >
+            <Text className="font-body text-body-md text-on-surface">{t("menu.adhan")}</Text>
+            <Text
+              numberOfLines={1}
+              className="font-label text-on-surface-variant text-[13px] leading-4"
+            >
+              {voice}
+            </Text>
+          </Pressable>
           <View className="flex-row items-center gap-3">
             <Toggle
               value={notifications}

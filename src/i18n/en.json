@@ -196,5 +196,11 @@
     "habitChannel": "Habit reminders",
     "prayerTitle": "Time for {{prayer}}",
     "habitBody": "A gentle reminder from Qaalib"
+  },
+  "adhanVoice": {
+    "title": "Adhan voice",
+    "subtitle": "Plays with each prayer alarm. Tap Test in the menu to hear it.",
+    "default": "Phone's notification sound",
+    "credits": "Credits"
   }
 }

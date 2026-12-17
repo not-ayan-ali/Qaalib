@@ -196,5 +196,11 @@
     "habitChannel": "Rappels d'habitudes",
     "prayerTitle": "C'est l'heure de {{prayer}}",
     "habitBody": "Un doux rappel de Qaalib"
+  },
+  "adhanVoice": {
+    "title": "Voix de l'adhan",
+    "subtitle": "Joue à chaque alarme de prière. Touchez Tester dans le menu pour l'écouter.",
+    "default": "Son de notification du téléphone",
+    "credits": "Crédits"
   }
 }

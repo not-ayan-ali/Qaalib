@@ -196,5 +196,11 @@
     "habitChannel": "Alışkanlık hatırlatıcıları",
     "prayerTitle": "{{prayer}} vakti",
     "habitBody": "Qaalib'den nazik bir hatırlatma"
+  },
+  "adhanVoice": {
+    "title": "Ezan sesi",
+    "subtitle": "Her namaz alarmında çalar. Dinlemek için menüde Dene'ye dokunun.",
+    "default": "Telefonun bildirim sesi",
+    "credits": "Emeği geçenler"
   }
 }

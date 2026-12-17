@@ -1,5 +1,10 @@
 import * as Notifications from "expo-notifications";
-import { AndroidImportance, AndroidNotificationVisibility } from "expo-notifications";
+import {
+  AndroidAudioContentType,
+  AndroidAudioUsage,
+  AndroidImportance,
+  AndroidNotificationVisibility,
+} from "expo-notifications";
 import { t } from "i18next";
 
 import { addDays } from "./days";
@@ -7,9 +12,45 @@ import { PRAYERS, prayerTimes } from "./prayer";
 import { useStore } from "./store";
 
 const DAYS_AHEAD = 7;
-// shortcut: default system sound; when Adhan audio is bundled, add one channel per voice (channel sounds are fixed once created).
-const PRAYER_CHANNEL = "prayer-default";
 const HABIT_CHANNEL = "habits";
+
+/**
+ * Adhan voices bundled as notification sounds (files in assets/sounds, listed in app.json).
+ * Names are proper names, so never translated. `credit` is the attribution CC BY requires.
+ */
+export const ADHAN_VOICES = [
+  {
+    id: "makkah",
+    name: "Masjid al-Haram, Makkah",
+    credit: '"Adhan, Masjid al-Haram (2013)" by Seyfula Islam, CC BY 3.0, via Wikimedia Commons',
+  },
+  {
+    id: "makkah_maghrib",
+    name: "Masjid al-Haram, Maghrib",
+    credit:
+      '"Maghrib Adhan at the Masjid al-Haram (2012)" by 3omar Faruq, CC BY 3.0, via Wikimedia Commons',
+  },
+  {
+    id: "malmo_fajr",
+    name: "Besim Azemi, Malmö (Fajr)",
+    credit:
+      '"Eid al-Fitr Fajr azan, Malmö Mosque" by Islamic Center Malmö (muezzin Besim Azemi), CC BY 3.0, via Wikimedia Commons',
+  },
+  {
+    id: "aaqib_azeez",
+    name: "Aaqib Azeez",
+    credit: '"The Adhan - Muslim Call to Prayer" by Aaqib Azeez, CC0, via Wikimedia Commons',
+  },
+  {
+    id: "beautiful",
+    name: "Adam-synagda",
+    credit: '"Beautiful adhan" by Adam-synagda, CC0, via Wikimedia Commons',
+  },
+];
+
+/** "default" is the phone's notification sound; its channel id predates the voices, so it stays. */
+const prayerChannel = (voice: string) => `prayer-${voice}`;
+const soundFile = (voice: string) => `adhan_${voice}.mp3`;
 let queue: Promise<void> = Promise.resolve();
 
 Notifications.setNotificationHandler({
@@ -43,7 +84,8 @@ export function scheduleReminders() {
   return queue;
 }
 async function reschedule() {
-  const { notifications, coords, method, madhab, mutedPrayers, habits } = useStore.getState();
+  const { notifications, coords, method, madhab, mutedPrayers, habits, adhanVoice } =
+    useStore.getState();
   // Keep snoozes: they are one-off and would be lost if the app opened within the 10 minutes.
   const scheduled = await Notifications.getAllScheduledNotificationsAsync();
   await Promise.all(
@@ -53,11 +95,21 @@ async function reschedule() {
   );
   if (!notifications) return;
 
-  await Notifications.setNotificationChannelAsync(PRAYER_CHANNEL, {
-    name: t("reminders.prayerChannel"),
+  // A channel's sound is fixed once created, so each voice has its own channel.
+  const voice = ADHAN_VOICES.find((v) => v.id === adhanVoice);
+  await Notifications.setNotificationChannelAsync(prayerChannel(voice ? voice.id : "default"), {
+    name: voice ? `${t("reminders.prayerChannel")} · ${voice.name}` : t("reminders.prayerChannel"),
     importance: AndroidImportance.MAX,
     lockscreenVisibility: AndroidNotificationVisibility.PUBLIC,
     bypassDnd: true,
+    // Alarm usage: the Adhan plays at alarm volume, and in full, unlike notification sounds, which some phones cut short.
+    ...(voice && {
+      sound: soundFile(voice.id),
+      audioAttributes: {
+        usage: AndroidAudioUsage.ALARM,
+        contentType: AndroidAudioContentType.SONIFICATION,
+      },
+    }),
   });
   await Notifications.setNotificationChannelAsync(HABIT_CHANNEL, {
     name: t("reminders.habitChannel"),
@@ -103,6 +155,7 @@ async function reschedule() {
  * instead (the 10-minute snooze and the menu's test), and survives rescheduling.
  */
 export function schedulePrayer(prayer: string, time: Date, delayMs?: number) {
+  const voice = ADHAN_VOICES.find((v) => v.id === useStore.getState().adhanVoice);
   const snooze = delayMs !== undefined;
   const at = snooze ? new Date(Date.now() + delayMs) : time;
   return Notifications.scheduleNotificationAsync({
@@ -111,11 +164,12 @@ export function schedulePrayer(prayer: string, time: Date, delayMs?: number) {
       body: t("adhan.translation"),
       data: { prayer, time: time.getTime(), snooze },
       priority: Notifications.AndroidNotificationPriority.MAX,
+      sound: voice ? soundFile(voice.id) : true, // Android 8+ uses the channel's sound instead
     },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,
       date: at,
-      channelId: PRAYER_CHANNEL,
+      channelId: prayerChannel(voice ? voice.id : "default"),
       delivery: "alarmClock",
     },
   });

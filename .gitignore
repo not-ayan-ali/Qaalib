@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# source recordings for bundled sounds (assets/sounds)
+/audio/
