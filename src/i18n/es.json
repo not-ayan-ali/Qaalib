@@ -519,5 +519,39 @@
     "testHint": "Suena un Adhan de prueba en 10 segundos. Bloquea el teléfono para verlo sobre la pantalla de bloqueo.",
     "testing": "Bloquea el teléfono ahora. El Adhan sonará en 10 segundos.",
     "on": "Activado"
+  },
+  "tour": {
+    "skip": "Omitir",
+    "next": "Siguiente",
+    "done": "Listo",
+    "count": "{{n}} de {{total}}",
+    "menu": {
+      "title": "Menú",
+      "body": "Ajustes, el sonido del Adhan, los horarios de oración y todo lo demás está aquí."
+    },
+    "prayers": {
+      "title": "Marca tus oraciones",
+      "body": "Toca una oración cuando la hayas hecho. La campana activa o desactiva su Adhan."
+    },
+    "shortcuts": {
+      "title": "Progreso, Qada, Diario",
+      "body": "Mira tus rachas, las oraciones por recuperar y tus notas."
+    },
+    "reflect": {
+      "title": "Reflexionar",
+      "body": "Una aleya cada día con una breve reflexión, y tu intención del día."
+    },
+    "ummah": {
+      "title": "Ummah",
+      "body": "Comparte con otros, anímense y únete a retos."
+    },
+    "ask": {
+      "title": "Preguntar",
+      "body": "Haz una pregunta sobre el islam. Las respuestas citan fuentes fiables."
+    },
+    "tools": {
+      "title": "Herramientas",
+      "body": "Horarios de oración, Qibla, Qada y tu progreso en un solo lugar."
+    }
   }
 }

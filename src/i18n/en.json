@@ -519,5 +519,39 @@
     "testHint": "Rings a test Adhan in 10 seconds. Lock your phone to see it over the lock screen.",
     "testing": "Lock your phone now. The Adhan rings in 10 seconds.",
     "on": "On"
+  },
+  "tour": {
+    "skip": "Skip",
+    "next": "Next",
+    "done": "Done",
+    "count": "{{n}} of {{total}}",
+    "menu": {
+      "title": "Menu",
+      "body": "Settings, your Adhan sound, prayer times and everything else live here."
+    },
+    "prayers": {
+      "title": "Tick your prayers",
+      "body": "Tap a prayer once you have prayed it. The bell turns its Adhan on or off."
+    },
+    "shortcuts": {
+      "title": "Progress, Qada, Journal",
+      "body": "See your streaks, the prayers you have to make up, and your notes."
+    },
+    "reflect": {
+      "title": "Reflect",
+      "body": "An ayah each day with a short reflection, and your intention for the day."
+    },
+    "ummah": {
+      "title": "Ummah",
+      "body": "Share with others, encourage each other and join challenges."
+    },
+    "ask": {
+      "title": "Ask",
+      "body": "Ask a question about Islam. Answers cite trusted sources."
+    },
+    "tools": {
+      "title": "Tools",
+      "body": "Prayer times, Qibla, Qada and your progress, all in one place."
+    }
   }
 }

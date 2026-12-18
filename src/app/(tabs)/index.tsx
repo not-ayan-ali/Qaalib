@@ -1,12 +1,13 @@
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { Bell, BellOff, Menu, X } from "@/components/icons";
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle } from "react-native-svg";
 
+import { Tour, tourTarget } from "@/components/tour";
 import { Checkbox, colors, SectionLabel, tactile, TextButton, useNow } from "@/components/ui";
 import { dayKey, streak } from "@/lib/days";
 import { toHijri } from "@/lib/hijri";
@@ -20,6 +21,15 @@ export default function Today() {
   const now = useNow();
   const { coords, method, madhab, habits, days, mutedPrayers, hijriOffset, toggleDone, set } =
     useStore();
+  const tourDone = useStore((s) => s.tourDone);
+  // The tour waits while anything covers Today (the intention note opens first on day one).
+  const [focused, setFocused] = useState(false);
+  useFocusEffect(
+    useCallback(() => {
+      setFocused(true);
+      return () => setFocused(false);
+    }, []),
+  );
 
   // Always the device's today: no browsing to other days, so past days can't be ticked off.
   const date = now;
@@ -59,6 +69,7 @@ export default function Today() {
       className="bg-surface flex-1"
       contentContainerStyle={{ paddingTop: insets.top + 32, paddingBottom: insets.bottom + 112 }}
     >
+      {!tourDone && focused ? <Tour /> : null}
       <View className="gap-1 px-6 pb-6">
         <View className="flex-row items-center justify-between gap-4">
           <Text className="font-note text-note-sm text-primary-container">
@@ -69,6 +80,7 @@ export default function Today() {
             accessibilityRole="button"
             accessibilityLabel={t("today.openMenu")}
             onPress={() => router.push("/menu")}
+            ref={tourTarget("menu")}
             className="h-10 w-10 items-center justify-center rounded"
           >
             <Menu size={20} strokeWidth={1.5} color={colors.onSurfaceVariant} />
@@ -121,7 +133,7 @@ export default function Today() {
           <ProgressRing done={done} total={total} label={t("today.progress", { done, total })} />
         </View>
 
-        <View className="flex-row gap-3">
+        <View ref={tourTarget("shortcuts")} className="flex-row gap-3">
           {(["progress", "qada", "journal"] as const).map((page) => (
             <Pressable
               key={page}
@@ -147,6 +159,7 @@ export default function Today() {
             return (
               <View
                 key={p}
+                ref={i === 0 ? tourTarget("prayers") : undefined}
                 className={`min-h-16 flex-row items-center justify-between gap-3 pr-2 ${active ? "border-l-primary-container border-l-[3px] pl-3" : "pl-2"} ${
                   i < PRAYERS.length - 1 ? "border-rule border-b" : ""
                 }`}

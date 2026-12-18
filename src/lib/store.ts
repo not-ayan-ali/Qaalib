@@ -57,6 +57,8 @@ type State = {
   hijriAuto: boolean;
   /** The user ticked "Don't show this again" on the Ummah adab rules. */
   adabSeen: boolean;
+  /** The first-run app tour was finished or skipped. */
+  tourDone: boolean;
   method: Method;
   madhab: Madhab;
   habits: Habit[];
@@ -97,6 +99,7 @@ export const useStore = create<State>()(
       hijriOffset: 0,
       hijriAuto: true,
       adabSeen: false,
+      tourDone: false,
       method: "mwl",
       madhab: "shafi",
       habits: PRESET_PRACTICES.slice(0, 2),

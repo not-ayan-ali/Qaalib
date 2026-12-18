@@ -519,5 +519,39 @@
     "testHint": "Un Adhan de test sonne dans 10 secondes. Verrouillez votre téléphone pour le voir sur l'écran de verrouillage.",
     "testing": "Verrouillez votre téléphone maintenant. L'Adhan sonne dans 10 secondes.",
     "on": "Activé"
+  },
+  "tour": {
+    "skip": "Passer",
+    "next": "Suivant",
+    "done": "Terminé",
+    "count": "{{n}} sur {{total}}",
+    "menu": {
+      "title": "Menu",
+      "body": "Réglages, son de l'Adhan, horaires de prière et tout le reste se trouvent ici."
+    },
+    "prayers": {
+      "title": "Cochez vos prières",
+      "body": "Touchez une prière une fois accomplie. La cloche active ou coupe son Adhan."
+    },
+    "shortcuts": {
+      "title": "Progrès, Qada, Journal",
+      "body": "Vos séries, les prières à rattraper et vos notes."
+    },
+    "reflect": {
+      "title": "Méditer",
+      "body": "Un verset chaque jour avec une courte méditation, et votre intention du jour."
+    },
+    "ummah": {
+      "title": "Oumma",
+      "body": "Partagez, encouragez-vous et rejoignez des défis."
+    },
+    "ask": {
+      "title": "Demander",
+      "body": "Posez une question sur l'islam. Les réponses citent des sources fiables."
+    },
+    "tools": {
+      "title": "Outils",
+      "body": "Horaires de prière, Qibla, Qada et vos progrès au même endroit."
+    }
   }
 }

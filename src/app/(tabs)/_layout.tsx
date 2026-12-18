@@ -4,7 +4,10 @@ import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { I18nManager, PanResponder, Pressable, Text, View } from "react-native";
 
+import { tourTarget } from "@/components/tour";
 import { colors, tactile } from "@/components/ui";
+
+type TabTarget = "reflect" | "ummah" | "ask" | "tools";
 
 const ICONS: Record<string, LucideIcon> = {
   index: Sun,
@@ -65,6 +68,7 @@ function FloatingTabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
             onPress={() => navigateToTab(route.key)}
+            ref={route.name === "index" ? undefined : tourTarget(route.name as TabTarget)}
             className={`min-h-13 flex-1 items-center justify-center gap-1 rounded-xl ${active ? "bg-surface-container-highest" : ""}`}
           >
             <Icon

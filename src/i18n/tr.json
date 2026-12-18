@@ -519,5 +519,39 @@
     "testHint": "10 saniye içinde deneme ezanı çalar. Kilit ekranının üstünde görmek için telefonunuzu kilitleyin.",
     "testing": "Telefonunuzu şimdi kilitleyin. Ezan 10 saniye içinde çalacak.",
     "on": "Açık"
+  },
+  "tour": {
+    "skip": "Geç",
+    "next": "İleri",
+    "done": "Tamam",
+    "count": "{{n}} / {{total}}",
+    "menu": {
+      "title": "Menü",
+      "body": "Ayarlar, ezan sesi, namaz vakitleri ve geri kalan her şey burada."
+    },
+    "prayers": {
+      "title": "Namazlarını işaretle",
+      "body": "Kıldığın namaza dokun. Zil simgesi o vaktin ezanını açar veya kapatır."
+    },
+    "shortcuts": {
+      "title": "İlerleme, Kaza, Günlük",
+      "body": "Serilerini, kaza namazlarını ve notlarını gör."
+    },
+    "reflect": {
+      "title": "Tefekkür",
+      "body": "Her gün kısa bir tefekkürle bir ayet ve günün niyeti."
+    },
+    "ummah": {
+      "title": "Ümmet",
+      "body": "Başkalarıyla paylaş, birbirinizi teşvik edin ve görevlere katıl."
+    },
+    "ask": {
+      "title": "Sor",
+      "body": "İslam hakkında bir soru sor. Cevaplar güvenilir kaynaklara dayanır."
+    },
+    "tools": {
+      "title": "Araçlar",
+      "body": "Namaz vakitleri, kıble, kaza ve ilerlemen tek yerde."
+    }
   }
 }

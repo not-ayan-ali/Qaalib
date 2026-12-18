@@ -519,5 +519,39 @@
     "testHint": "Adzan uji berbunyi dalam 10 detik. Kunci ponsel Anda untuk melihatnya di atas layar kunci.",
     "testing": "Kunci ponsel Anda sekarang. Adzan berbunyi dalam 10 detik.",
     "on": "Aktif"
+  },
+  "tour": {
+    "skip": "Lewati",
+    "next": "Berikutnya",
+    "done": "Selesai",
+    "count": "{{n}} dari {{total}}",
+    "menu": {
+      "title": "Menu",
+      "body": "Pengaturan, suara Adzan, jadwal salat, dan lainnya ada di sini."
+    },
+    "prayers": {
+      "title": "Centang salat Anda",
+      "body": "Ketuk salat setelah Anda menunaikannya. Ikon lonceng menyalakan atau mematikan Adzannya."
+    },
+    "shortcuts": {
+      "title": "Kemajuan, Qada, Jurnal",
+      "body": "Lihat rangkaian Anda, salat yang perlu diqada, dan catatan Anda."
+    },
+    "reflect": {
+      "title": "Renungan",
+      "body": "Satu ayat setiap hari dengan renungan singkat, dan niat Anda hari ini."
+    },
+    "ummah": {
+      "title": "Umat",
+      "body": "Berbagi dengan sesama, saling menyemangati, dan ikuti tantangan."
+    },
+    "ask": {
+      "title": "Tanya",
+      "body": "Ajukan pertanyaan tentang Islam. Jawaban mengutip sumber tepercaya."
+    },
+    "tools": {
+      "title": "Alat",
+      "body": "Jadwal salat, Kiblat, Qada, dan kemajuan Anda di satu tempat."
+    }
   }
 }
