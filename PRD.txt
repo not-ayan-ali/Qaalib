@@ -83,7 +83,7 @@ State-driven SPA router supporting 10 distinct views:
 
 ### 4.1 Authentication & Role Management
 - **Login Gate:** Unauthenticated users see a centered glassmorphism welcome card with Google Sign-In (`Continue with Google`) and localized title/subtitle.
-- **Auto-Provisioning:** On first login, creates `/users/{uid}` with `uid`, `displayName`, `photoURL`, 7 default habits, zeroed `qadaCounts`, `lastQadaCheckDate` set to today, and `role` (`'admin'` for `ayyan0477@gmail.com`, `'user'` otherwise).
+- **Auto-Provisioning:** On first login, creates `/users/{uid}` with `uid`, `displayName`, `photoURL`, 7 default habits, zeroed `qadaCounts`, `lastQadaCheckDate` set to today, and `role` (`'admin'` for the owner's email, `'user'` otherwise).
 - **Auth Readiness Guard:** Waits for `onAuthStateChanged` (`isAuthReady`) before rendering UI to prevent flicker.
 
 ### 4.2 Daily Habit & Prayer Tracker (`daily`)
@@ -229,7 +229,7 @@ State-driven SPA router supporting 10 distinct views:
   - Allows editing Display Name and direct Photo URL; updates both Firebase Auth (`updateProfile` + `reload`) and Firestore `users/{uid}`.
 
 ### 4.12 Admin Moderation Dashboard (`admin`)
-- **Access Control:** Protected by `userRole === 'admin'` in UI and `isAdmin()` in Firestore rules (`role == 'admin'` or verified email `ayyan0477@gmail.com`).
+- **Access Control:** Protected by `userRole === 'admin'` in UI and `isAdmin()` in Firestore rules (`role == 'admin'` or the owner's verified email).
 - **Moderation Reports Queue:**
   - Lists all `/reports` with `pending`/`resolved`/`dismissed` badges, target type, timestamp, reason, and quoted post content/author.
   - Actions on pending reports: **Dismiss** (`status: 'dismissed'`) or **Delete Post** (deletes all post comments, deletes post, and marks report `resolved`).
