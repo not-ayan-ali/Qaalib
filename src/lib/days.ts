@@ -56,6 +56,19 @@ export function missedPrayers<P extends string>(
   return counts;
 }
 
+/**
+ * Whether a prayer that ended at `end` (ms) was already counted into the Qada ledger, given when
+ * missed prayers were last counted (ms, or a day key from older installs: counted through that day).
+ */
+export function countedAsMissed(end: number, checkedThrough: number | string | null): boolean {
+  if (!checkedThrough) return false;
+  const through =
+    typeof checkedThrough === "string"
+      ? fromKey(checkedThrough).setHours(24, 0, 0, 0)
+      : checkedThrough;
+  return end <= through;
+}
+
 type Scheduled = { id: string; category: string; days: number[] };
 
 /** Share (0 to 1) of a day's items, the prayers plus practices due that weekday, that were ticked. */

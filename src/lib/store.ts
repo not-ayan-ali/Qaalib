@@ -3,8 +3,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { deviceLanguage } from "../i18n";
-import { fromKey, missedPrayers } from "./days";
-import { type Coords, type Madhab, type Method, prayerEnd, PRAYERS } from "./prayer";
+import { countedAsMissed, fromKey, missedPrayers } from "./days";
+import { type Coords, type Madhab, type Method, type Prayer, prayerEnd, PRAYERS } from "./prayer";
 
 export type Category = "salah" | "quran" | "dhikr" | "custom";
 export type Habit = {
@@ -110,10 +110,18 @@ export const useStore = create<State>()(
       toggleDone: (day, id) =>
         set((s) => {
           const record = s.days[day] ?? { done: [] };
-          const done = record.done.includes(id)
-            ? record.done.filter((d) => d !== id)
-            : [...record.done, id];
-          return { days: { ...s.days, [day]: { ...record, done } } };
+          const ticking = !record.done.includes(id);
+          const done = ticking ? [...record.done, id] : record.done.filter((d) => d !== id);
+          const patch = { days: { ...s.days, [day]: { ...record, done } } };
+          if (!PRAYERS.includes(id as Prayer)) return patch;
+          // Ticked after its time ended: it was already counted into Qada, so take it back out
+          // (and put it back if unticked).
+          // shortcut: on the install day, prayers that ended before the first launch were never counted,
+          // so ticking one late can take one off a Qada count the user entered. Clamped at 0.
+          const end = prayerEnd(fromKey(day), id as Prayer, s.coords, s.method, s.madhab).getTime();
+          if (!countedAsMissed(end, s.qadaCheckedThrough)) return patch;
+          const count = Math.max(0, (s.qada[id] ?? 0) + (ticking ? -1 : 1));
+          return { ...patch, qada: { ...s.qada, [id]: count } };
         }),
       updateDay: (day, patch) =>
         set((s) => ({

@@ -5,8 +5,7 @@ import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { colors, Toggle } from "@/components/ui";
-import { nextPrayer } from "@/lib/prayer";
-import { ADHAN_VOICES, enableNotifications, schedulePrayer } from "@/lib/reminders";
+import { ADHAN_VOICES, enableNotifications, testAlarm } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
 import { ummah } from "@/lib/ummah";
 
@@ -28,7 +27,7 @@ const ITEMS: { label: string; href: Href }[] = [
 export default function Menu() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { notifications, coords, method, madhab, adhanVoice, name, set } = useStore();
+  const { notifications, adhanVoice, name, set } = useStore();
   const displayName = name || t("menu.guest");
   const isAdmin = ummah.useIsAdmin();
   const items: typeof ITEMS = isAdmin
@@ -41,11 +40,7 @@ export default function Menu() {
     if (href !== "/") router.push(href);
   };
 
-  // Plays the next prayer's alarm in 5 seconds, to check sound and the Adhan screen.
-  const test = () => {
-    const name = coords ? nextPrayer(new Date(), coords, method, madhab).name : "fajr";
-    schedulePrayer(name, new Date(), 5000);
-  };
+  const test = () => testAlarm(5000);
 
   return (
     <View className="flex-1 flex-row">

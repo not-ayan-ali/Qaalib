@@ -8,7 +8,7 @@ import {
 import { t } from "i18next";
 
 import { addDays } from "./days";
-import { PRAYERS, prayerTimes } from "./prayer";
+import { nextPrayer, PRAYERS, prayerTimes } from "./prayer";
 import { useStore } from "./store";
 
 const DAYS_AHEAD = 7;
@@ -170,11 +170,19 @@ async function reschedule() {
   await Promise.all(jobs);
 }
 
+/** Rings the next prayer's alarm in `delayMs`, to check the sound and the full-screen Adhan. */
+export function testAlarm(delayMs: number) {
+  const { coords, method, madhab } = useStore.getState();
+  const name = coords ? nextPrayer(new Date(), coords, method, madhab).name : "fajr";
+  return schedulePrayer(name, new Date(), delayMs, true);
+}
+
 /**
  * A prayer alarm; tapping it opens the Adhan screen. With `delayMs` it rings that long from now
- * instead (the 10-minute snooze and the menu's test), and survives rescheduling.
+ * instead (the 10-minute snooze and the tests), and survives rescheduling. A `test` alarm's screen
+ * can't tick the prayer.
  */
-export function schedulePrayer(prayer: string, time: Date, delayMs?: number) {
+export function schedulePrayer(prayer: string, time: Date, delayMs?: number, test = false) {
   const voice = ADHAN_VOICES.find((v) => v.id === useStore.getState().adhanVoice);
   const snooze = delayMs !== undefined;
   const at = snooze ? new Date(Date.now() + delayMs) : time;
@@ -183,7 +191,7 @@ export function schedulePrayer(prayer: string, time: Date, delayMs?: number) {
       title: t("reminders.prayerTitle", { prayer: t(`prayers.${prayer}`) }),
       body: t("adhan.translation"),
       // fullScreen: our expo-notifications patch opens the Adhan screen over the lock screen.
-      data: { prayer, time: time.getTime(), snooze, fullScreen: true },
+      data: { prayer, time: time.getTime(), snooze, test, fullScreen: true },
       autoDismiss: false, // opening the Adhan screen must not stop the sound; its buttons dismiss it
       priority: Notifications.AndroidNotificationPriority.MAX,
       sound: voice ? soundFile(voice.id) : true, // Android 8+ uses the channel's sound instead

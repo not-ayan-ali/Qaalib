@@ -14,8 +14,7 @@ import {
   TextButton,
 } from "@/components/ui";
 import { alarmReady, type AlarmStep, useAlarmSteps } from "@/lib/alarm";
-import { nextPrayer } from "@/lib/prayer";
-import { schedulePrayer } from "@/lib/reminders";
+import { testAlarm } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
 
 const TEST_DELAY_MS = 10_000;
@@ -39,9 +38,7 @@ export default function AlarmSetup() {
   };
 
   const test = () => {
-    const { coords, method, madhab } = useStore.getState();
-    const name = coords ? nextPrayer(new Date(), coords, method, madhab).name : "fajr";
-    schedulePrayer(name, new Date(), TEST_DELAY_MS);
+    testAlarm(TEST_DELAY_MS);
     setTesting(true);
   };
 

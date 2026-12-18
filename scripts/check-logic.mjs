@@ -6,6 +6,7 @@ import {
   age,
   bestStreak,
   categoryTotals,
+  countedAsMissed,
   dayKey,
   dayShare,
   missedPrayers,
@@ -68,6 +69,14 @@ assert.deepEqual(
   missedPrayers(new Date(2026, 11, 16, 7).getTime(), d, ["fajr", "isha"], endOf, () => false),
   { fajr: 0, isha: 0 },
 );
+
+// Ticking late takes a prayer out of Qada only if it was already counted.
+const fajrEnd = new Date(2026, 11, 16, 6).getTime();
+assert.equal(countedAsMissed(fajrEnd, new Date(2026, 11, 16, 7).getTime()), true);
+assert.equal(countedAsMissed(fajrEnd, new Date(2026, 11, 16, 5).getTime()), false);
+assert.equal(countedAsMissed(fajrEnd, null), false);
+assert.equal(countedAsMissed(fajrEnd, "2026-12-15"), false); // older installs: counted through the 15th
+assert.equal(countedAsMissed(fajrEnd, "2026-12-16"), true);
 
 // Progress: share of the day's due items, and lifetime ticks by category.
 const habits = [

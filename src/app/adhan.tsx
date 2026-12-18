@@ -22,7 +22,7 @@ const CALL = "حَيَّ عَلَى الصَّلَاةِ"; // "Come to prayer", 
 export default function Adhan() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const params = useLocalSearchParams<{ prayer: string; time: string }>();
+  const params = useLocalSearchParams<{ prayer: string; time: string; test?: string }>();
   const time = new Date(Number(params.time));
   const prayer = params.prayer ?? "fajr";
 
@@ -74,9 +74,10 @@ export default function Adhan() {
       </View>
 
       <View className="items-center gap-3">
-        <PrimaryButton square label={t("adhan.prayed")} onPress={prayed} />
+        {/* A test alarm only stops: "Prayed" would tick a prayer that hasn't happened. */}
+        {params.test ? null : <PrimaryButton square label={t("adhan.prayed")} onPress={prayed} />}
         <OutlineButton label={t("adhan.stop")} onPress={done} />
-        <TextButton label={t("adhan.snooze")} onPress={snooze} />
+        {params.test ? null : <TextButton label={t("adhan.snooze")} onPress={snooze} />}
       </View>
     </View>
   );

@@ -66,7 +66,10 @@ export default function RootLayout() {
     const data = response?.notification.request.content.data;
     if (typeof data?.prayer !== "string") return;
     Notifications.clearLastNotificationResponse();
-    router.push({ pathname: "/adhan", params: { prayer: data.prayer, time: String(data.time) } });
+    router.push({
+      pathname: "/adhan",
+      params: { prayer: data.prayer, time: String(data.time), test: data.test ? "1" : "" },
+    });
   }, [response]);
 
   return (
