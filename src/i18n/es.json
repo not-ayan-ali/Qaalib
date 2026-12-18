@@ -503,5 +503,21 @@
       "approved": "Aprobado",
       "rejected": "Rechazado"
     }
+  },
+  "alarm": {
+    "title": "Deja que el Adhan despierte tu pantalla",
+    "body": "A la hora de la oración, Qaalib puede mostrar el Adhan a pantalla completa, incluso con el teléfono bloqueado o en otra app. Tu teléfono lo mantiene desactivado hasta que lo permitas. Toca cada paso, activa el interruptor y vuelve aquí.",
+    "fullScreenTitle": "Permitir alarmas a pantalla completa",
+    "fullScreenBody": "En la página que se abre, activa \"Permitir notificaciones a pantalla completa\" para Qaalib.",
+    "lockTitle": "Mostrar en pantalla de bloqueo",
+    "lockBody": "Los teléfonos Xiaomi lo piden por separado. En la página que se abre, toca \"Mostrar en pantalla de bloqueo\" y elige Permitir.",
+    "popupTitle": "Ventanas emergentes en segundo plano",
+    "popupBody": "En la misma página, toca \"Mostrar ventanas emergentes mientras se ejecuta en segundo plano\" y elige Permitir.",
+    "allowed": "Permitido",
+    "openSettings": "Abrir ajustes",
+    "test": "Pruébalo ahora",
+    "testHint": "Suena un Adhan de prueba en 10 segundos. Bloquea el teléfono para verlo sobre la pantalla de bloqueo.",
+    "testing": "Bloquea el teléfono ahora. El Adhan sonará en 10 segundos.",
+    "on": "Activado"
   }
 }

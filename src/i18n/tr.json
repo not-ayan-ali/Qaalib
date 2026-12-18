@@ -503,5 +503,21 @@
       "approved": "Onaylandı",
       "rejected": "Reddedildi"
     }
+  },
+  "alarm": {
+    "title": "Ezan ekranınızı uyandırsın",
+    "body": "Namaz vaktinde Qaalib, telefonunuz kilitliyken veya başka bir uygulamadayken bile ezanı tam ekran gösterebilir. Siz izin verene kadar telefonunuz bunu kapalı tutar. Her adıma dokunun, anahtarı açın ve buraya geri dönün.",
+    "fullScreenTitle": "Tam ekran alarmlara izin ver",
+    "fullScreenBody": "Açılan sayfada Qaalib için \"Tam ekran bildirimlere izin ver\" seçeneğini açın.",
+    "lockTitle": "Kilit ekranında göster",
+    "lockBody": "Xiaomi telefonlar bunu ayrıca ister. Açılan sayfada \"Kilit ekranında göster\"e dokunun ve İzin ver'i seçin.",
+    "popupTitle": "Arka planda açılır pencereler",
+    "popupBody": "Aynı sayfada \"Arka planda çalışırken açılır pencereleri göster\"e dokunun ve İzin ver'i seçin.",
+    "allowed": "İzin verildi",
+    "openSettings": "Ayarları aç",
+    "test": "Şimdi dene",
+    "testHint": "10 saniye içinde deneme ezanı çalar. Kilit ekranının üstünde görmek için telefonunuzu kilitleyin.",
+    "testing": "Telefonunuzu şimdi kilitleyin. Ezan 10 saniye içinde çalacak.",
+    "on": "Açık"
   }
 }

@@ -503,5 +503,21 @@
       "approved": "Approved",
       "rejected": "Rejected"
     }
+  },
+  "alarm": {
+    "title": "Let the Adhan wake your screen",
+    "body": "At prayer time Qaalib can show the Adhan full screen, even when your phone is locked or you are in another app. Your phone keeps this off until you allow it. Tap each step, turn the switch on, then come back here.",
+    "fullScreenTitle": "Allow full-screen alarms",
+    "fullScreenBody": "On the page that opens, turn on \"Allow full-screen notifications\" for Qaalib.",
+    "lockTitle": "Show on Lock screen",
+    "lockBody": "Xiaomi phones ask for this separately. On the page that opens, tap \"Show on Lock screen\" and choose Allow.",
+    "popupTitle": "Pop-up windows in the background",
+    "popupBody": "On the same page, tap \"Display pop-up windows while running in the background\" and choose Allow.",
+    "allowed": "Allowed",
+    "openSettings": "Open settings",
+    "test": "Try it now",
+    "testHint": "Rings a test Adhan in 10 seconds. Lock your phone to see it over the lock screen.",
+    "testing": "Lock your phone now. The Adhan rings in 10 seconds.",
+    "on": "On"
   }
 }

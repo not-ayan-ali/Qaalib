@@ -503,5 +503,21 @@
       "approved": "Approuvé",
       "rejected": "Refusé"
     }
+  },
+  "alarm": {
+    "title": "Laissez l'Adhan réveiller votre écran",
+    "body": "À l'heure de la prière, Qaalib peut afficher l'Adhan en plein écran, même quand votre téléphone est verrouillé ou que vous êtes dans une autre appli. Votre téléphone le bloque tant que vous ne l'autorisez pas. Touchez chaque étape, activez l'interrupteur, puis revenez ici.",
+    "fullScreenTitle": "Autoriser les alarmes en plein écran",
+    "fullScreenBody": "Sur la page qui s'ouvre, activez « Autoriser les notifications en plein écran » pour Qaalib.",
+    "lockTitle": "Afficher sur l'écran de verrouillage",
+    "lockBody": "Les téléphones Xiaomi le demandent séparément. Sur la page qui s'ouvre, touchez « Afficher sur l'écran de verrouillage » et choisissez Autoriser.",
+    "popupTitle": "Fenêtres pop-up en arrière-plan",
+    "popupBody": "Sur la même page, touchez « Afficher les fenêtres pop-up en arrière-plan » et choisissez Autoriser.",
+    "allowed": "Autorisé",
+    "openSettings": "Ouvrir les réglages",
+    "test": "Essayer maintenant",
+    "testHint": "Un Adhan de test sonne dans 10 secondes. Verrouillez votre téléphone pour le voir sur l'écran de verrouillage.",
+    "testing": "Verrouillez votre téléphone maintenant. L'Adhan sonne dans 10 secondes.",
+    "on": "Activé"
   }
 }

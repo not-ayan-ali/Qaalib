@@ -503,5 +503,21 @@
       "approved": "Disetujui",
       "rejected": "Ditolak"
     }
+  },
+  "alarm": {
+    "title": "Biarkan Adzan membangunkan layar Anda",
+    "body": "Saat waktu salat, Qaalib dapat menampilkan Adzan layar penuh, bahkan saat ponsel terkunci atau Anda di aplikasi lain. Ponsel Anda mematikan ini sampai Anda mengizinkannya. Ketuk setiap langkah, nyalakan sakelarnya, lalu kembali ke sini.",
+    "fullScreenTitle": "Izinkan alarm layar penuh",
+    "fullScreenBody": "Di halaman yang terbuka, nyalakan \"Izinkan notifikasi layar penuh\" untuk Qaalib.",
+    "lockTitle": "Tampilkan di layar kunci",
+    "lockBody": "Ponsel Xiaomi meminta ini secara terpisah. Di halaman yang terbuka, ketuk \"Tampilkan di layar kunci\" lalu pilih Izinkan.",
+    "popupTitle": "Jendela pop-up di latar belakang",
+    "popupBody": "Di halaman yang sama, ketuk \"Tampilkan jendela pop-up saat berjalan di latar belakang\" lalu pilih Izinkan.",
+    "allowed": "Diizinkan",
+    "openSettings": "Buka pengaturan",
+    "test": "Coba sekarang",
+    "testHint": "Adzan uji berbunyi dalam 10 detik. Kunci ponsel Anda untuk melihatnya di atas layar kunci.",
+    "testing": "Kunci ponsel Anda sekarang. Adzan berbunyi dalam 10 detik.",
+    "on": "Aktif"
   }
 }

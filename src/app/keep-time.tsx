@@ -14,6 +14,7 @@ import {
   TextButton,
   Toggle,
 } from "@/components/ui";
+import { alarmReady } from "@/lib/alarm";
 import { locate } from "@/lib/location";
 import { METHODS, type Method } from "@/lib/prayer";
 import { ADHAN_VOICES, enableNotifications } from "@/lib/reminders";
@@ -36,6 +37,8 @@ export default function KeepTime() {
     on ? enableNotifications() : set({ notifications: false });
 
   const next = () => {
+    // With reminders on, walk through the switches the full-screen Adhan needs (if any are off).
+    if (notifications && !alarmReady()) return router.push("/alarm-setup");
     set({ onboardingStep: 3 });
     router.push("/practices");
   };

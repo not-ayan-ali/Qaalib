@@ -7,11 +7,11 @@ import { Alert, I18nManager, Pressable, Text, TextInput, View } from "react-nati
 import { colors, Screen, SectionLabel, TextButton, Toggle } from "@/components/ui";
 import { LANGUAGES } from "@/i18n";
 import { signOut } from "@/lib/account";
+import { alarmReady, useAlarmSteps } from "@/lib/alarm";
 import { locate } from "@/lib/location";
 import { METHODS, type Method } from "@/lib/prayer";
 import { ADHAN_VOICES, enableNotifications } from "@/lib/reminders";
 import { useStore } from "@/lib/store";
-import { canUseFullScreen, openFullScreenSettings } from "../../modules/lock-screen";
 
 const HIJRI_OFFSETS = [-2, -1, 0, 1, 2];
 
@@ -19,6 +19,7 @@ const HIJRI_OFFSETS = [-2, -1, 0, 1, 2];
 export default function Settings() {
   const { t } = useTranslation();
   const s = useStore();
+  const alarmSteps = useAlarmSteps();
   const [open, setOpen] = useState<"method" | "hijri" | null>(null);
   const [editing, setEditing] = useState(false);
   const [syncing, setSyncing] = useState(false);
@@ -150,11 +151,11 @@ export default function Settings() {
               label={t("settings.prayerNotifications")}
             />
           </Row>
-          {s.notifications && !canUseFullScreen() ? (
+          {s.notifications && alarmSteps.length > 0 ? (
             <Row
               label={t("settings.fullScreen")}
-              value={t("settings.allow")}
-              onPress={openFullScreenSettings}
+              value={alarmReady(alarmSteps) ? t("alarm.on") : t("settings.allow")}
+              onPress={() => router.push("/alarm-setup?from=settings")}
             />
           ) : null}
           <Row label={t("settings.qadaReminder")}>

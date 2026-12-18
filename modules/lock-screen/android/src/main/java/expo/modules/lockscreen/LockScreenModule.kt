@@ -1,17 +1,22 @@
 package expo.modules.lockscreen
 
+import android.app.AppOpsManager
 import android.app.NotificationManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Process
 import android.provider.Settings
 import android.view.WindowManager
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 
-/** Lets the Adhan screen show over the lock screen, and checks the full-screen alarm permission. */
+/** Lets the Adhan screen show over the lock screen, and checks the permissions a full-screen alarm needs. */
 class LockScreenModule : Module() {
+  private val isXiaomi get() = Build.MANUFACTURER.equals("Xiaomi", ignoreCase = true)
+
   override fun definition() = ModuleDefinition {
     Name("LockScreen")
 
@@ -28,6 +33,7 @@ class LockScreenModule : Module() {
           if (on) activity.window.addFlags(flags) else activity.window.clearFlags(flags)
         }
       }
+      null
     }
 
     // Android 14+ lets the user turn full-screen alarms off for apps that aren't clocks or dialers.
@@ -45,6 +51,52 @@ class LockScreenModule : Module() {
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
       }
       context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+      null
+    }
+
+    Function("isXiaomi") { isXiaomi }
+
+    // Xiaomi's own switches: 10020 "Show on Lock screen", 10021 "Display pop-up windows while running
+    // in the background". Without both, MIUI/HyperOS silently drops the full-screen alarm.
+    // Returns null when this isn't a Xiaomi phone or the system won't say.
+    Function("xiaomiAllowed") { op: Int ->
+      val context = appContext.reactContext ?: return@Function null
+      if (!isXiaomi) return@Function null
+      try {
+        val ops = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
+        val check = AppOpsManager::class.java.getMethod(
+          "checkOpNoThrow", Int::class.javaPrimitiveType, Int::class.javaPrimitiveType, String::class.java
+        )
+        (check.invoke(ops, op, Process.myUid(), context.packageName) as Int) == AppOpsManager.MODE_ALLOWED
+      } catch (e: Exception) {
+        null
+      }
+    }
+
+    // Xiaomi's "Other permissions" page for this app, or the app's info page if that page isn't there.
+    Function("openXiaomiPermissions") {
+      val context = appContext.reactContext ?: return@Function null
+      val editors = listOf(
+        "com.miui.permcenter.permissions.PermissionsEditorActivity",
+        "com.miui.permcenter.permissions.AppPermissionsEditorActivity",
+      )
+      for (editor in editors) {
+        val intent = Intent("miui.intent.action.APP_PERM_EDITOR")
+          .setComponent(ComponentName("com.miui.securitycenter", editor))
+          .putExtra("extra_pkgname", context.packageName)
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+          context.startActivity(intent)
+          return@Function null
+        } catch (e: Exception) {
+          // try the next one
+        }
+      }
+      context.startActivity(
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+      )
+      null
     }
   }
 }
